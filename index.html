@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio - Cruz Roja Ciudad de Puebla</title>
+  
+  <!-- Font Awesome para Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* --- FUENTE POPPINS --- */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap');
+
+    /* --- ESTILOS BASE --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+      --red: #e50000;
+      --dark-red: #cc0000;
+      --navy: #0b1a30;
+      --gray-bg: #f5f5f5;
+      --gray-text: #1a2536;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .red-text { color: var(--red); }
+    .navy-text { color: var(--navy); }
+
+    /* --- HEADER Y NAVEGACIÓN --- */
+    .top-header {
+      background-color: #6c757d;
+      padding: 8px 0;
+      color: white;
+    }
+
+    .top-header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      background: #e9ecef;
+      border-radius: 30px;
+      padding: 4px 6px 4px 16px;
+      width: 260px;
+      margin: 0 auto;
+    }
+
+    .search-container input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      color: #333;
+    }
+
+    .search-container button {
+      background: #dcdcdc;
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #555;
+      transition: background 0.2s;
+    }
+
+    .search-container button:hover {
+      background: #c8c8c8;
+    }
+
+    .right-header-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .emergency-info {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .btn-donate-top {
+      background-color: var(--red);
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 8px 24px;
+      border-radius: 25px;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      transition: background-color 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-donate-top:hover {
+      background-color: var(--dark-red);
+      transform: translateY(-1px);
+    }
+
+    .main-nav {
+      background: white;
+      padding: 15px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-brand img {
+      height: 48px;
+    }
+
+    .menu-links {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .menu-links a {
+      text-decoration: none;
+      color: #111;
+      font-weight: 500;
+      font-size: 16px;
+      transition: opacity 0.2s;
+    }
+
+    .menu-links a:hover {
+      opacity: 0.7;
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #111;
+    }
+
+    /* --- BANNER CARRERA --- */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      background: #0b1a30;
+      overflow: hidden;
+    }
+
+    .hero-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .banner-buttons-overlay {
+      position: absolute;
+      bottom: 12%;
+      right: 4%;
+      display: flex;
+      gap: 18px;
+      z-index: 10;
+      align-items: center;
+    }
+
+    .btn-banner-convocatoria {
+      background: #ffffff;
+      color: #e50000;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 16px 36px;
+      border-radius: 40px;
+      border: 3px solid #e50000;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      text-align: center;
+      line-height: 1.25;
+      min-width: 220px;
+    }
+
+    .btn-banner-convocatoria:hover {
+      background: #f8f8f8;
+      transform: translateY(-3px);
+    }
+
+    .btn-banner-inscribete {
+      background: linear-gradient(180deg, #ff0000 0%, #cc0000 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 18px 40px;
+      border-radius: 40px;
+      box-shadow: 0 8px 22px rgba(229, 0, 0, 0.5);
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      text-align: center;
+      line-height: 1.25;
+      min-width: 220px;
+    }
+
+    .btn-banner-inscribete:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(229, 0, 0, 0.6);
+    }
+
+    /* --- SECCIÓN HUMANIDAD --- */
+    .humanidad-bg {
+      position: relative;
+      background: url('https://cruzrojapuebla.org/wp-content/uploads/2026/05/Mascara-home-1.png') center/cover no-repeat;
+      min-height: 550px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .humanidad-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .humanidad-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      padding-top: 140px;
+      padding-bottom: 50px;
+    }
+
+    .humanidad-content h2 {
+      display: flex;
+      flex-direction: column;
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+
+    .humanidad-line1,
+    .humanidad-line3 {
+      font-size: 50px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .humanidad-line2 {
+      font-size: 82px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      margin: 4px 0;
+    }
+
+    .btn-white-pill {
+      display: inline-block;
+      background: #ffffff;
+      color: #e50000;
+      padding: 12px 34px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 20px;
+      margin-top: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      transition: transform 0.2s;
+    }
+
+    .btn-white-pill:hover {
+      background-color: #fcfcfc;
+      transform: translateY(-3px);
+    }
+
+    /* --- SECCIÓN COLECTA --- */
+    .colecta-section {
+      padding: 70px 0;
+      background-color: #e9ecef;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d0d4d9' fill-opacity='0.4'%3E%3Cpath d='M40 10 L45 25 L60 25 L48 35 L52 50 L40 40 L28 50 L32 35 L20 25 L35 25 Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      overflow: hidden;
+    }
+
+    .colecta-card-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .colecta-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .colecta-right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1200px;
+    }
+
+    .colecta-title {
+      font-size: 40px;
+      font-weight: 600;
+      color: #1a2536;
+      line-height: 1.2;
+      margin-bottom: 25px;
+      text-shadow: none;
+      letter-spacing: -0.5px;
+    }
+
+    .colecta-title span.red-text {
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .colecta-logo {
+      max-width: 270px;
+      height: auto;
+      margin-bottom: 30px;
+    }
+
+    .colecta-poster-img {
+      width: 100%;
+      max-width: 430px;
+      border-radius: 4px;
+      transform: rotateY(-12deg) rotateX(4deg) rotateZ(1deg);
+      transform-origin: center center;
+      box-shadow: 18px 20px 30px rgba(0, 0, 0, 0.25);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .colecta-poster-img:hover {
+      transform: rotateY(-4deg) rotateX(2deg) scale(1.02);
+      box-shadow: 22px 24px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-red-donate {
+      display: inline-block;
+      background-color: var(--red);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 10px 38px;
+      border-radius: 30px;
+      font-size: 17px;
+      letter-spacing: 0.5px;
+      box-shadow: none;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .btn-red-donate:hover {
+      background-color: var(--dark-red);
+      transform: translateY(-2px);
+    }
+
+    /* --- SECCIÓN ESTADÍSTICAS --- */
+    .stats-bar {
+      background: #8b929a;
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .stat-item h3 {
+      font-size: 52px;
+      font-weight: 900;
+      color: #0c1c38;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .stat-item p {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* --- SECCIÓN INFORMES CON PERSPECTIVA 3D --- */
+    .informes-section {
+      padding: 80px 0;
+    }
+
+    .informes-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .informes-covers {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    .informe-link {
+      display: inline-block;
+      text-decoration: none;
+      width: 30%;
+      transition: transform 0.4s ease, filter 0.3s ease;
+    }
+
+    .informe-link img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .informe-left {
+      transform: rotateY(25deg) scale(0.95);
+      filter: drop-shadow(-10px 12px 18px rgba(0, 0, 0, 0.3));
+    }
+
+    .informe-center {
+      transform: rotateY(0deg) scale(1.05);
+      z-index: 2;
+      filter: drop-shadow(0px 12px 20px rgba(0, 0, 0, 0.25));
+    }
+
+    .informe-right {
+      transform: rotateY(-25deg) scale(0.95);
+      filter: drop-shadow(10px 12px 18px rgba(0, 0, 0, 0.3));
+    }
+
+    .informe-link:hover {
+      transform: rotateY(0deg) scale(1.1) translateY(-10px);
+      z-index: 10;
+      filter: drop-shadow(0px 18px 25px rgba(0, 0, 0, 0.4));
+    }
+
+    .informes-text h2 {
+      font-size: 42px;
+      font-weight: 800;
+      color: #0c1c38;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .informes-text p {
+      font-size: 15px;
+      color: #444;
+      font-weight: 500;
+    }
+
+    /* --- SECCIÓN ÁREAS DIVIDIDA (DOS FONDOS DISTINTOS) --- */
+    .cerca-top {
+      position: relative;
+      /* FONDO 1: Imagen de fondo superior (Detrás del texto) */
+      background: url('https://cruzrojapuebla.org/wp-content/uploads/2026/03/2.jpg') center/cover no-repeat;
+      padding: 80px 0 40px 0;
+      text-align: center;
+    }
+
+    .cerca-header h2 {
+      font-size: 36px;
+      font-weight: 800;
+      color: #000;
+      max-width: 850px;
+      margin: 0 auto 20px;
+      line-height: 1.25;
+    }
+
+    .btn-voluntario-pill {
+      display: inline-block;
+      border: 2px solid #ccc;
+      background: white;
+      color: #111;
+      padding: 8px 30px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+      transition: all 0.2s ease;
+    }
+
+    .btn-voluntario-pill:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .cerca-bottom {
+      position: relative;
+      /* FONDO 2: Imagen de fondo inferior (Detrás de las tarjetas) */
+      background: url('https://cruzrojapuebla.org/wp-content/uploads/2026/05/Grupo-1144.png') center/cover no-repeat;
+      padding: 110px 0 60px 0;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .area-card {
+      position: relative;
+      background: white;
+      border-radius: 35px;
+      padding: 130px 20px 25px 20px;
+      text-align: center;
+      border: 2px solid;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 380px;
+      transition: transform 0.3s ease;
+    }
+
+    .area-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .person-img {
+      position: absolute;
+      top: -90px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 210px;
+      width: auto;
+      pointer-events: none;
+    }
+
+    .area-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .area-card p {
+      font-size: 12px;
+      color: #444;
+      line-height: 1.45;
+      margin-bottom: 20px;
+    }
+
+    .btn-card-action {
+      display: inline-block;
+      color: white;
+      padding: 7px 22px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-card-action:hover {
+      opacity: 0.9;
+    }
+
+    .card-socorros { border-color: #f7a01d; }
+    .card-socorros h3 { color: #f7a01d; }
+    .card-socorros .btn-card-action { background-color: #f7a01d; }
+
+    .card-social { border-color: #2e1d7a; }
+    .card-social h3 { color: #2e1d7a; }
+    .card-social .btn-card-action { background-color: #2e1d7a; }
+
+    .card-educacion { border-color: #00a651; }
+    .card-educacion h3 { color: #00a651; }
+    .card-educacion .btn-card-action { background-color: #00a651; }
+
+    .card-medicos { border-color: #00aeef; }
+    .card-medicos h3 { color: #00aeef; }
+    .card-medicos .btn-card-action { background-color: #00aeef; }
+
+    /* --- NOTICIAS --- */
+    .news-strip {
+      background: #0b1a30;
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      font-weight: 800;
+      letter-spacing: 2px;
+      font-size: 15px;
+      margin-top: 50px;
+    }
+
+    .news-section {
+      padding: 50px 0 70px 0;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .news-item {
+      border: 1px solid #dcdcdc;
+      border-radius: 25px;
+      padding: 16px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      background: white;
+      overflow: hidden;
+      transition: box-shadow 0.3s;
+    }
+
+    .news-item:hover {
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .news-item img {
+      width: 42%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .news-body {
+      width: 58%;
+    }
+
+    .news-body h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #000;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .news-body .date {
+      font-size: 11px;
+      color: #888;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .news-body p {
+      font-size: 11px;
+      color: #555;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .btn-read-more {
+      display: inline-block;
+      background: #e5e5e5;
+      color: #333;
+      padding: 4px 16px;
+      border-radius: 15px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-read-more:hover {
+      background: var(--navy);
+      color: white;
+    }
+
+    /* --- PATROCINADORES --- */
+    .sponsors-wrapper {
+      padding: 30px 0 60px 0;
+      text-align: center;
+    }
+
+    .sponsors-wrapper h2 {
+      font-size: 32px;
+      font-weight: 900;
+      color: #0b1a30;
+      margin-bottom: 30px;
+    }
+
+    .sponsors-wrapper h2 span {
+      color: var(--red);
+    }
+
+    .sponsors-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .sponsors-logos img {
+      max-height: 45px;
+      width: auto;
+      object-fit: contain;
+      filter: grayscale(20%);
+      transition: filter 0.3s;
+    }
+
+    .sponsors-logos img:hover {
+      filter: grayscale(0%);
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #e0e0e0;
+      padding-top: 50px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 30px;
+      padding-bottom: 50px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer-brand img {
+      height: 80px;
+      margin-bottom: 15px;
+    }
+
+    .footer-col-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0b1a30;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-col-title::before {
+      content: '|';
+      color: var(--red);
+      font-weight: 900;
+      margin-right: 6px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+      color: #555;
+      font-size: 13px;
+      line-height: 2;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--red);
+    }
+
+    .footer-col p {
+      font-size: 12px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .social-icons a {
+      color: var(--red);
+      font-size: 24px;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+
+    .social-icons a:hover {
+      transform: translateY(-3px);
+    }
+
+    .copyright-footer {
+      background: var(--red);
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 992px) {
+      .colecta-card-wrapper {
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .colecta-poster-img {
+        transform: none;
+        max-width: 100%;
+      }
+
+      .informes-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-header-content {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .search-container {
+        margin: 0;
+        width: 100%;
+      }
+
+      .right-header-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .menu-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      }
+
+      .menu-links.active {
+        display: flex;
+      }
+
+      .colecta-title {
+        font-size: 28px;
+      }
+
+      .news-grid,
+      .footer-grid,
+      .stats-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 110px;
+      }
+
+      .news-item {
+        flex-direction: column;
+      }
+
+      .news-item img, .news-body {
+        width: 100%;
+      }
+
+      .humanidad-content {
+        padding-top: 60px;
+      }
+
+      .humanidad-line1,
+      .humanidad-line3 {
+        font-size: 32px;
+      }
+
+      .humanidad-line2 {
+        font-size: 52px;
+      }
+
+      .btn-white-pill {
+        font-size: 16px;
+        padding: 10px 26px;
+      }
+
+      .footer-brand {
+        align-items: center;
+      }
+
+      .banner-buttons-overlay {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        justify-content: center;
+        padding: 15px;
+        background: #0b1a30;
+      }
+
+      .informe-link {
+        width: 32%;
+      }
+
+      .informe-left, .informe-right {
+        transform: none;
+        filter: none;
+      }
+
+      .informe-center {
+        transform: none;
+        filter: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR Y MENÚ -->
+  <header>
+    <div class="top-header">
+      <div class="container top-header-content">
+        <div style="flex: 1; display: flex; justify-content: flex-start;"></div>
+
+        <div class="search-container">
+          <input type="text" placeholder="Buscar">
+          <button type="button" aria-label="Buscar"><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="right-header-group" style="flex: 1; justify-content: flex-end;">
+          <div class="emergency-info">
+            Emergencias: 222 234 0000
+          </div>
+          <a href="#" class="btn-donate-top">QUIERO DONAR</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <div class="container nav-wrapper">
+        <a href="#" class="logo-brand">
+          <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/Emblema-CRM-Puebla-02-scaled.png" alt="Cruz Roja Logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/1/1a/Cruz_Roja_Mexicana.svg'">
+        </a>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false"><i class="fas fa-bars"></i></button>
+
+        <ul class="menu-links" id="menuLinks">
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Conócenos</a></li>
+          <li><a href="#">Áreas</a></li>
+          <li><a href="#">Socorros</a></li>
+          <li><a href="#">Educación</a></li>
+          <li><a href="#">Noticias</a></li>
+          <li><a href="#">Contáctanos</a></li>
+          <li><a href="#">Hazte Voluntario</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- BANNER CARRERA -->
+  <section class="hero-banner">
+    <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/07/TMSV-2026-Web-inscripcion-curvas-3.png" alt="Todo México Salvando Vidas 2026 - 7ma Edición Puebla">
+    
+    <div class="banner-buttons-overlay">
+      <a href="#" target="_blank" class="btn-banner-convocatoria">
+        CONOCE LA<br>CONVOCATORIA
+      </a>
+      <a href="https://app.impulsotime.com/evento/1" target="_blank" class="btn-banner-inscribete">
+        ¡INSCRÍBETE<br>AHORA!
+      </a>
+    </div>
+  </section>
+
+  <!-- SECCIÓN HUMANIDAD -->
+  <section class="humanidad-bg">
+    <div class="humanidad-overlay"></div>
+    <div class="container humanidad-content">
+      <h2>
+        <span class="humanidad-line1">SÚMATE A LA</span>
+        <span class="humanidad-line2">HUMANIDAD</span>
+        <span class="humanidad-line3">EN ACCIÓN</span>
+      </h2>
+      <a href="#" class="btn-white-pill">Conoce más</a>
+    </div>
+  </section>
+
+  <!-- SECCIÓN COLECTA -->
+  <section class="colecta-section">
+    <div class="container">
+      <div class="colecta-card-wrapper">
+        <div class="colecta-left">
+          <h2 class="colecta-title">
+            Cada vez que donas,<br>
+            tu ayuda puede<br>
+            <span class="red-text">salvar una vida.</span>
+          </h2>
+
+          <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/Grupo-65-1.png" alt="Colecta Anual 2026" class="colecta-logo">
+
+          <div>
+            <a href="#" class="btn-red-donate">DONA AHORA</a>
+          </div>
+        </div>
+
+        <div class="colecta-right">
+          <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/03/Colecta-2026-RRSS-03-scaled.jpg" alt="En una emergencia, cada segundo cuenta" class="colecta-poster-img">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN ESTADÍSTICAS -->
+  <section class="stats-bar" id="statsSection">
+    <div class="container stats-grid">
+      <div class="stat-item">
+        <h3>+<span class="counter" data-target="18">0</span>mil</h3>
+        <p>Servicios de ambulancia</p>
+      </div>
+      <div class="stat-item">
+        <h3>+<span class="counter" data-target="13">0</span>mil</h3>
+        <p>Ciudadanos beneficiados</p>
+      </div>
+      <div class="stat-item">
+        <h3>+<span class="counter" data-target="2">0</span>mil</h3>
+        <p>Voluntarios capacitados</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN INFORMES CON PERSPECTIVA 3D Y ENLACES -->
+  <section class="informes-section">
+    <div class="container">
+      <div class="informes-grid">
+        <div class="informes-covers">
+          <!-- Informe 2024 -->
+          <a href="https://cruzrojapuebla.org/wp-content/uploads/2026/04/Informe-de-resultados-2024-Folleto.pdf" target="_blank" class="informe-link informe-left" title="Ver Informe 2024">
+            <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/Folleto-VF-Informe-de-Resultados-2024_ANVERSO.jpg" alt="Informe de Resultados 2024">
+          </a>
+
+          <!-- Informe 2025 -->
+          <a href="https://cruzrojapuebla.org/wp-content/uploads/2026/04/Infografia-Resultados-2025-Final.pdf" target="_blank" class="informe-link informe-center" title="Ver Informe 2025">
+            <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/Infografia-2025-Anverso.jpg" alt="Informe de Resultados 2025">
+          </a>
+
+          <!-- Informe 2023 -->
+          <a href="https://cruzrojapuebla.org/wp-content/uploads/2026/04/Infografia-2023.pdf" target="_blank" class="informe-link informe-right" title="Ver Informe 2023">
+            <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/FOLLETO-INFORME-DE-RESULTADOS-2023-01.png" alt="Informe de Resultados 2023">
+          </a>
+        </div>
+
+        <div class="informes-text">
+          <h2>Conoce cómo<br><span class="red-text">transformamos vidas</span><br>con tu <span class="red-text">donativo</span></h2>
+          <p>Haz clic en una portada para consultar cada informe de resultados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN ÁREAS DIVIDIDA EN DOS PARTE DE FONDO -->
+  <section class="cerca-divided-section">
+    <!-- PARTE SUPERIOR (FONDO 1) -->
+    <div class="cerca-top">
+      <div class="container">
+        <div class="cerca-header">
+          <h2>En <span class="red-text">Cruz Roja Puebla</span> trabajamos todos los días para estar <span class="red-text">más cerca de ti</span>, cuando más lo necesitas</h2>
+          <a href="#" class="btn-voluntario-pill">Hazte Voluntario</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARTE INFERIOR (FONDO 2) -->
+    <div class="cerca-bottom">
+      <div class="container">
+        <div class="cards-grid">
+          <!-- SOCORROS -->
+          <div class="area-card card-socorros">
+            <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/05/socoindex-scaled.png" alt="Socorros Personaje" class="person-img">
+            <h3>SOCORROS</h3>
+            <p>Se brinda atención prehospitalaria, ambulancias y rescate en zonas urbanas, marítimas y de desastre para comunidades vulnerables.</p>
+            <a href="https://cruzrojapuebla.org/socorros/" class="btn-card-action">Conocer más</a>
+          </div>
+
+          <!-- INTERVENCIÓN SOCIAL -->
+          <div class="area-card card-social">
+            <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/intervencion-ss.png" alt="Intervención Social Personaje" class="person-img">
+            <h3>INTERVENCIÓN SOCIAL</h3>
+            <p>Se impulsan acciones solidarias que acompañan a personas y comunidades, promoviendo apoyo, bienestar e inclusión social.</p>
+            <a href="https://cruzrojapuebla.org/juventud-2/" class="btn-card-action">Conocer más</a>
+          </div>
+
+          <!-- EDUCACIÓN -->
+          <div class="area-card card-educacion">
+            <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/educacionn.png" alt="Educación Personaje" class="person-img">
+            <h3>EDUCACIÓN</h3>
+            <p>Se fomenta cultura del autocuidado y prevención mediante cursos de primeros auxilios, RCP y manejo de riesgos.</p>
+            <a href="https://cruzrojapuebla.org/educacion/" class="btn-card-action">Conocer más</a>
+          </div>
+
+          <!-- SERVICIOS MÉDICOS -->
+          <div class="area-card card-medicos">
+            <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/serviciosmedicoss.png" alt="Servicios Médicos Personaje" class="person-img">
+            <h3>SERVICIOS MÉDICOS</h3>
+            <p>Se ofrece atención médica accesible, humana y de calidad mediante red hospitalaria, consultas y servicios de salud.</p>
+            <a href="https://hospitalcruzrojapuebla.mx/" class="btn-card-action">Conocer más</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CINTILLA DE NOTICIAS -->
+  <div class="news-strip">
+    ENTÉRATE &nbsp;&nbsp;•&nbsp;&nbsp; NOTICIAS &nbsp;&nbsp;•&nbsp;&nbsp; COMPARTE
+  </div>
+
+  <!-- SECCIÓN NOTICIAS -->
+  <section class="news-section container">
+    <div class="news-grid">
+      <div class="news-item">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/05/IMG_5488-scaled.jpg" alt="Arranque Oficial Colecta Anual 2026">
+        <div class="news-body">
+          <h4>ARRANQUE OFICIAL DE LA COLECTA ANUAL 2026</h4>
+          <span class="date">16 de abril de 2026</span>
+          <p>Durante el último año, la institución brindó más de 12 mil servicios prehospitalarios gratuitos y distribuyó 880 toneladas de ayuda humanitaria.</p>
+          <a href="#" class="btn-read-more">Leer más</a>
+        </div>
+      </div>
+
+      <div class="news-item">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/HOMENAJE-MAIA-11.jpg" alt="Homenaje a Maia K-9">
+        <div class="news-body">
+          <h4>SE RINDE HOMENAJE PÓSTUMO A MAIA, INTEGRANTE SAR K-9.</h4>
+          <span class="date">21 de febrero de 2026</span>
+          <p>Se rindió homenaje a Maia por su destacada trayectoria en búsqueda y rescate, reconociendo su servicio, disciplina y entrega.</p>
+          <a href="#" class="btn-read-more">Leer más</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN PATROCINADORES -->
+  <section class="sponsors-wrapper container">
+    <h2><span>¡GRACIAS POR SUMARSE A</span> SALVAR VIDAS!</h2>
+    <div class="sponsors-logos">
+      <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/03/Logo-Empresas-Aliados-Estrategicos_El-Heraldo-de-Puebla.png" alt="El Heraldo de Puebla">
+      <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/03/Logo-Empresas-Aliados-Estrategicos_Televisa.png" alt="Televisa Puebla">
+      <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/03/Logo-Empresas-Aliados-Estrategicos_Pericos-de-Puebla.png" alt="Pericos de Puebla">
+      <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/03/Logo-Empresas-Aliados-Estrategicos_Gran-Bodega.png" alt="Gran Bodega">
+      <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/03/Logo-Empresas-Aliados-Estrategicos_Estrella-Roja.png" alt="Estrella Roja">
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/06/EMBLEMA-LOCAL-CD.-DE-PUEBLA-scaled.png" alt="Cruz Roja Logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/1/1a/Cruz_Roja_Mexicana.svg'">
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Nosotros</div>
+        <ul>
+          <li><a href="#">Conócenos</a></li>
+          <li><a href="#">Transparencia</a></li>
+          <li><a href="#">Donativos</a></li>
+        </ul>
+
+        <div class="footer-col-title" style="margin-top: 20px;">Contacta con nosotros</div>
+        <p>Av. 20 Oriente 1002, San Francisco. Puebla, Puebla. CP. 72000<br>Tel: 222 213 7700<br>contacto@cruzrojapuebla.org</p>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Nuestras coordinaciones</div>
+        <ul>
+          <li><a href="#">Socorros</a></li>
+          <li><a href="#">Intervención Social</a></li>
+          <li><a href="#">Educación</a></li>
+          <li><a href="#">Servicios Médicos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Síguenos</div>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="X-Twitter"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright-footer">
+      © 2026 Cruz Roja Ciudad de Puebla. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <!-- SCRIPT JS PARA NAVEGACIÓN Y CONTADOR -->
+  <script>
+    // Menú Hamburguesa Responsive
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const menuLinks = document.getElementById('menuLinks');
+
+    if (hamburgerBtn) {
+      hamburgerBtn.addEventListener('click', () => {
+        menuLinks.classList.toggle('active');
+        const isExpanded = hamburgerBtn.getAttribute('aria-expanded') === 'true';
+        hamburgerBtn.setAttribute('aria-expanded', !isExpanded);
+      });
+    }
+
+    // Animación Contador Ultrarrápida (0.5s)
+    const counters = document.querySelectorAll('.counter');
+    let animated = false;
+
+    const startCounters = () => {
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const duration = 500; // 0.5 segundos
+        const stepTime = 20;
+        const totalSteps = duration / stepTime;
+        const increment = target / totalSteps;
+        let current = 0;
+
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            counter.innerText = target;
+            clearInterval(timer);
+          } else {
+            counter.innerText = Math.ceil(current);
+          }
+        }, stepTime);
+      });
+    };
+
+    // Observer para ejecutar la animación al hacer scroll
+    const statsSection = document.getElementById('statsSection');
+    if (statsSection) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && !animated) {
+          animated = true;
+          startCounters();
+        }
+      }, { threshold: 0.3 });
+
+      observer.observe(statsSection);
+    }
+  </script>
+</body>
+</html>
