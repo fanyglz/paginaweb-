@@ -368,17 +368,17 @@
       z-index: 10;
       align-items: center;
     }
-
+/* BOTÓN BLANCO CON BORDE ROJO FIJO */
     .btn-banner-convocatoria {
       background: #ffffff;
       color: #e50000;
       text-decoration: none;
       font-size: 15px;
       font-weight: 900;
-      padding: 16px 36px;
+      padding: 13px 33px;
       border-radius: 40px;
-      border: none; /* Borde eliminado */
-      box-shadow: none; /* Sombra eliminada */
+      border: 3px solid #e50000 !important;
+      box-shadow: none;
       transition: all 0.2s ease;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -386,11 +386,23 @@
       text-align: center;
       line-height: 1.25;
       min-width: 220px;
+      cursor: pointer !important;
     }
 
     .btn-banner-convocatoria:hover {
       background: #f8f8f8;
+      border: 3px solid #e50000 !important;
       transform: translateY(-3px);
+      cursor: pointer !important;
+    }
+.btn-banner-convocatoria {
+      min-width: 160px;
+      width: auto;
+      padding: 8px 16px;
+      font-size: 11px;
+      text-align: center;
+      border: 3px solid #e50000 !important;
+      cursor: pointer !important;
     }
 
     .btn-banner-inscribete {
@@ -417,158 +429,174 @@
       box-shadow: none; /* Sombra en hover eliminada */
     }
 
-    /* --- SECCIÓN HUMANIDAD --- */
-    .humanidad-bg {
-      position: relative;
-      background: url('https://cruzrojapuebla.org/wp-content/uploads/2026/05/Mascara-home-1.png') center/cover no-repeat;
-      min-height: 550px;
-      display: flex;
-      align-items: flex-end;
-    }
+/* --- SECCIÓN HUMANIDAD --- */
+.humanidad-bg {
+  position: relative;
+  background: url('https://cruzrojapuebla.org/wp-content/uploads/2026/05/Mascara-home-1.png') center/cover no-repeat;
+  min-height: 550px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start !important; /* Pega todo al inicio del fondo */
+  padding-left: 0 !important;             /* Quita relleno izquierdo si existe */
+}
 
-    .humanidad-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.4);
-    }
+.humanidad-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
 
-    .humanidad-content {
-      position: relative;
-      z-index: 2;
-      color: white;
-      padding-top: 140px;
-      padding-bottom: 50px;
-    }
+.humanidad-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  padding-top: 140px;
+  padding-bottom: 50px;
+  padding-left: 0 !important;     /* Elimina el espacio sobrante a la izquierda */
+  margin-left: 0 !important;      /* Fuerza el margen a 0 */
+  text-align: left !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start !important;
+  width: 100%;
+}
 
-    .humanidad-content h2 {
-      display: flex;
-      flex-direction: column;
-      line-height: 0.92;
-      text-transform: uppercase;
-    }
+.humanidad-content h2 {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-align: left !important;
+  align-items: flex-start !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
 
-    .humanidad-line1,
-    .humanidad-line3 {
-      font-size: 50px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-    }
+.humanidad-line1,
+.humanidad-line2,
+.humanidad-line3 {
+  text-align: left !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
 
-    .humanidad-line2 {
-      font-size: 82px;
-      font-weight: 900;
-      letter-spacing: -1.5px;
-      margin: 4px 0;
-    }
+.humanidad-line1,
+.humanidad-line3 {
+  font-size: 50px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
 
-    .btn-white-pill {
-      display: inline-block;
-      background: #ffffff;
-      color: #e50000;
-      padding: 12px 34px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 20px;
-      margin-top: 25px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
-      transition: transform 0.2s;
-    }
+.humanidad-line2 {
+  font-size: 82px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
 
-    .btn-white-pill:hover {
-      background-color: #fcfcfc;
-      transform: translateY(-3px);
-    }
+.btn-white-pill {
+  display: inline-block;
+  background: #ffffff;
+  color: #e50000;
+  padding: 12px 34px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 20px;
+  margin-top: 25px;
+  margin-left: 0 !important;        /* Pega el botón al mismo margen */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+  transition: transform 0.2s;
+  align-self: flex-start !important;
+}
 
-    /* --- SECCIÓN COLECTA --- */
-    .colecta-section {
-      padding: 70px 0;
-      background-color: #e9ecef;
-      background-image: url("https://cruzrojapuebla.org/wp-content/uploads/2026/03/3-scaled.jpg");
-      background-repeat: repeat;
-      overflow: hidden;
-    }
+.btn-white-pill:hover {
+  background-color: #fcfcfc;
+  transform: translateY(-3px);
+}
 
-    .colecta-card-wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 60px;
-      max-width: 1050px;
-      margin: 0 auto;
-    }
+/* --- SECCIÓN HUMANIDAD --- */
+.humanidad-bg {
+  position: relative;
+  background: url('https://cruzrojapuebla.org/wp-content/uploads/2026/03/3-scaled.jpg') center/cover no-repeat;
+  min-height: 550px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0;
+  overflow: hidden;
+}
 
-    .colecta-left {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
+.humanidad-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.6) 100%);
+  z-index: 1;
+}
 
-    .colecta-right {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      perspective: 1200px;
-    }
+.humanidad-content {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  padding: 120px 0 60px 0;
+  margin: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
 
-    .colecta-title {
-      font-size: 40px;
-      font-weight: 600;
-      color: #1a2536;
-      line-height: 1.2;
-      margin-bottom: 25px;
-      text-shadow: none;
-      letter-spacing: -0.5px;
-    }
+.humanidad-content h2 {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-align: left;
+  align-items: flex-start;
+  margin: 0 0 25px 0;
+  padding: 0;
+}
 
-    .colecta-title span.red-text {
-      color: var(--red);
-      font-weight: 800;
-    }
+.humanidad-line1,
+.humanidad-line3 {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+}
 
-    .colecta-logo {
-      max-width: 270px;
-      height: auto;
-      margin-bottom: 30px;
-    }
+.humanidad-line2 {
+  font-size: 78px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  margin: 6px 0;
+  color: #ffffff;
+}
 
-    .colecta-poster-img {
-      width: 100%;
-      max-width: 430px;
-      border-radius: 4px;
-      transform: rotateY(-12deg) rotateX(4deg) rotateZ(1deg);
-      transform-origin: center center;
-      box-shadow: 18px 20px 30px rgba(0, 0, 0, 0.25);
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
-    }
+.btn-white-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #e50000;
+  padding: 12px 36px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  align-self: flex-start;
+  cursor: pointer;
+}
 
-    .colecta-poster-img:hover {
-      transform: rotateY(-4deg) rotateX(2deg) scale(1.02);
-      box-shadow: 22px 24px 35px rgba(0, 0, 0, 0.3);
-    }
-
-    .btn-red-donate {
-      display: inline-block;
-      background-color: var(--red);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 800;
-      padding: 10px 38px;
-      border-radius: 30px;
-      font-size: 17px;
-      letter-spacing: 0.5px;
-      box-shadow: none;
-      transition: background-color 0.2s, transform 0.2s;
-    }
-
-    .btn-red-donate:hover {
-      background-color: var(--dark-red);
-      transform: translateY(-2px);
-    }
+.btn-white-pill:hover {
+  background-color: #f8f8f8;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+}
 
     /* --- SECCIÓN ESTADÍSTICAS --- */
     .stats-bar {
@@ -1649,6 +1677,603 @@
     .btn-card-action:hover {
       opacity: 0.9;
     }
+/* --- ESTILOS BASE --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+      --red: #e50000;
+      --dark-red: #cc0000;
+      --navy: #0b1a30;
+      --gray-bg: #f5f5f5;
+      --gray-text: #1a2536;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .red-text { color: var(--red); }
+    .navy-text { color: var(--navy); }
+
+    /* --- HEADER Y NAVEGACIÓN --- */
+    .top-header {
+      background-color: #6c757d;
+      padding: 8px 0;
+      color: white;
+    }
+
+    .top-header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      background: #e9ecef;
+      border-radius: 30px;
+      padding: 4px 6px 4px 16px;
+      width: 260px;
+      margin: 0 auto;
+    }
+
+    .search-container input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      color: #333;
+    }
+
+    .search-container button {
+      background: #dcdcdc;
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #555;
+      transition: background 0.2s;
+    }
+
+    .search-container button:hover {
+      background: #c8c8c8;
+    }
+
+    .right-header-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .emergency-info {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .btn-donate-top {
+      background-color: var(--red);
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 8px 24px;
+      border-radius: 25px;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      transition: background-color 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-donate-top:hover {
+      background-color: var(--dark-red);
+      transform: translateY(-1px);
+    }
+
+    .main-nav {
+      background: white;
+      padding: 15px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-brand img {
+      height: 48px;
+    }
+
+    .menu-links {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .menu-links a {
+      text-decoration: none;
+      color: #111;
+      font-weight: 500;
+      font-size: 16px;
+      transition: opacity 0.2s;
+    }
+
+    .menu-links a:hover {
+      opacity: 0.7;
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #111;
+    }
+
+    /* --- BANNER CARRERA --- */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      background: #0b1a30;
+      overflow: hidden;
+    }
+
+    .hero-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .banner-buttons-overlay {
+      position: absolute;
+      bottom: 12%;
+      right: 4%;
+      display: flex;
+      gap: 18px;
+      z-index: 10;
+      align-items: center;
+    }
+
+    .btn-banner-convocatoria {
+      background: #ffffff;
+      color: #e50000;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 16px 36px;
+      border-radius: 40px;
+      border: none;
+      box-shadow: none;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      text-align: center;
+      line-height: 1.25;
+      min-width: 220px;
+    }
+
+    .btn-banner-convocatoria:hover {
+      background: #f8f8f8;
+      transform: translateY(-3px);
+    }
+
+    .btn-banner-inscribete {
+      background: linear-gradient(180deg, #ff0000 0%, #cc0000 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 18px 40px;
+      border-radius: 40px;
+      border: none;
+      box-shadow: none;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      text-align: center;
+      line-height: 1.25;
+      min-width: 220px;
+    }
+
+    .btn-banner-inscribete:hover {
+      transform: translateY(-3px);
+      box-shadow: none;
+    }
+
+    /* --- SECCIÓN HUMANIDAD --- */
+    .humanidad-bg {
+      position: relative;
+      background: url('https://cruzrojapuebla.org/wp-content/uploads/2026/05/Mascara-home-1.png') center/cover no-repeat;
+      min-height: 550px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .humanidad-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .humanidad-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      padding-top: 140px;
+      padding-bottom: 50px;
+    }
+
+    .humanidad-content h2 {
+      display: flex;
+      flex-direction: column;
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+
+    .humanidad-line1,
+    .humanidad-line3 {
+      font-size: 50px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .humanidad-line2 {
+      font-size: 82px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      margin: 4px 0;
+    }
+
+    .btn-white-pill {
+      display: inline-block;
+      background: #ffffff;
+      color: #e50000;
+      padding: 12px 34px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 20px;
+      margin-top: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      transition: transform 0.2s;
+    }
+
+    .btn-white-pill:hover {
+      background-color: #fcfcfc;
+      transform: translateY(-3px);
+    }
+
+    /* --- SECCIÓN COLECTA --- */
+    .colecta-section {
+      padding: 70px 0;
+      background-color: #e9ecef;
+      background-image: url("https://cruzrojapuebla.org/wp-content/uploads/2026/03/3-scaled.jpg");
+      background-repeat: repeat;
+      overflow: hidden;
+    }
+
+    .colecta-card-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .colecta-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .colecta-right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1200px;
+    }
+
+    .colecta-title {
+      font-size: 40px;
+      font-weight: 600;
+      color: #1a2536;
+      line-height: 1.2;
+      margin-bottom: 25px;
+      text-shadow: none;
+      letter-spacing: -0.5px;
+    }
+
+    .colecta-title span.red-text {
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .colecta-logo {
+      max-width: 270px;
+      height: auto;
+      margin-bottom: 30px;
+    }
+
+    .colecta-poster-img {
+      width: 100%;
+      max-width: 430px;
+      border-radius: 4px;
+      transform: rotateY(-12deg) rotateX(4deg) rotateZ(1deg);
+      transform-origin: center center;
+      box-shadow: 18px 20px 30px rgba(0, 0, 0, 0.25);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .colecta-poster-img:hover {
+      transform: rotateY(-4deg) rotateX(2deg) scale(1.02);
+      box-shadow: 22px 24px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-red-donate {
+      display: inline-block;
+      background-color: var(--red);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 10px 38px;
+      border-radius: 30px;
+      font-size: 17px;
+      letter-spacing: 0.5px;
+      box-shadow: none;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .btn-red-donate:hover {
+      background-color: var(--dark-red);
+      transform: translateY(-2px);
+    }
+
+    /* --- SECCIÓN ESTADÍSTICAS --- */
+    .stats-bar {
+      background: #8b929a;
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .stat-item h3 {
+      font-size: 52px;
+      font-weight: 900;
+      color: #0c1c38;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .stat-item p {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* --- SECCIÓN INFORMES CON PERSPECTIVA 3D --- */
+    .informes-section {
+      padding: 80px 0;
+    }
+
+    .informes-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .informes-covers {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    .informe-link {
+      display: inline-block;
+      text-decoration: none;
+      width: 30%;
+      transition: transform 0.4s ease, filter 0.3s ease;
+    }
+
+    .informe-link img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .informe-left {
+      transform: rotateY(25deg) scale(0.95);
+      filter: drop-shadow(-10px 12px 18px rgba(0, 0, 0, 0.3));
+    }
+
+    .informe-center {
+      transform: rotateY(0deg) scale(1.05);
+      z-index: 2;
+      filter: drop-shadow(0px 12px 20px rgba(0, 0, 0, 0.25));
+    }
+
+    .informe-right {
+      transform: rotateY(-25deg) scale(0.95);
+      filter: drop-shadow(10px 12px 18px rgba(0, 0, 0, 0.3));
+    }
+
+    .informe-link:hover {
+      transform: rotateY(0deg) scale(1.1) translateY(-10px);
+      z-index: 10;
+      filter: drop-shadow(0px 18px 25px rgba(0, 0, 0, 0.4));
+    }
+
+    .informes-text h2 {
+      font-size: 42px;
+      font-weight: 800;
+      color: #0c1c38;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .informes-text p {
+      font-size: 15px;
+      color: #444;
+      font-weight: 500;
+    }
+
+    /* --- SECCIÓN ÁREAS DIVIDIDA (DOS FONDOS DISTINTOS) --- */
+    .cerca-top {
+      position: relative;
+      background: url('https://cruzrojapuebla.org/wp-content/uploads/2026/03/2.jpg') center/cover no-repeat;
+      padding: 80px 0 40px 0;
+      text-align: center;
+    }
+
+    .cerca-header h2 {
+      font-size: 36px;
+      font-weight: 800;
+      color: #000;
+      max-width: 850px;
+      margin: 0 auto 20px;
+      line-height: 1.25;
+    }
+
+    .btn-voluntario-pill {
+      display: inline-block;
+      border: 2px solid #ccc;
+      background: white;
+      color: #111;
+      padding: 8px 30px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+      transition: all 0.2s ease;
+    }
+
+    .btn-voluntario-pill:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .cerca-bottom {
+      position: relative;
+      background: url('https://cruzrojapuebla.org/wp-content/uploads/2026/05/Grupo-1144.png') center/cover no-repeat;
+      padding: 110px 0 60px 0;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .area-card {
+      position: relative;
+      background: white;
+      border-radius: 28px;
+      padding: 105px 16px 20px 16px;
+      text-align: center;
+      border: 2px solid;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 320px;
+      transition: transform 0.3s ease;
+    }
+
+    .area-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .person-img {
+      position: absolute;
+      top: -75px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 175px;
+      width: auto;
+      pointer-events: none;
+    }
+
+    .area-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .area-card p {
+      font-size: 14px;
+      color: #333;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .btn-card-action {
+      display: inline-block;
+      color: white;
+      padding: 9px 26px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-card-action:hover {
+      opacity: 0.9;
+    }
 
     /* --- TARJETAS CON FONDO Y BORDE POR COLOR --- */
 
@@ -1774,18 +2399,441 @@
     }
 
     /* --- ESTILOS CARRUSEL PATROCINADORES INFINITO --- */
+    .sponsors-section {
+      padding: 0px 0 60px 0;
+      text-align: center;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .sponsors-section h2 {
+      font-size: 48px;
+      font-weight: 900;
+      color: #0b1a30;
+      margin-bottom: 35px;
+    }
+
+    .sponsors-section h2 span {
+      color: var(--red);
+    }
+
+    .slider-container {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      padding: 10px 0;
+    }
+
+    .slider-container::before,
+    .slider-container::after {
+      content: "";
+      height: 100%;
+      position: absolute;
+      width: 80px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .slider-container::before {
+      left: 0;
+      top: 0;
+      background: linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .slider-container::after {
+      right: 0;
+      top: 0;
+      background: linear-gradient(to left, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .slider-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: scrollInfinite 25s linear infinite;
+    }
+
+    .slider-track:hover {
+      animation-play-state: paused;
+    }
+
+    .sponsor-logo {
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sponsor-logo img {
+      max-height: 70px;
+      width: auto;
+      object-fit: contain;
+      filter: grayscale(15%);
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .sponsor-logo img:hover {
+      filter: grayscale(0%);
+      transform: scale(1.08);
+    }
+
+    @keyframes scrollInfinite {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+  
+    /* --- FOOTER --- */
+    footer {
+      background: #ffffff;
+      padding-top: 40px;
+      padding-bottom: 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1.2fr 1.2fr;
+      gap: 30px;
+      padding-bottom: 40px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer-brand img {
+      height: 150px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    .footer-col-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0b1a30;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-col-title::before {
+      content: '|';
+      color: var(--red);
+      font-weight: 900;
+      margin-right: 6px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 4px;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+      color: #555;
+      font-size: 13px;
+      line-height: 2;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--red);
+    }
+
+    .footer-contact-info {
+      font-size: 13.5px;
+      color: #4a5568;
+      line-height: 1.5;
+    }
+
+    .footer-contact-info a {
+      color: #4a5568;
+      text-decoration: none;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .social-icons a {
+      color: var(--red);
+      font-size: 22px;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+      display: inline-flex;
+    }
+
+    .social-icons a:hover {
+      transform: translateY(-3px);
+    }
+
+    .copyright-footer {
+      background: var(--red);
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    
+    /* --- RESPONSIVE --- */
+    @media (max-width: 992px) {
+      .colecta-card-wrapper {
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .colecta-poster-img {
+        transform: none;
+        max-width: 100%;
+      }
+
+      .informes-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-header-content {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .search-container {
+        margin: 0;
+        width: 100%;
+      }
+
+      .right-header-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .menu-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      }
+
+      .menu-links.active {
+        display: flex;
+      }
+
+      .colecta-title {
+        font-size: 28px;
+      }
+
+      .news-grid,
+      .footer-grid,
+      .stats-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 110px;
+      }
+
+      .news-item {
+        flex-direction: column;
+      }
+
+      .news-item img, .news-body {
+        width: 100%;
+      }
+
+      .humanidad-content {
+        padding-top: 60px;
+      }
+
+      .humanidad-line1,
+      .humanidad-line3 {
+        font-size: 32px;
+      }
+
+      .humanidad-line2 {
+        font-size: 52px;
+      }
+
+      .btn-white-pill {
+        font-size: 16px;
+        padding: 10px 26px;
+      }
+
+      .footer-brand {
+        align-items: center;
+      }
+
+      /* --- BOTONES APILADOS A LA DERECHA SOBRE LA FOTO --- */
+      .banner-buttons-overlay {
+        position: absolute;
+        bottom: 8%;
+        right: 4%;
+        left: auto;
+        transform: none;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        width: auto;
+        padding: 0;
+        background: transparent;
+      }
+
+      .btn-banner-convocatoria,
+      .btn-banner-inscribete {
+        min-width: 160px;
+        width: auto;
+        padding: 8px 16px;
+        font-size: 11px;
+        text-align: center;
+      }
+
+      .informe-link {
+        width: 32%;
+      }
+
+      .informe-left, .informe-right {
+        transform: none;
+        filter: none;
+      }
+
+      .informe-center {
+        transform: none;
+        filter: none;
+      }
+    }
+
+    /* --- NOTICIAS --- */
+    .news-strip {
+      background: #0b1a30;
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      font-weight: 800;
+      letter-spacing: 2px;
+      font-size: 15px;
+      margin-top: 50px;
+    }
+
+    .news-section {
+      padding: 50px 0 70px 0;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .news-item {
+      border: 1px solid #dcdcdc;
+      border-radius: 25px;
+      padding: 16px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      background: white;
+      overflow: hidden;
+      transition: box-shadow 0.3s;
+    }
+
+    .news-item:hover {
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .news-item img {
+      width: 42%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .news-body {
+      width: 58%;
+    }
+
+    .news-body h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #000;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .news-body .date {
+      font-size: 11px;
+      color: #888;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .news-body p {
+      font-size: 11px;
+      color: #555;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .btn-read-more {
+      display: inline-block;
+      background: #e5e5e5;
+      color: #333;
+      padding: 4px 16px;
+      border-radius: 15px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-read-more:hover {
+      background: var(--navy);
+      color: white;
+    }
+
+    /* --- ESTILOS CARRUSEL PATROCINADORES INFINITO (LOGOS MÁS GRANDES) --- */
   .sponsors-section {
-    padding: 0px 0 60px 0;
+    padding: 20px 0 60px 0;
     text-align: center;
     background: #ffffff;
     overflow: hidden;
   }
 
   .sponsors-section h2 {
-    font-size: 48px;
+    font-size: 52px;
     font-weight: 900;
     color: #0b1a30;
-    margin-bottom: 35px;
+    margin-bottom: 40px;
   }
 
   .sponsors-section h2 span {
@@ -1797,16 +2845,16 @@
     width: 100%;
     overflow: hidden;
     position: relative;
-    padding: 10px 0;
+    padding: 20px 0;                  /* Espacio extra vertical */
   }
 
-  /* Degradado suave a las orillas para un toque más profesional (Opcional) */
+  /* Degradado suave a las orillas */
   .slider-container::before,
   .slider-container::after {
     content: "";
     height: 100%;
     position: absolute;
-    width: 80px;
+    width: 100px;
     z-index: 2;
     pointer-events: none;
   }
@@ -1827,7 +2875,7 @@
   .slider-track {
     display: flex;
     align-items: center;
-    width: max-content; /* Se ajusta dinámicamente según el contenido */
+    width: max-content;
     animation: scrollInfinite 25s linear infinite;
   }
 
@@ -1837,14 +2885,14 @@
   }
 
   .sponsor-logo {
-    padding: 0 40px;
+    padding: 0 50px;                  /* Espaciado horizontal amplio */
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
   .sponsor-logo img {
-    max-height: 70px;
+    max-height: 180px;                /* AUMENTADO: antes era 70px */
     width: auto;
     object-fit: contain;
     filter: grayscale(15%);
@@ -1853,7 +2901,7 @@
 
   .sponsor-logo img:hover {
     filter: grayscale(0%);
-    transform: scale(1.08);
+    transform: scale(1.1);
   }
 
   /* ANIMACIÓN KEYFRAMES (De Derecha a Izquierda) */
@@ -1862,7 +2910,7 @@
       transform: translateX(0);
     }
     100% {
-      transform: translateX(-50%); /* Se desplaza exactamente la mitad (1er grupo de logos) */
+      transform: translateX(-50%);
     }
   }
   
@@ -1964,7 +3012,7 @@
 
     /* LOGO MÁS GRANDE */
     .footer-brand img {
-      height: 150px; /* <--- Subido de 80px a 150px para hacerlo mucho más grande */
+      height: 220px; /* <--- Subido de 80px a 150px para hacerlo mucho más grande */
       width: auto;
       max-width: 100%;
       object-fit: contain;
@@ -2163,6 +3211,113 @@
         filter: none;
       }
     }
+
+@media (max-width: 768px) {
+      .top-header-content {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .search-container {
+        margin: 0;
+        width: 100%;
+      }
+
+      .right-header-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .menu-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      }
+
+      .menu-links.active {
+        display: flex;
+      }
+
+      .colecta-title {
+        font-size: 28px;
+      }
+
+      .news-grid,
+      .footer-grid,
+      .stats-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 110px;
+      }
+
+      .news-item {
+        flex-direction: column;
+      }
+
+      .news-item img, .news-body {
+        width: 100%;
+      }
+
+      .humanidad-content {
+        padding-top: 60px;
+      }
+
+      .humanidad-line1,
+      .humanidad-line3 {
+        font-size: 32px;
+      }
+
+      .humanidad-line2 {
+        font-size: 52px;
+      }
+
+      .btn-white-pill {
+        font-size: 16px;
+        padding: 10px 26px;
+      }
+
+      .footer-brand {
+        align-items: center;
+      }
+/* --- BOTONES APILADOS A LA DERECHA EN MÓVIL --- */
+      .banner-buttons-overlay {
+        position: absolute;
+        bottom: 8%;            /* Ajusta la altura respecto al borde inferior */
+        right: 4%;             /* Pegado a la derecha */
+        left: auto;
+        transform: none;
+        flex-direction: column; /* Coloca uno arriba y otro abajo */
+        align-items: flex-end;  /* Alinea el contenido a la derecha */
+        gap: 8px;              /* Espacio vertical entre botones */
+        width: auto;
+        padding: 0;
+        background: transparent;
+      }
+
+      /* Ajuste de tamaño para que se vean compactos */
+      .btn-banner-convocatoria,
+      .btn-banner-inscribete {
+        min-width: 160px;
+        width: auto;
+        padding: 8px 16px;
+        font-size: 11px;
+        text-align: center;
+      }
+
   </style>
 </head>
 <body>
@@ -2211,7 +3366,7 @@
 
   <!-- BANNER CARRERA -->
   <section class="hero-banner">
-    <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/07/movilpreventa.png" alt="Todo México Salvando Vidas 2026 - 7ma Edición Puebla">
+    <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/07/preventa.png" alt="Todo México Salvando Vidas 2026 - 7ma Edición Puebla">
     
     <div class="banner-buttons-overlay">
       <a href="#" target="_blank" class="btn-banner-convocatoria">
@@ -2247,7 +3402,7 @@
             <span class="red-text">salvar una vida.</span>
           </h2>
 
-          <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/Grupo-65-1.png" alt="Colecta Anual 2026" class="colecta-logo">
+          <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/03/Editable-Logo-Colecta-Anual-2026-01.png" alt="Colecta Anual 2026" class="colecta-logo">
 
           <div>
             <a href="#" class="btn-red-donate">DONA AHORA</a>
