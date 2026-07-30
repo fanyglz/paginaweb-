@@ -1536,75 +1536,109 @@
       color: #ffffff;
     }
 
-    /* --- SECCIÓN INFORMES CON PERSPECTIVA 3D --- */
-    .informes-section {
-      padding: 80px 0;
-    }
+   /* --- SECCIÓN INFORMES CON PERSPECTIVA 3D --- */
+.informes-section {
+  padding: 80px 0;
+  overflow: hidden; /* Evita scrolls horizontales no deseados */
+}
 
-    .informes-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 40px;
-      align-items: center;
-    }
+.informes-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+}
 
-    .informes-covers {
-      display: flex;
-      gap: 15px;
-      justify-content: center;
-      align-items: center;
-      perspective: 1000px;
-    }
+.informes-covers {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+}
 
-    .informe-link {
-      display: inline-block;
-      text-decoration: none;
-      width: 30%;
-      transition: transform 0.4s ease, filter 0.3s ease;
-    }
+.informe-link {
+  display: inline-block;
+  text-decoration: none;
+  width: 30%;
+  transition: transform 0.4s ease, filter 0.3s ease;
+}
 
-    .informe-link img {
-      width: 100%;
-      height: auto;
-      border-radius: 4px;
-      display: block;
-    }
+.informe-link img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+}
 
-    .informe-left {
-      transform: rotateY(25deg) scale(0.95);
-      filter: drop-shadow(-10px 12px 18px rgba(0, 0, 0, 0.3));
-    }
+.informe-left {
+  transform: rotateY(25deg) scale(0.95);
+  filter: drop-shadow(-10px 12px 18px rgba(0, 0, 0, 0.3));
+}
 
-    .informe-center {
-      transform: rotateY(0deg) scale(1.05);
-      z-index: 2;
-      filter: drop-shadow(0px 12px 20px rgba(0, 0, 0, 0.25));
-    }
+.informe-center {
+  transform: rotateY(0deg) scale(1.05);
+  z-index: 2;
+  filter: drop-shadow(0px 12px 20px rgba(0, 0, 0, 0.25));
+}
 
-    .informe-right {
-      transform: rotateY(-25deg) scale(0.95);
-      filter: drop-shadow(10px 12px 18px rgba(0, 0, 0, 0.3));
-    }
+.informe-right {
+  transform: rotateY(-25deg) scale(0.95);
+  filter: drop-shadow(10px 12px 18px rgba(0, 0, 0, 0.3));
+}
 
-    .informe-link:hover {
-      transform: rotateY(0deg) scale(1.1) translateY(-10px);
-      z-index: 10;
-      filter: drop-shadow(0px 18px 25px rgba(0, 0, 0, 0.4));
-    }
+.informe-link:hover {
+  transform: rotateY(0deg) scale(1.1) translateY(-10px);
+  z-index: 10;
+  filter: drop-shadow(0px 18px 25px rgba(0, 0, 0, 0.4));
+}
 
-    .informes-text h2 {
-      font-size: 42px;
-      font-weight: 800;
-      color: #0c1c38;
-      line-height: 1.1;
-      margin-bottom: 20px;
-    }
+/* ALINEACIÓN Y COLORES DEL TEXTO (TIPO IMAGEN) */
+.informes-text {
+  text-align: center; /* Centra todo el bloque de texto */
+}
 
-    .informes-text p {
-      font-size: 15px;
-      color: #444;
-      font-weight: 500;
-    }
+.informes-text h2 {
+  font-size: 38px;
+  font-weight: 800;
+  color: #0c1c38;      /* Color Azul Oscuro */
+  line-height: 1.25;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Clase para las partes rojas del texto */
+.informes-text h2 .red-text {
+  color: #e50000;      /* Color Rojo Cruz Roja */
+}
+
+.informes-text p {
+  font-size: 15px;
+  color: #444;
+  font-weight: 500;
+  text-align: center;
+  max-width: 380px;
+  margin: 0 auto;      /* Centra el párrafo inferior */
+}
+
+/* ==========================================
+   AJUSTE RESPONSIVE MÓVIL (<= 768px)
+   ========================================== */
+@media (max-width: 768px) {
+  .informes-grid {
+    grid-template-columns: 1fr; /* 1 columna en celulares */
+    gap: 30px;
+  }
+
+  .informes-text h2 {
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+  }
+
+  .informes-text p {
+    font-size: 13px !important;
+  }
+}
 
     /* --- SECCIÓN ÁREAS DIVIDIDA (DOS FONDOS DISTINTOS) --- */
     .cerca-top {
@@ -3926,9 +3960,13 @@ footer {
       </div>
 
       <div class="informes-text">
-        <h2>Conoce cómo <span class="txt-no-break red-text">transformamos vidas</span> con tu <span class="red-text">donativo</span></h2>
-        <p>Haz clic en una portada para consultar cada informe de resultados.</p>
-      </div>
+  <h2>
+    Conoce como<br>
+    <span class="red-text">transformamos vidas</span><br>
+    con tu <span class="red-text">donativo</span>
+  </h2>
+  <p>Haz clic en una portada para consultar cada informe de resultados.</p>
+</div>
     </div>
   </div>
 </section>
