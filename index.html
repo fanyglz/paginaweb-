@@ -2967,97 +2967,133 @@ html, body {
       }
     
 
+/* --- NOTICIAS --- */
+.news-strip {
+  background: #0b1a30;
+  color: white;
+  text-align: center;
+  padding: 10px 0;
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 15px;
+  margin-top: 50px;
+}
 
-    /* --- NOTICIAS --- */
-    .news-strip {
-      background: #0b1a30;
-      color: white;
-      text-align: center;
-      padding: 10px 0;
-      font-weight: 800;
-      letter-spacing: 2px;
-      font-size: 15px;
-      margin-top: 50px;
-    }
+.news-section {
+  padding: 50px 0 70px 0;
+}
 
-    .news-section {
-      padding: 50px 0 70px 0;
-    }
+.news-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
 
-    .news-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
-    }
+/* TARJETA CON BORDE NEGRO NOTABLE */
+.news-item {
+  border: 2px solid #000000 !important; /* BORDE NEGRO VISIBLE */
+  border-radius: 25px;
+  padding: 16px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: white;
+  overflow: hidden;
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
 
-    /* TARJETA CON BORDE NEGRO NOTABLE */
-    .news-item {
-      border: 2px solid #000000 !important; /* BORDE NEGRO VISIBLE */
-      border-radius: 25px;
-      padding: 16px;
-      display: flex;
-      gap: 20px;
-      align-items: center;
-      background: white;
-      overflow: hidden;
-      transition: box-shadow 0.3s, border-color 0.3s;
-    }
+.news-item:hover {
+  box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+  border-color: #000000; /* Asegura que el borde se mantenga bien definido */
+}
 
-    .news-item:hover {
-      box-shadow: 0 5px 15px rgba(0,0,0,0.12);
-      border-color: #000000; /* Asegura que el borde se mantenga bien definido */
-    }
+.news-item img {
+  width: 42%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 18px;
+}
 
-    .news-item img {
-      width: 42%;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 18px;
-    }
+.news-body {
+  width: 58%;
+}
 
-    .news-body {
-      width: 58%;
-    }
+.news-body h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #000;
+  line-height: 1.25;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
 
-    .news-body h4 {
-      font-size: 15px;
-      font-weight: 800;
-      color: #000;
-      line-height: 1.25;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
+.news-body .date {
+  font-size: 11px;
+  color: #888;
+  display: block;
+  margin-bottom: 8px;
+}
 
-    .news-body .date {
-      font-size: 11px;
-      color: #888;
-      display: block;
-      margin-bottom: 8px;
-    }
+.news-body p {
+  font-size: 11px;
+  color: #555;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
 
-    .news-body p {
-      font-size: 11px;
-      color: #555;
-      line-height: 1.4;
-      margin-bottom: 12px;
-    }
+.btn-read-more {
+  display: inline-block;
+  background: #e5e5e5;
+  color: #333;
+  padding: 4px 16px;
+  border-radius: 15px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.2s, color 0.2s;
+}
 
-    .btn-read-more {
-      display: inline-block;
-      background: #e5e5e5;
-      color: #333;
-      padding: 4px 16px;
-      border-radius: 15px;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      transition: background 0.2s, color 0.2s;
-    }
+.btn-read-more:hover {
+  background: var(--navy);
+  color: white;
+}
 
-    .btn-read-more:hover {
-      background: var(--navy);
-      color: white;
-    }
+/* ==========================================
+   AJUSTE DE TARJETAS NOTICIAS EN MÓVIL (<= 768px)
+   ========================================== */
+@media (max-width: 768px) {
+  .news-section {
+    padding: 30px 15px 50px 15px !important; /* Margen lateral para que no toque las orillas */
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr; /* Pasa a 1 columna */
+    gap: 25px; /* Separación vertical entre una tarjeta y otra */
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .news-item {
+    flex-direction: column; /* Coloca la imagen arriba y el texto abajo en celular */
+    align-items: stretch;
+    padding: 16px;
+    margin: 0 auto;
+    width: calc(100% - 10px); /* Margen pequeño de seguridad lateral */
+    box-sizing: border-box;
+  }
+
+  .news-item img {
+    width: 100%; /* La imagen abarca todo el ancho de la tarjeta en móvil */
+    height: auto;
+    max-height: 220px;
+    margin-bottom: 10px;
+  }
+
+  .news-body {
+    width: 100%;
+    text-align: center; /* Centra el texto como en tu captura de móvil */
+  }
+}
 
     /* --- ESTILOS CARRUSEL PATROCINADORES INFINITO (LOGOS MÁS GRANDES) --- */
   .sponsors-section {
@@ -3551,8 +3587,7 @@ footer {
         font-size: 11px;
         text-align: center;
       }
-
-      /* ==========================================
+/* ==========================================
    1. SECCIÓN PATROCINADORES / AGRADECIMIENTOS
    ========================================== */
 .sponsors-section {
@@ -3706,27 +3741,44 @@ footer {
    ========================================== */
 @media (max-width: 768px) {
   .sponsors-section h2 {
-    font-size: 20px !important; /* Ajuste para que las letras no se vean gigantes */
+    font-size: 20px !important;
     line-height: 1.25;
     padding: 0 15px;
+  }
+
+  /* 1. Oculta el logo en celulares */
+  .footer-brand {
+    display: none !important;
   }
 
   .footer-grid {
     grid-template-columns: 1fr; /* Una sola columna en celulares */
     gap: 20px;
+    padding-left: 20px !important;  /* Margen lateral para alineación limpia */
+    padding-right: 20px !important;
   }
 
-  .footer-brand {
-    text-align: center;
+  /* 2. Alinea todos los elementos a la izquierda */
+  .footer-col,
+  .footer-contact-info,
+  .footer-col ul,
+  .footer-col ul li {
+    text-align: left !important;
   }
 
-  .footer-brand img {
-    margin: 0 auto;
+  .footer-col-title {
+    justify-content: flex-start !important;
+    text-align: left !important;
   }
 
-  /* Si deseas que en celular funcionen como acordeones desplegables */
+  .social-icons {
+    justify-content: flex-start !important; /* Mantiene íconos de redes a la izquierda */
+  }
+
+  /* Acordeones desplegables */
   .footer-accordion summary {
     cursor: pointer;
+    text-align: left !important;
   }
 }
 
