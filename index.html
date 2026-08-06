@@ -193,6 +193,7 @@
       z-index: 10;
       align-items: center;
     }
+
 /* ==========================================
    CONTENEDOR DE BOTONES (SOBRE LA IMAGEN)
    ========================================== */
@@ -210,13 +211,13 @@
   display: block !important;
 }
 
-/* Forzar horizontal en computadora */
+/* Base escritorio */
 .banner-buttons-overlay {
   position: absolute !important;
   right: 5% !important;
-  bottom: 8% !important;
+  bottom: 38% !important;
   display: flex !important;
-  flex-direction: row !important; /* <--- Obliga a estar uno al lado del otro */
+  flex-direction: row !important;
   align-items: center !important;
   gap: 15px !important;
   z-index: 20 !important;
@@ -224,59 +225,194 @@
 }
 
 /* ==========================================
-   BOTONES EN COMPUTADORA (FOTO 1)
+   VERSION COMPUTADORA (ALINEADOS Y MÁS ANCHOS)
    ========================================== */
+@media screen and (min-width: 992px) {
+  .hero-banner {
+    position: relative !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
 
-/* Botón 1: CONOCE LA CONVOCATORIA (Borde fino gris, fondo blanco con sombra suave 3D) */
-.btn-banner-convocatoria {
-  display: inline-block !important;
-  text-align: center !important;
-  text-decoration: none !important;
-  font-weight: 900 !important;
-  font-size: 13px !important;
-  line-height: 1.15 !important;
-  padding: 10px 24px !important;
-  border-radius: 30px !important;
-  background: linear-gradient(180deg, #ffffff 0%, #f4f4f4 100%) !important;
-  color: #e50000 !important;
-  border: 1px solid #cccccc !important;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2), inset 0 1px 0 #ffffff !important;
-  text-transform: uppercase !important;
-  white-space: nowrap !important;
-  min-width: 180px !important;
-  cursor: pointer !important;
+  .hero-banner picture, 
+  .hero-banner img {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  /* Posicionamiento general */
+  .banner-buttons-overlay {
+    position: absolute !important;
+    top: 46% !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: 5% !important;           
+    transform: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;  
+    gap: 20px !important;            
+    z-index: 999 !important;
+    width: auto !important;
+  }
+
+  /* Botón 1 (Superior): Conoce la convocatoria */
+  .btn-banner-convocatoria {
+    display: inline-block !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    font-weight: 900 !important;
+    font-size: 16px !important;
+    line-height: 1.15 !important;
+    padding: 18px 60px !important;   /* <--- Relleno horizontal ampliado a 60px */
+    border-radius: 40px !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f4f4f4 100%) !important;
+    color: #e50000 !important;
+    border: 1px solid #cccccc !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.28), inset 0 1px 0 #ffffff !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+    min-width: 390px !important;     /* <--- Ancho mínimo ampliado de 390px a 440px */
+    cursor: pointer !important;
+    transform: none !important;
+  }
+
+  .btn-banner-convocatoria:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #e8e8e8 100%) !important;
+    transform: translateY(-2px) !important;
+  }
+
+  /* Botón 2 (Inferior): Inscríbete ahora */
+  .btn-banner-inscribete {
+    display: inline-block !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    font-weight: 900 !important;
+    font-size: 16px !important;
+    line-height: 1.15 !important;
+    padding: 18px 60px !important;   /* <--- Relleno horizontal ampliado a 60px */
+    border-radius: 40px !important;
+    background: linear-gradient(180deg, #ff1a1a 0%, #cc0000 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+    min-width: 390px !important;     /* <--- Ancho mínimo ampliado de 390px a 440px */
+    cursor: pointer !important;
+    transform: none !important;
+  }
+
+  .btn-banner-inscribete:hover {
+    background: linear-gradient(180deg, #ff3333 0%, #b30000 100%) !important;
+    transform: translateY(-2px) !important;
+  }
 }
 
-.btn-banner-convocatoria:hover {
-  background: linear-gradient(180deg, #ffffff 0%, #e8e8e8 100%) !important;
-  transform: translateY(-2px) !important;
-}
+/* ==========================================
+   VERSION MÓVIL (AMBOS BOTONES CORTAN FRASE)
+   ========================================== */
+@media screen and (max-width: 991px) {
+  .hero-banner {
+    position: relative !important;
+  }
 
-/* Botón 2: INSCRÍBETE AHORA (Rojo 3D brillante) */
-.btn-banner-inscribete {
-  display: inline-block !important;
-  text-align: center !important;
-  text-decoration: none !important;
-  font-weight: 900 !important;
-  font-size: 13px !important;
-  line-height: 1.15 !important;
-  padding: 10px 24px !important;
-  border-radius: 30px !important;
-  background: linear-gradient(180deg, #ff1a1a 0%, #cc0000 100%) !important;
-  color: #ffffff !important;
-  border: none !important;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
-  text-transform: uppercase !important;
-  white-space: nowrap !important;
-  min-width: 180px !important;
-  cursor: pointer !important;
-}
+  .banner-buttons-overlay {
+    position: absolute !important;
+    top: 42% !important;
+    bottom: auto !important; 
+    left: auto !important;
+    right: 3% !important;
+    transform: none !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 6px !important;
+    width: auto !important;
+    z-index: 999 !important;
+  }
 
-.btn-banner-inscribete:hover {
-  background: linear-gradient(180deg, #ff3333 0%, #b30000 100%) !important;
-  transform: translateY(-2px) !important;
-}
+  /* Aplica a ambos botones para obligar la división del texto */
+  .banner-buttons-overlay .btn-banner-convocatoria,
+  .banner-buttons-overlay .btn-banner-inscribete {
+    width: auto !important;
+    min-width: 110px !important;
+    max-width: 130px !important;       /* <--- Ancho reducido para forzar salto de línea en ambos */
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+    padding: 6px 10px !important;
+    white-space: normal !important;    /* <--- Habilita el texto en 2 renglones */
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
 
+  /* Escalón 1 (Superior) */
+  .banner-buttons-overlay .btn-banner-convocatoria {
+    transform: translateX(-18px) !important;
+  }
+
+  .banner-buttons-overlay .btn-banner-convocatoria:hover {
+    transform: translateX(-18px) translateY(-2px) !important;
+  }
+
+  /* Escalón 2 (Inferior) */
+  .banner-buttons-overlay .btn-banner-inscribete {
+    transform: translateX(0px) !important;
+  }
+
+  .banner-buttons-overlay .btn-banner-inscribete:hover {
+    transform: translateY(-2px) !important;
+  }
+}
+/* ==========================================
+   VERSION MÓVIL (BOTONES MÁS ARRIBA)
+   ========================================== */
+@media screen and (max-width: 991px) {
+  .hero-banner {
+    position: relative !important;
+  }
+
+  .banner-buttons-overlay {
+    position: absolute !important;
+    top: 30% !important;            /* <--- Reducido del 42% para subir el bloque */
+    bottom: auto !important; 
+    left: auto !important;
+    right: 5% !important;
+    transform: none !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 6px !important;
+    width: auto !important;
+    z-index: 999 !important;
+  }
+
+  /* Botón superior */
+  .banner-buttons-overlay .btn-banner-convocatoria {
+    width: auto !important;
+    min-width: 100px !important;
+    font-size: 10px !important;
+    padding: 8px 16px !important;
+    transform: translateX(-20px) !important;
+  }
+
+  .banner-buttons-overlay .btn-banner-convocatoria:hover {
+    transform: translateX(-20px) translateY(-2px) !important;
+  }
+
+  /* Botón inferior */
+  .banner-buttons-overlay .btn-banner-inscribete {
+    width: auto !important;
+    min-width: 100px !important;
+    font-size: 10px !important;
+    padding: 8px 16px !important;
+    transform: translateX(0px) !important;
+  }
+
+  .banner-buttons-overlay .btn-banner-inscribete:hover {
+    transform: translateY(-2px) !important;
+  }
+}
 
 /* ==========================================
    CAMBIO AUTOMÁTICO A MÓVIL (<= 768px - FOTO 2)
@@ -1354,7 +1490,8 @@
     margin-top: 10px !important;    /* Pegado también en celular */
   }
 }
-//* --- SECCIÓN COLECTA --- */
+
+/*Seleccion colecta */
 .colecta-section {
   position: relative;
   padding: 220px 0 !important; /* Espacio vertical para revelar el patrón arriba y abajo */
@@ -3846,38 +3983,45 @@ footer {
         <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/Emblema-CRM-Puebla-02-scaled.png" alt="Cruz Roja Logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/1/1a/Cruz_Roja_Mexicana.svg'">
       </a>
 
-      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false"><i class="fas fa-bars"></i></button>
+     <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false"><i class="fas fa-bars"></i></button>
 
       <ul class="menu-links" id="menuLinks">
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="#">Conócenos</a></li>
-        <li><a href="#">Áreas</a></li>
-        <li><a href="#">Socorros</a></li>
-        <li><a href="#">Educación</a></li>
+        <li><a href="https://cruzrojapuebla.org/">Inicio</a></li>
+        <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Conócenos</a></li>
+        <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Áreas</a></li>
+        <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Socorros</a></li>
+        <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Educación</a></li>
         <li><a href="noticias.html">Noticias</a></li>
-        <li><a href="#">Contáctanos</a></li>
-        <li><a href="#">Hazte Voluntario</a></li>
+        <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Contáctanos</a></li>
+        <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Hazte Voluntario</a></li>
       </ul>
     </div>
   </nav>
 </header>
+
 <!-- BANNER CARRERA -->
 <section class="hero-banner">
   <picture>
     <!-- Imagen para Celular (<= 768px) -->
-    <source media="(max-width: 768px)" srcset="https://cruzrojapuebla.org/wp-content/uploads/2026/07/movilpreventa.png">
+    <source media="(max-width: 768px)" srcset="https://cruzrojapuebla.org/wp-content/uploads/2026/08/TMSV-2026-MOVIL.png">
     <!-- Imagen para Computadora (Escritorio) -->
-    <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/07/preventa.png" class="banner-img" alt="Todo México Salvando Vidas 2026 - 7ma Edición Puebla">
+    <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/08/BANNER.png" class="banner-img" alt="Todo México Salvando Vidas 2026 - 7ma Edición Puebla">
   </picture>
   
   <div class="banner-buttons-overlay">
-    <a href="#" target="_blank" class="btn-banner-convocatoria">
-      CONOCE LA<br>CONVOCATORIA
-    </a>
-    <a href="https://app.impulsotime.com/evento/1" target="_blank" class="btn-banner-inscribete">
-      ¡INSCRÍBETE<br>AHORA!
-    </a>
-  </div>
+  <a href="https://cruzrojapuebla.org/wp-content/uploads/2026/08/Convocatoria-TMSV-2026-PUEBLA.pdf" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     class="btn-banner-convocatoria">
+    CONOCE LA CONVOCATORIA
+  </a>
+  <a href="https://app.impulsotime.com/evento/1" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     class="btn-banner-inscribete">
+    ¡INSCRÍBETE AHORA!
+  </a>
+</div>
 </section>
   <!-- SECCIÓN HUMANIDAD -->
 <section class="humanidad-bg">
@@ -3989,44 +4133,46 @@ footer {
   </div>
   
     <!-- PARTE INFERIOR (FONDO 2) -->
-    <div class="cerca-bottom">
-      <div class="container">
-        <div class="cards-grid">
-          <!-- SOCORROS -->
-          <div class="area-card card-socorros">
-            <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/05/socoindex-scaled.png" alt="Socorros Personaje" class="person-img">
-            <h3>SOCORROS</h3>
-            <p>Se brinda atención prehospitalaria, ambulancias y rescate en zonas urbanas, marítimas y de desastre para comunidades vulnerables.</p>
-            <a href="https://cruzrojapuebla.org/socorros/" class="btn-card-action">Conocer más</a>
-          </div>
-
-          <!-- INTERVENCIÓN SOCIAL -->
-          <div class="area-card card-social">
-            <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/intervencion-ss.png" alt="Intervención Social Personaje" class="person-img">
-            <h3>INTERVENCIÓN SOCIAL</h3>
-            <p>Se impulsan acciones solidarias que acompañan a personas y comunidades, promoviendo apoyo, bienestar e inclusión social.</p>
-            <a href="https://cruzrojapuebla.org/juventud-2/" class="btn-card-action">Conocer más</a>
-          </div>
-
-          <!-- EDUCACIÓN -->
-          <div class="area-card card-educacion">
-            <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/educacionn.png" alt="Educación Personaje" class="person-img">
-            <h3>EDUCACIÓN</h3>
-            <p>Se fomenta cultura del autocuidado y prevención mediante cursos de primeros auxilios, RCP y manejo de riesgos.</p>
-            <a href="https://cruzrojapuebla.org/educacion/" class="btn-card-action">Conocer más</a>
-          </div>
-
-          <!-- SERVICIOS MÉDICOS -->
-          <div class="area-card card-medicos">
-            <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/serviciosmedicoss.png" alt="Servicios Médicos Personaje" class="person-img">
-            <h3>SERVICIOS MÉDICOS</h3>
-            <p>Se ofrece atención médica accesible, humana y de calidad mediante red hospitalaria, consultas y servicios de salud.</p>
-            <a href="https://hospitalcruzrojapuebla.mx/" class="btn-card-action">Conocer más</a>
-          </div>
-        </div>
+<div class="cerca-bottom">
+  <div class="container">
+    <div class="cards-grid">
+      
+      <!-- SOCORROS -->
+      <div class="area-card card-socorros">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/05/socoindex-scaled.png" alt="Socorros Personaje" class="person-img">
+        <h3>SOCORROS</h3>
+        <p>Se brinda atención prehospitalaria, ambulancias y rescate en zonas urbanas, marítimas y de desastre para comunidades vulnerables.</p>
+        <a href="#" onclick="alert('Disponible próximamente'); return false;" class="btn-card-action">Conocer más</a>
       </div>
+
+      <!-- INTERVENCIÓN SOCIAL -->
+      <div class="area-card card-social">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/intervencion-ss.png" alt="Intervención Social Personaje" class="person-img">
+        <h3>INTERVENCIÓN SOCIAL</h3>
+        <p>Se impulsan acciones solidarias que acompañan a personas y comunidades, promoviendo apoyo, bienestar e inclusión social.</p>
+        <a href="#" onclick="alert('Disponible próximamente'); return false;" class="btn-card-action">Conocer más</a>
+      </div>
+
+      <!-- EDUCACIÓN -->
+      <div class="area-card card-educacion">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/educacionn.png" alt="Educación Personaje" class="person-img">
+        <h3>EDUCACIÓN</h3>
+        <p>Se fomenta cultura del autocuidado y prevención mediante cursos de primeros auxilios, RCP y manejo de riesgos.</p>
+        <a href="#" onclick="alert('Disponible próximamente'); return false;" class="btn-card-action">Conocer más</a>
+      </div>
+
+      <!-- SERVICIOS MÉDICOS -->
+      <div class="area-card card-medicos">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/serviciosmedicoss.png" alt="Servicios Médicos Personaje" class="person-img">
+        <h3>SERVICIOS MÉDICOS</h3>
+        <p>Se ofrece atención médica accesible, humana y de calidad mediante red hospitalaria, consultas y servicios de salud.</p>
+        <a href="https://hospitalcruzrojapuebla.mx/" class="btn-card-action">Conocer más</a>
+      </div>
+
     </div>
-  </section>
+  </div>
+</div>
+</section>
 
   <!-- CINTILLA DE NOTICIAS -->
   <div class="news-strip">
@@ -4120,14 +4266,14 @@ footer {
       <details class="footer-accordion">
         <summary class="footer-col-title">Nuestras coordinaciones</summary>
         <ul>
-          <li><a href="#">Socorros</a></li>
+          <li><a href="https://cruzrojapuebla.org/socorros/">Socorros</a></li>
           <li><a href="#">Voluntariado</a></li>
           <li><a href="#">Capacitación</a></li>
-          <li><a href="#">Escuela de Enfermería</a></li>
+          <li><a href="https://cruzrojapuebla.org/educacion/">Escuela de Enfermería</a></li>
           <li><a href="#">Juventud</a></li>
           <li><a href="#">Damas Voluntarias</a></li>
           <li><a href="#">Veteranos</a></li>
-          <li><a href="#">Servicios Médicos</a></li>
+          <li><a href="https://hospitalcruzrojapuebla.mx/">Servicios Médicos</a></li>
         </ul>
       </details>
     </div>
@@ -4137,7 +4283,7 @@ footer {
       <details class="footer-accordion">
         <summary class="footer-col-title">Soporte</summary>
         <ul>
-          <li><a href="#">Aviso de privacidad</a></li>
+          <li><a href="https://cruzrojapuebla.org/wp-content/uploads/2026/07/Aviso-de-Privacidad-Ciudad-de-Puebla.pdf">Aviso de privacidad</a></li>
           <li><a href="#">Política de cookies</a></li>
           <li><a href="#">Bolsa de Trabajo</a></li>
           <li><a href="#">Noticias</a></li>

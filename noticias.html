@@ -6,732 +6,1544 @@
   <title>Noticias - Cruz Roja Mexicana Ciudad de Puebla</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
-  <style>
-    /* ==========================================
-       VARIABLES Y RESET BASICO
-       ========================================== */
-    :root {
-      --primary-red: #e30613;
-      --dark-red: #b8050f;
-      --text-dark: #222222;
-      --text-muted: #666666;
-      --bg-light: #f7f7f7;
-      --card-bg-default: #e7e8e2;
-      --card-bg-highlight: #f8c0c4;
-      --card-border-radius: 18px;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap');
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+/* ==========================================
+   VARIABLES Y RESET GENERAL
+   ========================================== */
+:root {
+  --primary-red: #d32f2f;
+  --dark-red: #b71c1c;
+  --text-dark: #111111;
+  --text-muted: #555555;
+  --font-main: 'Poppins', sans-serif;
+}
 
-    body {
-      background-color: #ffffff;
-      color: var(--text-dark);
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+}
 
-    img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
+body {
+  background-color: #ffffff;
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+  width: 100%;
+}
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
 
-    /* ==========================================
-       TOPBAR & HEADER RESPONSIVO
-       ========================================== */
-    .top-bar {
-      background-color: #404040;
-      color: white;
-      padding: 8px 5%;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-    }
+/* ==========================================
+   TOPBAR Y HEADER RESPONSIVO
+   ========================================== */
+.top-bar {
+  background-color: #6e777d;
+  color: #ffffff;
+  padding: 12px 5%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+  font-size: 15px;
+  flex-wrap: wrap;
+}
 
-    .top-bar-right {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
+.search-box {
+  background: #ffffff;
+  border-radius: 25px;
+  padding: 5px 6px 5px 20px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 280px;
+}
 
-    .search-box {
-      background: #e0e0e0;
-      border-radius: 20px;
-      padding: 4px 12px;
-      display: flex;
-      align-items: center;
-    }
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  color: #666;
+  width: 100%;
+  font-family: var(--font-main);
+}
 
-    .search-box input {
-      border: none;
-      background: transparent;
-      outline: none;
-      padding: 2px 5px;
-      font-size: 12px;
-      width: 100px;
-    }
+.search-btn {
+  background-color: #e0e0e0;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #555;
+  flex-shrink: 0;
+}
 
-    .btn-donar {
-      background-color: var(--primary-red);
-      color: white;
-      font-weight: bold;
-      padding: 6px 16px;
-      border-radius: 20px;
-      border: none;
-      cursor: pointer;
-      text-transform: uppercase;
-      font-size: 11px;
-    }
+.phone-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 5%;
-      border-bottom: 1px solid #eee;
-      position: relative;
-    }
+.phone-link strong {
+  font-weight: 800;
+  margin-left: 4px;
+}
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: bold;
-      font-size: 12px;
-      line-height: 1.2;
-    }
+.phone-link:hover {
+  text-decoration: underline;
+}
 
-    .logo-cross {
-      color: var(--primary-red);
-      font-size: 32px;
-    }
+.btn-donar {
+  background-color: var(--primary-red);
+  color: #ffffff;
+  font-weight: 800;
+  padding: 10px 24px;
+  border-radius: 20px;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+  text-align: center;
+}
 
-    /* Menú Hamburguesa para Móvil */
-    .menu-toggle {
-      display: none;
-      font-size: 24px;
-      background: none;
-      border: none;
-      color: var(--text-dark);
-      cursor: pointer;
-    }
+.btn-donar:hover {
+  background-color: var(--dark-red);
+}
 
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 15px;
-      font-size: 13px;
-      font-weight: 600;
-    }
+header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  z-index: 1000;
+}
 
-    nav ul li a:hover, nav ul li a.active {
-      color: var(--primary-red);
-    }
+.logo-img {
+  height: 55px;
+  width: auto;
+  display: block;
+}
 
-    /* ==========================================
-       HERO BANNER RESPONSIVO
-       ========================================== */
-    .hero-banner {
-      background-color: #797d71;
-      background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 0);
-      background-size: 20px 20px;
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 30px 5%;
-      min-height: 220px;
-      gap: 30px;
-    }
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  padding: 0;
+}
 
-    .hero-img {
-      width: 100%;
-      max-width: 220px;
-      border-radius: 8px;
-    }
+nav ul li a {
+  text-decoration: none;
+  color: #111111;
+  transition: color 0.2s;
+}
 
-    .hero-text {
-      max-width: 500px;
-    }
+nav ul li a:hover, 
+nav ul li a.active {
+  color: var(--primary-red);
+}
 
-    .hero-text h1 {
-      font-size: clamp(32px, 5vw, 54px);
-      font-weight: 900;
-      letter-spacing: 2px;
-      line-height: 1;
-      margin-bottom: 8px;
-    }
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-dark);
+}
 
-    .hero-text p {
-      font-size: clamp(14px, 2vw, 20px);
-      font-weight: 300;
-    }
+/* ==========================================
+   HERO BANNER NOTICIAS (SOBRESALIENTE FIX)
+   ========================================== */
+header {
+  position: relative;
+  z-index: 1; /* Mantiene el header en una capa inferior a la chica */
+}
 
-    /* ==========================================
-       CONTENIDO Y SECCIÓN DE NOTICIAS
-       ========================================== */
-    main {
-      padding: 25px 5%;
-      max-width: 1200px;
-      margin: 0 auto;
-      width: 100%;
-      flex: 1;
-    }
+.news-hero {
+  width: 100%;
+  background-color: #8a8d7a;
+  background-image: url('https://cruzrojapuebla.org/wp-content/uploads/2026/08/Grupo-1159.png');
+  background-repeat: repeat;
+  background-position: center;
+  background-size: auto;
+  position: relative;
+  overflow: visible !important; /* Asegura que ningún recorte tape la cabeza */
+  display: flex;
+  align-items: center;
+  min-height: 380px;
+  margin-top: 0;
+  z-index: 10; /* Eleva todo el banner por encima del flujo normal */
+}
 
-    .news-container {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 25px;
-    }
+.news-hero-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  height: 100%;
+  overflow: visible !important;
+}
 
-    /* Sidebar de Meses */
-    .months-sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+.news-hero-image {
+  flex: 1;
+  max-width: 380px;
+  display: flex;
+  align-items: flex-end;
+  align-self: flex-end;
+  position: relative;
+  z-index: 100; /* Asegura que la capa de la imagen sea la dominante */
+}
 
-    .btn-month {
-      background-color: #e0e0db;
-      border: none;
-      padding: 12px 15px;
-      border-radius: 12px;
-      font-weight: bold;
-      font-size: 13px;
-      text-transform: uppercase;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      white-space: nowrap;
-    }
+.news-hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  position: relative;
+  
+  /* CÓDIGO CLAVE DE POSICIONAMIENTO SIN RECORTE */
+  top: -40px; /* Eleva la imagen sobre la franja blanca sin romper el contenedor */
+  margin-bottom: -75px; /* Compensa la altura inferior para evitar huecos en la base */
+  transform: scale(1.12);
+  transform-origin: bottom center;
+}
 
-    .btn-month:hover, .btn-month.active {
-      background-color: var(--primary-red);
-      color: white;
-    }
+.news-hero-content {
+  flex: 1.2;
+  color: #ffffff;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 20px;
+  padding-left: 60px; /* Separación con respecto a la chica */
+}
 
-    /* Grid de Noticias Adaptable */
-    .news-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
-    }
+.news-hero-title {
+  font-size: clamp(55px, 7.5vw, 105px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  color: #ffffff;
+}
 
-    .news-card {
-      border-radius: var(--card-border-radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s;
-    }
+.news-hero-subtitle {
+  font-size: clamp(18px, 2.3vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  max-width: 520px;
+}
 
-    .news-card.bg-gray { background-color: var(--card-bg-default); }
-    .news-card.bg-pink { background-color: var(--card-bg-highlight); }
+/* ==========================================
+   SECCIÓN PRINCIPAL Y GRILLA DE NOTICIAS
+   ========================================== */
+main {
+  padding: 40px 5%;
+  max-width: 1250px;
+  margin: 0 auto;
+  width: 100%;
+  flex: 1;
+}
 
-    .news-card:hover { transform: translateY(-3px); }
+.news-container {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 30px;
+}
 
-    .card-img {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 12px;
-    }
+/* Sidebar de Meses */
+.months-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
 
-    .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      text-transform: uppercase;
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
+.btn-month {
+  background-color: #e2e2d8;
+  border: none;
+  padding: 14px 18px;
+  border-radius: 0 16px 16px 0;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  color: #111111;
+  width: 100%;
+  transition: background-color 0.2s, transform 0.2s;
+}
 
-    .card-date {
-      font-size: 11px;
-      font-style: italic;
-      color: #555;
-      margin-bottom: 10px;
-    }
+.btn-month:hover, 
+.btn-month.active {
+  background-color: #d6d6cb;
+  color: #000000;
+}
 
-    .card-excerpt {
-      font-size: 12px;
-      line-height: 1.4;
-      color: #333;
-      margin-bottom: 15px;
-    }
+/* Grilla de Noticias */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 22px;
+}
 
-    .btn-read-more {
-      align-self: flex-end;
-      background-color: var(--primary-red);
-      color: white;
-      border: none;
-      padding: 8px 18px;
-      border-radius: 15px;
-      font-size: 11px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+.news-card {
+  border-radius: 22px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+  transition: transform 0.2s;
+}
 
-    /* ==========================================
-       VISTA DETALLE (DETALLE DE NOTICIA)
-       ========================================== */
-    .single-news-view {
-      display: none;
-    }
+.news-card:hover { 
+  transform: translateY(-3px); 
+}
 
-    .btn-back {
-      background: none;
-      border: none;
-      color: var(--primary-red);
-      font-weight: bold;
-      cursor: pointer;
-      margin-bottom: 20px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-    }
+.bg-beige { background-color: #e6e6dc; }
+.bg-pink  { background-color: #f8bebe; }
+.bg-warm  { background-color: #ebdcba; }
+.bg-gray  { background-color: #e2e3db; }
 
-    .article-title {
-      font-size: clamp(20px, 4vw, 32px);
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 5px;
-    }
+.card-img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 14px;
+}
 
-    .article-date {
-      font-style: italic;
-      color: #666;
-      margin-bottom: 20px;
-      font-size: 13px;
-    }
+.card-title {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.3;
+  margin-bottom: 6px;
+  color: #000;
+}
 
-    .article-banner {
-      width: 100%;
-      max-height: 380px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 25px;
-    }
+.card-date {
+  font-size: 11px;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 10px;
+}
 
-    .article-layout {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 30px;
-      line-height: 1.6;
-      font-size: 14px;
-    }
+.card-excerpt {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #222;
+  margin-bottom: 18px;
+}
 
-    .article-inline-img {
-      width: 100%;
-      border-radius: 12px;
-      margin: 15px 0;
-    }
+.btn-read-more {
+  align-self: flex-end;
+  background-color: var(--primary-red);
+  color: white;
+  border: none;
+  padding: 7px 18px;
+  border-radius: 15px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(211, 47, 47, 0.3);
+  transition: background-color 0.2s;
+}
 
-    /* ==========================================
-       FOOTER RESPONSIVO
-       ========================================== */
-    footer {
-      background-color: #f2f2f2;
-      border-top: 1px solid #ddd;
-      padding: 30px 5% 0;
-      margin-top: 40px;
-    }
+.btn-read-more:hover {
+  background-color: var(--dark-red);
+}
 
-    .footer-columns {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 25px;
-      max-width: 1200px;
-      margin: 0 auto 30px;
-      font-size: 12px;
-    }
+/* ==========================================
+   VISTA DETALLE DE NOTICIA
+   ========================================== */
+.single-news-view {
+  display: none;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 60px;
+}
 
-    .footer-col h4 {
-      font-size: 13px;
-      margin-bottom: 10px;
-    }
+.btn-back {
+  background: none;
+  border: none;
+  color: var(--primary-red);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s;
+}
 
-    .footer-col h4::before {
-      content: '|';
-      color: var(--primary-red);
-      margin-right: 5px;
-      font-weight: bold;
-    }
+.btn-back:hover {
+  text-decoration: underline;
+  color: var(--dark-red);
+}
 
-    .footer-col ul { list-style: none; }
-    .footer-col ul li { margin-bottom: 6px; color: #555; }
+.back-bottom-container {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
 
-    .social-icons {
-      display: flex;
-      gap: 12px;
-      margin-top: 10px;
-    }
+.article-banner-box {
+  position: relative;
+  width: 100%;
+  min-height: 250px;
+  max-height: 420px;
+  margin-bottom: 30px;
+  overflow: hidden;
+  border-radius: 12px;
+}
 
-    .social-icons a {
-      color: var(--primary-red);
-      font-size: 16px;
-    }
+.article-banner {
+  width: 100%;
+  height: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  display: block;
+}
 
-    .footer-bottom {
-      background-color: var(--primary-red);
-      color: white;
-      text-align: center;
-      padding: 8px 5%;
-      font-size: 11px;
-      margin: 0 -5.3%;
-      font-weight: bold;
-    }
+/* Recuadro blanco del título terminado en PICO RECTO */
+.title-overlap-card {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 65%;
+  background-color: #ffffff;
+  padding: 20px 20px 0 0;
+  z-index: 2;
+  box-sizing: border-box;
+  border-top-right-radius: 0px; /* Esquina en pico recto */
+}
 
-    /* ==========================================
-       MEDIA QUERIES (DISPOSITIVOS MÓVILES)
-       ========================================== */
-    @media (max-width: 850px) {
-      .menu-toggle {
-        display: block;
-      }
+.article-title {
+  font-size: clamp(16px, 2.5vw, 28px);
+  font-weight: 900;
+  color: #000000;
+  line-height: 1.2;
+  text-transform: uppercase;
+  margin: 0 0 15px 0;
+}
 
-      nav {
-        display: none;
-        width: 100%;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        background-color: #ffffff;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        z-index: 100;
-        padding: 15px 5%;
-      }
+.article-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 20px;
+  flex-wrap: wrap;
+}
 
-      nav.open {
-        display: block;
-      }
+.article-date {
+  font-size: 14px;
+  font-style: italic;
+  color: #555555;
+}
 
-      nav ul {
-        flex-direction: column;
-        gap: 12px;
-      }
+.btn-share {
+  background: transparent;
+  border: 2px solid var(--primary-red);
+  color: var(--primary-red);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  margin-left: auto;
+}
 
-      .news-container {
-        grid-template-columns: 1fr;
-      }
+.btn-share:hover {
+  background-color: var(--primary-red);
+  color: #ffffff;
+}
 
-      /* Scroll Horizontal para los botones de meses en Celular */
-      .months-sidebar {
-        flex-direction: row;
-        overflow-x: auto;
-        padding-bottom: 10px;
-        -webkit-overflow-scrolling: touch;
-      }
+.article-body {
+  width: 100%;
+  margin-top: 20px;
+}
 
-      .btn-month {
-        flex: 0 0 auto;
-      }
+.article-p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #333333;
+  margin-bottom: 20px;
+  text-align: justify;
+}
 
-      .hero-banner {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
+/* ==========================================
+   MODAL DE COMPARTIR
+   ========================================== */
+.share-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+}
 
-    @media (max-width: 480px) {
-      .top-bar {
-        justify-content: center;
-      }
-      
-      .news-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+.share-modal.active {
+  display: flex;
+}
+
+.share-modal-content {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  max-width: 360px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.share-modal-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #111;
+}
+
+.share-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.share-icon-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: #333;
+}
+
+.share-icon-btn i {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 20px;
+  transition: transform 0.2s;
+}
+
+.share-icon-btn:hover i {
+  transform: scale(1.1);
+}
+
+.share-icon-btn.facebook i { background-color: #1877f2; }
+.share-icon-btn.twitter i  { background-color: #000000; }
+.share-icon-btn.whatsapp i { background-color: #25d366; }
+.share-icon-btn.telegram i { background-color: #0088cc; }
+
+.close-modal-btn {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #888;
+}
+
+/* ==========================================
+   GALERÍA SLIDER (PEEK VIEW CENTRADO Y FLUIDO)
+   ========================================== */
+.gallery-carousel-wrapper {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  margin-top: 35px;
+  margin-bottom: 35px;
+  overflow: hidden;
+}
+
+.gallery-carousel-track {
+  display: flex;
+  align-items: center;
+  will-change: transform;
+}
+
+.gallery-slide {
+  flex: 0 0 55%;
+  max-width: 750px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  opacity: 0.45;
+  transform: scale(0.88);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.gallery-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gallery-slide img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--primary-red);
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.carousel-btn:hover {
+  background-color: var(--primary-red);
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-btn.prev { left: 3%; }
+.carousel-btn.next { right: 3%; }
+
+/* ==========================================
+   FOOTER PRINCIPAL
+   ========================================== */
+footer {
+  background-color: #ffffff;
+  padding: 50px 0 0 0;
+  color: #333333;
+  border-top: 1px solid #e0e0e0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  padding-bottom: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 5%;
+  padding-right: 5%;
+}
+
+.footer-brand img {
+  max-width: 160px;
+  height: auto;
+}
+
+.footer-col-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0b1a30;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.footer-col-title::before {
+  content: "|";
+  color: var(--primary-red);
+  font-weight: 900;
+  font-size: 18px;
+  margin-right: 6px;
+}
+
+.footer-accordion summary {
+  list-style: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.footer-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 6px;
+}
+
+.footer-col ul li a {
+  color: #555555;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.footer-col ul li a:hover {
+  color: var(--primary-red);
+}
+
+.footer-contact-info {
+  font-size: 12px;
+  color: #555555;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+.footer-contact-info a {
+  color: #555555;
+  text-decoration: none;
+}
+
+.social-icons {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.social-icons a {
+  color: var(--primary-red);
+  font-size: 20px;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.social-icons a:hover {
+  transform: translateY(-3px);
+  color: var(--dark-red);
+}
+
+.footer-bottom-bar {
+  height: 8px;
+  background-color: var(--primary-red);
+  width: 100%;
+}
+
+/* ==========================================
+   BREAKPOINTS RESPONSIVOS (OPTIMIZADOS)
+   ========================================== */
+
+/* Laptop / Tablets Horizontales */
+@media (max-width: 1024px) {
+  nav ul {
+    gap: 18px;
+    font-size: 14px;
+  }
+}
+
+/* Tablets Verticales */
+@media (max-width: 850px) {
+  .top-bar {
+    justify-content: center;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    z-index: 100;
+    padding: 20px 8%;
+  }
+
+  nav.open, nav.active {
+    display: block;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .news-hero {
+    min-height: 320px;
+  }
+
+  .news-hero-container {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding-top: 30px;
+  }
+
+  .news-hero-content {
+    text-align: center;
+    padding-bottom: 15px;
+  }
+
+  .news-hero-subtitle {
+    margin: 0 auto;
+  }
+
+  .news-hero-image {
+    max-width: 250px;
+    align-self: center;
+  }
+
+  .news-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .months-sidebar {
+    flex-direction: row;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .months-sidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .btn-month {
+    flex: 0 0 auto;
+    border-radius: 12px;
+    padding: 10px 20px;
+    white-space: nowrap;
+  }
+
+  .gallery-slide { 
+    flex: 0 0 78%; 
+  }
+
+  .gallery-slide img {
+    height: 300px;
+  }
+}
+
+/* Teléfonos Móviles */
+@media (max-width: 480px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 12px 5%;
+    gap: 10px;
+  }
+
+  .search-box {
+    max-width: 100%;
+  }
+
+  .phone-link, .btn-donar {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  header {
+    padding: 12px 5%;
+  }
+
+  .logo-img {
+    height: 42px;
+  }
+
+  main {
+    padding: 25px 4%;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .article-banner-box {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    margin-bottom: 20px;
+  }
+
+  .article-banner {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .title-overlap-card {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 75%;
+    background-color: #ffffff;
+    padding: 12px 12px 0 0;
+    z-index: 2;
+    box-sizing: border-box;
+    border-top-right-radius: 0px; /* Se mantiene en pico en móvil */
+  }
+
+  .article-title {
+    font-size: 11px;
+    line-height: 1.15;
+    margin-bottom: 4px;
+    font-weight: 900;
+    color: #000000;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .article-meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .article-date {
+    font-size: 9px;
+  }
+
+  .btn-share {
+    margin-left: 0;
+    width: auto;
+    padding: 2px 8px;
+    font-size: 8.5px;
+    border-width: 1px;
+    justify-content: center;
+  }
+
+  .gallery-slide { 
+    flex: 0 0 85%; 
+  }
+
+  .gallery-slide img { 
+    height: 240px; 
+  }
+
+  .carousel-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .carousel-btn.prev { left: 10px; }
+  .carousel-btn.next { right: 10px; }
+
+  .footer-brand {
+    display: none !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .article-p {
+    text-align: left;
+  }
+}
+
+</style>
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <div class="top-bar">
-    <div class="search-box">
-      <i class="fa fa-search" style="color: #666; font-size: 10px;"></i>
-      <input type="text" placeholder="Buscar">
+<!-- Top Bar -->
+<div class="top-bar">
+  <form class="search-box" action="https://cruzrojapuebla.org/" method="get">
+    <input type="text" name="s" placeholder="Buscar">
+    <button class="search-btn" type="submit" aria-label="Buscar">
+      <i class="fa fa-search"></i>
+    </button>
+  </form>
+
+  <span>Emergencias: 
+    <a href="tel:2222340000" class="phone-link">
+      <strong>222 234 0000</strong>
+    </a>
+  </span>
+
+  <a href="https://donativos.cruzrojapuebla.mx/" target="_blank" class="btn-donar">
+    QUIERO DONAR
+  </a>
+</div>
+<!-- Header -->
+<header>
+  <a href="https://cruzrojapuebla.org/">
+    <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/Emblema-CRM-Puebla-02-scaled.png" alt="Cruz Roja Mexicana Puebla" class="logo-img">
+  </a>
+  
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir Menú">
+    <i class="fa fa-bars"></i>
+  </button>
+
+  <nav id="navMenu">
+    <ul class="menu-links" id="menuLinks">
+      <li><a href="https://cruzrojapuebla.org/">Inicio</a></li>
+      <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Conócenos</a></li>
+      <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Áreas</a></li>
+      <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Socorros</a></li>
+      <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Educación</a></li>
+      <li><a href="noticias.html">Noticias</a></li>
+      <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Contáctanos</a></li>
+      <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Hazte Voluntario</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Banner Hero Noticias -->
+<section class="news-hero">
+  <div class="news-hero-container">
+    <div class="news-hero-image">
+      <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/07/notif.png" alt="Voluntaria Cruz Roja Mexicana">
     </div>
-    <div class="top-bar-right">
-      <span>Emergencias: <strong>222 234 0000</strong></span>
-      <button class="btn-donar">Quiero Donar</button>
+    <div class="news-hero-content">
+      <h1 class="news-hero-title">NOTICIAS</h1>
+      <p class="news-hero-subtitle">Conoce las historias detrás de cada acción.</p>
     </div>
   </div>
+</section>
 
-  <!-- Header -->
-  <header>
-    <div class="logo">
-      <span class="logo-cross">+</span>
-      <div>
-        CRUZ ROJA<br>MEXICANA<br><small style="font-weight: normal; color: #555;">CIUDAD DE PUEBLA</small>
+<!-- CONTENEDOR PRINCIPAL -->
+<main>
+
+  <!-- VISTA 1: LISTADO DE NOTICIAS -->
+<div class="news-container" id="listView">
+  
+  <!-- Sidebar / Filtro de Meses -->
+  <aside class="months-sidebar">
+    <button class="btn-month active" onclick="filterByMonth('TODOS')">TODOS</button>
+    <button class="btn-month" onclick="filterByMonth('AGOSTO')">AGOSTO</button>
+    <button class="btn-month" onclick="filterByMonth('JULIO')">JULIO</button>
+    <button class="btn-month" onclick="filterByMonth('JUNIO')">JUNIO</button>
+    <button class="btn-month" onclick="filterByMonth('MAYO')">MAYO</button>
+    <button class="btn-month" onclick="filterByMonth('ABRIL')">ABRIL</button>
+    <button class="btn-month" onclick="filterByMonth('MARZO')">MARZO</button>
+  </aside>
+
+  <!-- Rejilla de Noticias -->
+  <section class="news-grid" id="newsGrid"></section>
+
+</div>
+
+  <!-- VISTA 2: DETALLE DE NOTICIA -->
+  <div class="single-news-view" id="detailView" style="display: none;">
+    
+    <!-- Banner Superior -->
+    <div class="article-banner-box">
+      <img src="" alt="Banner Noticia" class="article-banner" id="articleBanner">
+      
+      <div class="title-overlap-card">
+        <h2 class="article-title" id="articleTitle"></h2>
+        
+        <div class="article-meta-row">
+          <span class="article-date" id="articleDate"></span>
+          <button class="btn-share" type="button" onclick="shareArticle()">
+            <i class="fa fa-share-alt"></i> COMPARTIR
+          </button>
+        </div>
       </div>
     </div>
-    
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir Menú">
-      <i class="fa fa-bars"></i>
-    </button>
 
-    <nav id="navMenu">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="#">Conócenos</a></li>
-        <li><a href="#">Áreas</a></li>
-        <li><a href="#">Socorros</a></li>
-        <li><a href="#">Educación</a></li>
-        <li><a href="noticias.html" class="active">Noticias</a></li>
-        <li><a href="#">Contáctanos</a></li>
-        <li><a href="#">Hazte Voluntario</a></li>
-      </ul>
-    </nav>
-  </header>
+    <!-- Contenido de la Noticia -->
+    <div class="article-body">
+      <div id="topParagraphs"></div>
 
-  <!-- Hero Banner -->
-  <section class="hero-banner" id="heroBanner">
-    <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/05/V-12-1.png" alt="Voluntaria Cruz Roja" class="hero-img">
-    <div class="hero-text">
-      <h1>NOTICIAS</h1>
-      <p>Conoce las historias detrás de cada acción.</p>
-    </div>
-  </section>
+      <div class="gallery-carousel-wrapper">
+        <button class="carousel-btn prev" onclick="moveGallery(-1)" aria-label="Anterior">
+          <i class="fa fa-chevron-left"></i>
+        </button>
+        <div class="gallery-carousel-track" id="galleryTrack"></div>
+        <button class="carousel-btn next" onclick="moveGallery(1)" aria-label="Siguiente">
+          <i class="fa fa-chevron-right"></i>
+        </button>
+      </div>
 
-  <!-- Contenedor Principal -->
-  <main>
-    
-    <!-- VISTA 1: LISTADO DE NOTICIAS -->
-    <div class="news-container" id="listView">
-      
-      <!-- Sidebar de Meses con Scroll en Móvil -->
-      <aside class="months-sidebar">
-        <button class="btn-month active" onclick="filterByMonth('TODOS')">TODOS</button>
-        <button class="btn-month" onclick="filterByMonth('AGOSTO')">AGOSTO</button>
-        <button class="btn-month" onclick="filterByMonth('SEPTIEMBRE')">SEPTIEMBRE</button>
-        <button class="btn-month" onclick="filterByMonth('OCTUBRE')">OCTUBRE</button>
-        <button class="btn-month" onclick="filterByMonth('NOVIEMBRE')">NOVIEMBRE</button>
-        <button class="btn-month" onclick="filterByMonth('DICIEMBRE')">DICIEMBRE</button>
-      </aside>
-
-      <!-- Rejilla Adaptable de Noticias -->
-      <section class="news-grid" id="newsGrid">
-        <!-- Generado dinámicamente -->
-      </section>
-
+      <div id="bottomParagraphs"></div>
     </div>
 
-    <!-- VISTA 2: DETALLE DE LA NOTICIA -->
-    <div class="single-news-view" id="detailView">
+    <div class="back-bottom-container">
       <button class="btn-back" onclick="showListView()">
         <i class="fa fa-arrow-left"></i> Volver a Noticias
       </button>
-
-      <h2 class="article-title" id="articleTitle">ARRANQUE OFICIAL DE LA COLECTA ANUAL 2026</h2>
-      <p class="article-date" id="articleDate">16 de abril de 2026</p>
-
-      <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&q=80&w=1000" alt="Banner Noticia" class="article-banner">
-
-      <div class="article-layout">
-        <div>
-          <p>Durante el último año, la institución brindó más de 12 mil servicios prehospitalarios gratuitos y distribuyó 880 toneladas de ayuda humanitaria.</p>
-          <p>Durante el último año, la institución brindó más de 12 mil servicios prehospitalarios gratuitos y distribuyó 880 toneladas de ayuda humanitaria.</p>
-          
-          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=600" alt="Rescatistas" class="article-inline-img">
-          
-          <p>Durante el último año, la institución brindó más de 12 mil servicios prehospitalarios gratuitos y distribuyó 880 toneladas de ayuda humanitaria.</p>
-        </div>
-        
-        <div>
-          <p>Durante el último año, la institución brindó más de 12 mil servicios prehospitalarios gratuitos y distribuyó 880 toneladas de ayuda humanitaria.</p>
-          
-          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=600" alt="Capacitación" class="article-inline-img">
-
-          <p>Durante el último año, la institución brindó más de 12 mil servicios prehospitalarios gratuitos y distribuyó 880 toneladas de ayuda humanitaria.</p>
-        </div>
-      </div>
     </div>
 
-  </main>
+  </div>
 
-  <!-- Footer -->
-  <footer>
-    <div class="footer-columns">
-      <div class="footer-col">
-        <div class="logo" style="margin-bottom: 10px;">
-          <span class="logo-cross">+</span>
-          <div>CRUZ ROJA<br>MEXICANA<br><small>CIUDAD DE PUEBLA</small></div>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4>Nosotros</h4>
+</main>
+
+<!-- MODAL PARA COMPARTIR EN ESCRITORIO -->
+<div class="share-modal" id="shareModal">
+  <div class="share-modal-content">
+    <button class="close-modal-btn" onclick="closeShareModal()">&times;</button>
+    <h3 class="share-modal-title">Compartir Noticia</h3>
+    
+    <div class="share-buttons-grid">
+      <a href="#" id="shareFB" target="_blank" rel="noopener noreferrer" class="share-icon-btn facebook">
+        <i class="fab fa-facebook-f"></i>
+        <span>Facebook</span>
+      </a>
+      <a href="#" id="shareTW" target="_blank" rel="noopener noreferrer" class="share-icon-btn twitter">
+        <i class="fab fa-x-twitter"></i>
+        <span>X</span>
+      </a>
+      <a href="#" id="shareWA" target="_blank" rel="noopener noreferrer" class="share-icon-btn whatsapp">
+        <i class="fab fa-whatsapp"></i>
+        <span>WhatsApp</span>
+      </a>
+      <a href="#" id="shareTG" target="_blank" rel="noopener noreferrer" class="share-icon-btn telegram">
+        <i class="fab fa-telegram-plane"></i>
+        <span>Telegram</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-grid">
+    <!-- COLUMNA 1: LOGO -->
+    <div class="footer-col footer-brand">
+      <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/06/EMBLEMA-LOCAL-CD.-DE-PUEBLA-scaled.png" alt="Cruz Roja Mexicana Ciudad de Puebla" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/1/1a/Cruz_Roja_Mexicana.svg'">
+    </div>
+
+    <!-- COLUMNA 2: NOSOTROS Y CONTACTO -->
+    <div class="footer-col">
+      <!-- Nosotros (Acordeón) -->
+      <details class="footer-accordion">
+        <summary class="footer-col-title">Nosotros</summary>
         <ul>
-          <li>Conócenos</li>
-          <li>Transparencia</li>
-          <li>Donativos</li>
+          <li><a href="https://cruzrojapuebla.org/conocenos/">Conócenos</a></li>
+          <li><a href="#">Transparencia</a></li>
+          <li><a href="https://cruzrojapuebla.org/donaciones">Donativos</a></li>
         </ul>
-        <h4 style="margin-top: 15px;">Contacto</h4>
+      </details>
+
+      <!-- Contacta con nosotros (Acordeón) -->
+      <details class="footer-accordion">
+        <summary class="footer-col-title" style="margin-top: 25px;">Contacta con nosotros</summary>
+        <p class="footer-contact-info">
+          Av. 20 Oriente 1002, San Francisco. Puebla, Puebla. CP. 72000 2222137700<br>
+          <a href="mailto:contacto@cruzrojapuebla.org">contacto@cruzrojapuebla.org</a>
+        </p>
+      </details>
+    </div>
+
+    <!-- COLUMNA 3: NUESTRAS COORDINACIONES -->
+    <div class="footer-col">
+      <details class="footer-accordion">
+        <summary class="footer-col-title">Nuestras coordinaciones</summary>
         <ul>
-          <li>Av. 20 Oriente 1002, San Francisco, Puebla.</li>
-          <li>2222 017700</li>
+          <li><a href="https://cruzrojapuebla.org/socorros/">Socorros</a></li>
+          <li><a href="#">Voluntariado</a></li>
+          <li><a href="#">Capacitación</a></li>
+          <li><a href="https://cruzrojapuebla.org/educacion/">Escuela de Enfermería</a></li>
+          <li><a href="#">Juventud</a></li>
+          <li><a href="#">Damas Voluntarias</a></li>
+          <li><a href="#">Veteranos</a></li>
+          <li><a href="https://hospitalcruzrojapuebla.mx/">Servicios Médicos</a></li>
         </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Coordinaciones</h4>
+      </details>
+    </div>
+
+    <!-- COLUMNA 4: SOPORTE Y REDES SOCIALES -->
+    <div class="footer-col">
+      <details class="footer-accordion">
+        <summary class="footer-col-title">Soporte</summary>
         <ul>
-          <li>Socorros</li>
-          <li>Voluntariado</li>
-          <li>Capacitación</li>
-          <li>Servicios Médicos</li>
+          <li><a href="https://cruzrojapuebla.org/wp-content/uploads/2026/07/Aviso-de-Privacidad-Ciudad-de-Puebla.pdf" target="_blank">Aviso de privacidad</a></li>
+          <li><a href="#">Política de cookies</a></li>
+          <li><a href="#">Bolsa de Trabajo</a></li>
+          <li><a href="#">Noticias</a></li>
         </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Soporte</h4>
-        <ul>
-          <li>Aviso de privacidad</li>
-          <li>Bolsa de Trabajo</li>
-        </ul>
-        <h4 style="margin-top: 15px;">Redes sociales</h4>
+      </details>
+
+      <!-- Bloque Redes Sociales con enlaces -->
+      <div class="social-block">
+        <div class="footer-col-title" style="margin-top: 25px;">Síguenos en redes sociales</div>
         <div class="social-icons">
-          <a href="#"><i class="fab fa-facebook-f"></i></a>
-          <a href="#"><i class="fab fa-instagram"></i></a>
-          <a href="#"><i class="fab fa-x-twitter"></i></a>
-          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="https://www.facebook.com/CruzRojaPue" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/cruzrojapuebla/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://x.com/cruzrojapuebla" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://www.tiktok.com/@cruzroja.puebla" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="https://www.youtube.com/@CruzRojaPuebla" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
         </div>
       </div>
     </div>
-    <div class="footer-bottom">
-      100 AÑOS DE SALVAR VIDAS. GRACIAS ESTADO DE PUEBLA.
+  </div>
+
+  <!-- CINTILLA ROJA INFERIOR -->
+  <div class="footer-bottom-bar"></div>
+</footer>
+
+<!-- SCRIPT JS GENERAL Y NOTICIAS -->
+<script>
+  const newsData = [
+    {
+      id: 1,
+      month: "JULIO",
+      date: "23 de julio de 2026",
+      title: "PRESENTAN LA SÉPTIMA EDICIÓN DE LA CARRERA “TODO MÉXICO SALVANDO VIDAS” DE CRUZ ROJA MEXICANA EN PUEBLA",
+      excerpt: "Con una nueva sede y el distintivo “Pet Friendly”, el próximo domingo 6 de septiembre a las siete de la mañana, Cruz Roja Mexicana Delegación Puebla celebrará la Séptima edición de su Carrera...",
+      bgColor: "bg-beige",
+      cardImg: "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA7_2.jpg", 
+      bannerImg: "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTICIA7.png", 
+      galleryImgs: [
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA7_3-scaled.jpg",
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA7_5-scaled.jpg",
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA7_1.jpg"
+      ],
+      topParagraphs: [
+        "El Ecoparque Metropolitano de Puebla será el nuevo escenario de salida y meta de esta carrera que, como es ya una tradición, se realiza de manera simultánea en las 32 sedes de Cruz Roja Mexicana, uniendo a todo el país en un día de actividad física, deporte y convivencia familiar. Los recorridos iniciarán en la entrada principal del parque que se ubica en el Boulevard Municipio Libre (Avenida de Las Torres), cerca del Museo Barroco y la Vía Atlixcáyotl.",
+        "La delegada estatal de Cruz Roja Mexicana, Paula Saukko de Murrieta, acompañada de directivos del Club Pericos de Puebla, representantes del gobierno del estado, Asociación Poblana de Atletismo y de Grupo Impulso, presentó la convocatoria del evento que está más consolidado, gracias al apoyo y respuesta de autoridades, patrocinadores, comunidad de corredores y público en general."
+      ],
+      bottomParagraphs: [
+        "Durante la rueda de prensa, el Lic. Manuel Valenzuela, director de Marketing y Ventas de Pericos de Puebla, mencionó el respaldo del equipo a esta causa, anunciando que otorgarán un pase doble a quienes adquieran su boleto para la carrera durante la preventa prevista hasta el 31 de julio del presente año. Este pase les permitirá disfrutar de un partido de las siguientes dos series en casa de los Pericos.",
+        "El recorrido, avalado y certificado por la Asociación Poblana de Atletismo, constará de tres diferentes distancias: 10K, 5K y caminata de 3K. En esta ocasión se prevé la participación de alrededor de mil 400 corredores quienes al cruzar la meta recibirán la medalla conmemorativa que tiene la letra “O” para continuar la formación de la palabra “ROJA”. Al ser una carrera con distintivo “Pet Friendly”, en cada una de las distancias habrá oportunidad de que los corredores participen con sus mascotas."
+      ]
+    },
+    {
+      id: 2,
+      month: "JULIO",
+      date: "15 de julio de 2026",
+      title: "RESCATISTAS DE CRUZ ROJA PUEBLA COMPARTEN SU EXPERIENCIA EN ZONAS DE COLAPSO TRAS MISIÓN HUMANITARIA EN VENEZUELA",
+      excerpt: "Tras participar en una de las misiones internacionales de búsqueda y rescate, los especialistas poblanos Miguel Ángel Martínez y Alberto Peña Martínez relatan los desafíos operativos...",
+      bgColor: "bg-pink",
+      cardImg: "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA4_8.jpg", 
+      bannerImg: "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA4.png", 
+      galleryImgs: [
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA4_1.jpg",
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA4_2.jpg",
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA4_3.jpg"
+      ],
+      topParagraphs: [
+        "Durante el encuentro con los medios, Alberto Ramírez Mauleon, Coordinador Estatal de Socorros, precisó que la fuerza de tarea nacional, después de 10 días de trabajo en la zona, logró rescatar a tres personas con vida, intervenir en ocho sitios de trabajo de alta complejidad, realizar 40 operaciones de búsqueda mediante binomios caninos y recuperar a 37 víctimas, brindando así una respuesta y cierre a decenas de familias afectadas por la tragedia.",
+        "Por su parte la Delegada Estatal de Cruz Roja Mexicana en Puebla, Paula Saukko, destacó el orgullo institucional por esta “entrega altruista al máximo nivel”, reconociendo que la vocación de los rescatistas representa “la forma más pura de humanidad” y agradeciendo el soporte incondicional de sus familias."
+      ],
+      bottomParagraphs: [
+        "Miguel Ángel Martínez (con 15 años de servicio) y Alberto Peña Martínez (con 16 años de servicio), compartieron la gran satisfacción profesional de aplicar sus conocimientos en el terreno y agradecieron el apoyo de sus familias como pilar fundamental en cada despliegue.",
+        "Actualmente, doce rescatistas de Cruz Roja en Puebla forman parte de la extensa fuerza de tarea del grupo USAR a Nivel Nacional."
+      ]
+    },
+    {
+      id: 3,
+      month: "JULIO",
+      date: "09 de julio de 2026",
+      title: "MISIÓN CUMPLIDA EN VENEZUELA: CRUZ ROJA MEXICANA OTORGA LA MEDALLA AL MÉRITO HUMANITARIO A SU EQUIPO USAR",
+      excerpt: "Con la firme convicción de que el servicio humanitario no conoce fronteras, la Cruz Roja Mexicana reconoció a los 15 especialistas y 4 binomios caninos que integran el Equipo USAR...",
+      bgColor: "bg-warm",
+      cardImg: "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA5_6.jpeg", 
+      bannerImg: "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA5.png", 
+      galleryImgs: [
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA5_5.jpeg",
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA5_5.jpeg",
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA5_5.jpeg"
+      ],
+      topParagraphs: [
+        "Con la firme convicción de que el servicio humanitario no conoce fronteras, la Cruz Roja Mexicana reconoció a los 15 especialistas y 4 binomios caninos que integran el Equipo de Búsqueda y Rescate en Estructuras Colapsadas (USAR) Nivel Pesado, tras concluir su misión de respuesta ante los sismos registrados en Venezuela."
+      ],
+      bottomParagraphs: [
+        "Dentro de este destacado despliegue, Cruz Roja Mexicana en Puebla enaltece con profundo orgullo la participación de dos poblanos, Miguel Ángel Martínez Gutiérrez y Alberto Peña Martínez. Con el respaldo de su experiencia previa en el sismo de Turquía en 2023, ambos elementos intervinieron en la primera línea de la zona de desastre.",
+        "En ceremonia oficial encabezada por la Sede Nacional, se entregó la Medalla al Mérito Humanitario a cada uno de los integrantes del Equipo USAR, destacando que esta misión demostró la capacidad de México para responder solidariamente ante una tragedia internacional, recordando que 'la única sensación comparable con dar vida, es salvar vidas'."
+      ]
+    },
+    {
+      id: 4,
+      month: "MARZO",
+      date: "29 de marzo de 2026",
+      title: "CRUZ ROJA CIUDAD DE PUEBLA RINDE HOMENAJE PÓSTUMO A MAIA, INTEGRANTE DEL EQUIPO SAR K-9",
+      excerpt: "Durante una emotiva y significativa ceremonia, Cruz Roja Ciudad de Puebla rendió un homenaje póstumo en honor a Maia, ejemplar canino del equipo de Búsqueda y Rescate SAR K-9...",
+      bgColor: "bg-gray",
+      cardImg: "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA1_1.jpg", 
+      bannerImg: "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA1.png", 
+      galleryImgs: [
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA1_2.jpg",
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA1_3.jpg",
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA1_5-scaled.jpg"
+      ],
+      topParagraphs: [
+        "Maia, de raza Cobrador de Labrador, estaba especializada en búsqueda de personas en grandes áreas, estructuras colapsadas y rastreo. Participó en diversos operativos de alto impacto contribuyendo con marcajes positivos en coordinación con otros binomios especializados, entre ellos el sismo de 2017 en Puebla y Ciudad de México, con intervención en el Colegio Rébsamen; el derrumbe de una estructura en construcción en San Martín Texmelucan en 2021; así como la localización de personas en un colapso estructural por explosión de gas en la zona centro de la ciudad de Puebla en 2022."
+      ],
+      bottomParagraphs: [
+        "A lo largo de su formación, fue evaluada bajo lineamientos de la Organización Internacional de Perros de Rescate (IRO), referentes internacionales en la medición de habilidades operativas en escenarios de desastre. Asimismo, participó en procesos de evaluación internacional dentro de la Alianza Internacional de Unidades Caninas (AUI).",
+        "En un acto íntimo, acompañada por su equipo de trabajo y su manejador Juan Gutiérrez, se realizó la entrega de su uniforme de trabajo marcando el cierre de su ciclo operativo. Su partida representa una pérdida significativa para la especialidad de Perros de Búsqueda y Rescate SAR K-9 en Cruz Roja Ciudad de Puebla, donde actualmente permanecen activos 10 ejemplares caninos junto a sus binomios."
+      ]
+    }
+  ];
+let currentGalleryIndex = 0;
+let totalGalleryItems = 0;
+
+function renderNews(items) {
+  const newsGrid = document.getElementById('newsGrid');
+  newsGrid.innerHTML = '';
+
+  if(items.length === 0) {
+    newsGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #666; padding: 40px 0;">No hay noticias disponibles para este mes.</p>`;
+    return;
+  }
+
+  items.forEach(news => {
+    const card = document.createElement('article');
+    card.className = `news-card ${news.bgColor}`;
+    card.innerHTML = `
+      <div>
+        <img src="${news.cardImg}" alt="${news.title}" class="card-img">
+        <h3 class="card-title">${news.title}</h3>
+        <p class="card-date">${news.date}</p>
+        <p class="card-excerpt">${news.excerpt}</p>
+      </div>
+      <button class="btn-read-more" onclick="showDetailView(${news.id})">LEER MÁS</button>
+    `;
+    newsGrid.appendChild(card);
+  });
+}
+
+function filterByMonth(selectedMonth) {
+  const buttons = document.querySelectorAll('.btn-month');
+  buttons.forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.trim() === selectedMonth);
+  });
+
+  if (selectedMonth === 'TODOS') {
+    renderNews(newsData);
+  } else {
+    const filtered = newsData.filter(news => news.month === selectedMonth);
+    renderNews(filtered);
+  }
+}
+
+function showDetailView(newsId) {
+  const item = newsData.find(n => n.id === newsId);
+  if (!item) return;
+
+  document.getElementById('articleBanner').src = item.bannerImg;
+  document.getElementById('articleTitle').textContent = item.title;
+  document.getElementById('articleDate').textContent = item.date;
+
+  const topBox = document.getElementById('topParagraphs');
+  topBox.innerHTML = item.topParagraphs.map(p => `<p class="article-p">${p}</p>`).join('');
+
+  totalGalleryItems = item.galleryImgs.length;
+  let galleryArray = item.galleryImgs;
+
+  // Duplicar elementos para asegurar que nunca haya huecos vacíos lateralmente
+  if (totalGalleryItems > 0) {
+    while (galleryArray.length < 9) {
+      galleryArray = [...galleryArray, ...item.galleryImgs];
+    }
+  }
+
+  const track = document.getElementById('galleryTrack');
+  track.innerHTML = galleryArray.map(img => `
+    <div class="gallery-slide">
+      <img src="${img}" alt="Galería">
     </div>
-  </footer>
+  `).join('');
 
-  <!-- Lógica JavaScript -->
-  <script>
-    // Datos de Noticias
-    const newsData = [
-      {
-        id: 1,
-        title: "ARRANQUE OFICIAL DE LA COLECTA ANUAL 2026",
-        date: "16 de abril de 2026",
-        month: "AGOSTO",
-        excerpt: "Durante el último año, la institución brindó más de 12 mil servicios prehospitalarios gratuitos y distribuyó 880 toneladas de ayuda humanitaria.",
-        image: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&q=80&w=400",
-        cardBgClass: "bg-gray"
-      },
-      {
-        id: 2,
-        title: "ARRANQUE OFICIAL DE LA COLECTA ANUAL 2026",
-        date: "16 de abril de 2026",
-        month: "AGOSTO",
-        excerpt: "Durante el último año, la institución brindó más de 12 mil servicios prehospitalarios gratuitos y distribuyó 880 toneladas de ayuda humanitaria.",
-        image: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&q=80&w=400",
-        cardBgClass: "bg-pink"
-      },
-      {
-        id: 3,
-        title: "ARRANQUE OFICIAL DE LA COLECTA ANUAL 2026",
-        date: "16 de abril de 2026",
-        month: "SEPTIEMBRE",
-        excerpt: "Durante el último año, la institución brindó más de 12 mil servicios prehospitalarios gratuitos y distribuyó 880 toneladas de ayuda humanitaria.",
-        image: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&q=80&w=400",
-        cardBgClass: "bg-pink"
-      },
-      {
-        id: 4,
-        title: "ARRANQUE OFICIAL DE LA COLECTA ANUAL 2026",
-        date: "16 de abril de 2026",
-        month: "OCTUBRE",
-        excerpt: "Durante el último año, la institución brindó más de 12 mil servicios prehospitalarios gratuitos y distribuyó 880 toneladas de ayuda humanitaria.",
-        image: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&q=80&w=400",
-        cardBgClass: "bg-gray"
+  // Posicionar directamente en el set del centro
+  currentGalleryIndex = Math.floor(galleryArray.length / 2);
+
+  const bottomBox = document.getElementById('bottomParagraphs');
+  bottomBox.innerHTML = item.bottomParagraphs.map(p => `<p class="article-p">${p}</p>`).join('');
+
+  // Ocultar catálogo y héroe / Mostrar detalle
+  document.getElementById('listView').style.display = 'none';
+  const newsHero = document.querySelector('.news-hero');
+  if (newsHero) newsHero.style.display = 'none';
+
+  document.getElementById('detailView').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Renderizar centrado después de mostrar la vista
+  requestAnimationFrame(() => {
+    updateGalleryPosition(false);
+  });
+}
+
+function showListView() {
+  document.getElementById('detailView').style.display = 'none';
+  document.getElementById('listView').style.display = 'grid';
+  const newsHero = document.querySelector('.news-hero');
+  if (newsHero) newsHero.style.display = 'flex';
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function moveGallery(direction) {
+  const slides = document.querySelectorAll('.gallery-slide');
+  if (slides.length <= 1) return;
+
+  currentGalleryIndex += direction;
+  updateGalleryPosition(true);
+}
+
+function updateGalleryPosition(animated = true) {
+  const track = document.getElementById('galleryTrack');
+  const slides = document.querySelectorAll('.gallery-slide');
+
+  if (!track || slides.length === 0) return;
+
+  track.style.transition = animated ? 'transform 0.4s cubic-bezier(0.25, 1, 0.5, 1)' : 'none';
+
+  slides.forEach((slide, idx) => {
+    slide.classList.toggle('active', idx === currentGalleryIndex);
+  });
+
+  const activeSlide = slides[currentGalleryIndex];
+  const slideOffsetLeft = activeSlide.offsetLeft;
+  const slideWidth = activeSlide.offsetWidth;
+  const wrapperWidth = track.parentElement.offsetWidth;
+
+  // Fórmula de centrado dinámico respecto al viewport/contenedor
+  const translateX = (wrapperWidth / 2) - slideOffsetLeft - (slideWidth / 2);
+  track.style.transform = `translateX(${translateX}px)`;
+
+  // Reinicio invisible de índice para loop infinito
+  if (animated) {
+    const handleTransitionEnd = () => {
+      track.removeEventListener('transitionend', handleTransitionEnd);
+
+      if (currentGalleryIndex >= slides.length - totalGalleryItems) {
+        track.style.transition = 'none';
+        currentGalleryIndex -= totalGalleryItems;
+        updateGalleryPosition(false);
+      } else if (currentGalleryIndex < totalGalleryItems) {
+        track.style.transition = 'none';
+        currentGalleryIndex += totalGalleryItems;
+        updateGalleryPosition(false);
       }
-    ];
+    };
+    track.addEventListener('transitionend', handleTransitionEnd);
+  }
+}
 
-    // Menú hamburguesa móvil
-    const menuToggle = document.getElementById('menuToggle');
-    const navMenu = document.getElementById('navMenu');
+function shareArticle() {
+  const title = document.getElementById('articleTitle').textContent;
+  const url = window.location.href;
 
+  if (navigator.share) {
+    navigator.share({ title: title, text: title, url: url }).catch(() => {});
+  } else {
+    openShareModal(title, url);
+  }
+}
+
+function openShareModal(title, url) {
+  const encodedUrl = encodeURIComponent(url);
+  const encodedTitle = encodeURIComponent(title);
+
+  document.getElementById('shareFB').href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+  document.getElementById('shareTW').href = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`;
+  document.getElementById('shareWA').href = `https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`;
+  document.getElementById('shareTG').href = `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`;
+
+  document.getElementById('shareModal').classList.add('active');
+}
+
+function closeShareModal() {
+  document.getElementById('shareModal').classList.remove('active');
+}
+
+window.addEventListener('click', (e) => {
+  const modal = document.getElementById('shareModal');
+  if (e.target === modal) closeShareModal();
+});
+
+window.addEventListener('resize', () => {
+  const detailView = document.getElementById('detailView');
+  if (detailView && detailView.style.display === 'block') {
+    updateGalleryPosition(false);
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof newsData !== 'undefined') {
+    renderNews(newsData);
+  }
+
+  const menuToggle = document.getElementById('menuToggle');
+  const navMenu = document.getElementById('navMenu');
+
+  if (menuToggle && navMenu) {
     menuToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
+      navMenu.classList.toggle('active');
     });
+  }
 
-    // Cargar tarjetas al inicio
-    document.addEventListener("DOMContentLoaded", () => {
-      renderNews(newsData);
-    });
-
-    function renderNews(items) {
-      const newsGrid = document.getElementById('newsGrid');
-      newsGrid.innerHTML = '';
-
-      items.forEach(item => {
-        const card = document.createElement('article');
-        card.className = `news-card ${item.cardBgClass}`;
-        card.innerHTML = `
-          <div>
-            <img src="${item.image}" alt="${item.title}" class="card-img">
-            <h3 class="card-title">${item.title}</h3>
-            <p class="card-date">${item.date}</p>
-            <p class="card-excerpt">${item.excerpt}</p>
-          </div>
-          <button class="btn-read-more" onclick="showDetailView(${item.id})">Conocer más</button>
-        `;
-        newsGrid.appendChild(card);
-      });
+  const handleFooterAccordions = () => {
+    const accordions = document.querySelectorAll('.footer-accordion');
+    if (window.innerWidth > 768) {
+      accordions.forEach(acc => acc.setAttribute('open', 'true'));
+    } else {
+      accordions.forEach(acc => acc.removeAttribute('open'));
     }
+  };
 
-    function filterByMonth(selectedMonth) {
-      const buttons = document.querySelectorAll('.btn-month');
-      buttons.forEach(btn => {
-        if(btn.innerText === selectedMonth) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
-      });
-
-      if (selectedMonth === 'TODOS') {
-        renderNews(newsData);
-      } else {
-        const filtered = newsData.filter(news => news.month === selectedMonth);
-        renderNews(filtered);
-      }
-    }
-
-    function showDetailView(newsId) {
-      const selectedArticle = newsData.find(news => news.id === newsId);
-      
-      if(selectedArticle) {
-        document.getElementById('articleTitle').innerText = selectedArticle.title;
-        document.getElementById('articleDate').innerText = selectedArticle.date;
-      }
-
-      document.getElementById('listView').style.display = 'none';
-      document.getElementById('heroBanner').style.display = 'none';
-      document.getElementById('detailView').style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function showListView() {
-      document.getElementById('detailView').style.display = 'none';
-      document.getElementById('heroBanner').style.display = 'flex';
-      document.getElementById('listView').style.display = 'grid';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  </script>
+  handleFooterAccordions();
+  window.addEventListener('resize', handleFooterAccordions);
+});
+</script>
 </body>
 </html>
+
