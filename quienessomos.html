@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cruz Roja Mexicana - Puebla</title>
+    <!-- FontAwesome y Google Fonts (Poppins) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* --- FUENTE POPPINS & VARIABLES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap');
+
+:root {
+    --red: #e50000;
+    --dark-red: #b80222;
+    --dark-blue: #0b1a30;
+    --gray-bg: #f8f9fa;
+    --text-color: #333333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    color: var(--text-color);
+    background-color: #fff;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* --- HEADER Y NAVEGACIÓN STICKY --- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.top-header {
+    background-color: #6c757d;
+    padding: 8px 0;
+    color: white;
+}
+
+.top-header-content {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background: #e9ecef;
+    border-radius: 30px;
+    padding: 4px 6px 4px 16px;
+    width: 220px;
+}
+
+.search-container input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+    color: #333;
+}
+
+.search-container button {
+    background: #dcdcdc;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #555;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.search-container button:hover {
+    background: #c8c8c8;
+}
+
+.right-header-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.emergency-text {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.emergency-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.emergency-link:hover {
+    text-decoration: underline;
+}
+
+.btn-donate-top {
+    background-color: var(--red);
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s, transform 0.2s;
+    white-space: nowrap;
+}
+
+.btn-donate-top:hover {
+    background-color: var(--dark-red);
+}
+
+.main-nav {
+    padding: 12px 0;
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-brand img {
+    height: 48px;
+    width: auto;
+}
+
+.menu-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    align-items: center;
+}
+
+.menu-links a {
+    text-decoration: none;
+    color: #2b2b2b;
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.2s, opacity 0.2s;
+}
+
+.menu-links a:hover {
+    opacity: 0.7;
+}
+
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #111;
+    padding: 5px;
+}
+
+/* ==========================================
+   HERO BANNER (ROJO CON TEXTURA DE PATRÓN)
+   ========================================== */
+.hero-banner {
+    position: relative;
+    width: 140%; /* Corregido de 130% a 100% para evitar scroll horizontal */
+    min-height: 380px;
+    /* Fondo rojo + imagen de textura en capas */
+    background-color: var(--red);
+    background-image: url('https://cruzrojapuebla.org/wp-content/uploads/2026/07/Grupo-1147-1.png');
+    background-repeat: repeat;
+    background-position: center;
+    background-size: auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start; /* Alinea los elementos desde la izquierda */
+    padding-right: 0;
+    overflow: hidden;
+}
+
+.hero-person-img {
+    height: 380px;
+    width: auto;
+    object-fit: contain;
+    object-position: bottom left;
+    margin-left: 300px; /* Desplaza al socorrista a la derecha despejando el borde */
+    flex-shrink: 0;
+}
+
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Alinea el texto a la izquierda */
+    text-align: left;        /* Alineación de texto a la izquierda */
+    padding-bottom: 90px;    /* Aumentado de 50px a 90px para subir el texto */
+    margin-left: 30px;       /* Coloca el texto justo a un lado del socorrista */
+}
+
+.hero-title-top {
+    color: #ffffff;
+    font-size: clamp(38px, 6vw, 68px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+}
+
+/* Caja blanca ovalada para "SOMOS?" */
+.hero-title-badge {
+    background-color: #ffffff;
+    color: var(--red);
+    font-size: clamp(36px, 5.5vw, 62px);
+    font-weight: 900;
+    padding: 4px 35px;
+    border-radius: 50px;
+    display: inline-block;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   NUEVA SECCIÓN RESPONSIVA MÓVIL
+   ========================================== */
+@media screen and (max-width: 768px) {
+    .nav-wrapper {
+        position: relative;
+    }
+
+    /* Muestra menú hamburguesa y oculta links por defecto */
+    .hamburger {
+        display: block !important;
+    }
+
+    .menu-links {
+        display: none !important;
+    }
+
+    /* Regla para desplegar el menú al dar clic */
+    .menu-links.active {
+        display: flex !important;
+        flex-direction: column !important;
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        width: 100% !important;
+        background-color: #ffffff !important;
+        padding: 20px 0 !important;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15) !important;
+        z-index: 999 !important;
+    }
+
+    .menu-links.active li {
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+    }
+
+    /* Centra encabezado superior */
+    .top-header-content,
+    .right-header-group {
+        justify-content: center !important;
+        align-items: center !important;
+        flex-direction: column !important;
+        width: 100% !important;
+    }
+
+    .search-container,
+    .btn-donate-top {
+        width: 100% !important;
+        max-width: 280px !important;
+        margin: 0 auto !important;
+        text-align: center !important;
+    }
+/* Hero Banner en Móvil - Elementos más arriba y compactos */
+    .hero-banner {
+        width: 100% !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: auto !important;
+        padding: 20px 15px 15px 15px !important; /* Reduce relleno superior e inferior */
+        gap: 5px !important; /* Reduce la separación entre la imagen y el texto */
+    }
+
+    .hero-person-img {
+        height: 200px !important; /* Altura ajustada para subir el texto */
+        width: auto !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-bottom: 0 !important;
+        object-position: center !important;
+    }
+
+    .hero-text {
+        margin-left: 0 !important;
+        margin-top: -10px !important; /* Sube directamente el bloque de texto */
+        padding-bottom: 0 !important;
+        align-items: center !important;
+        text-align: center !important;
+        width: 100% !important;
+    }
+    
+    .hero-title-top {
+        font-size: 32px !important;
+        text-align: center !important;
+    }
+
+    .hero-title-badge {
+        font-size: 26px !important;
+        padding: 4px 20px !important;
+        text-align: center !important;
+    }
+}
+
+/* ==========================================
+   SLOGAN
+   ========================================== */
+.slogan-section {
+    text-align: center;
+    padding: 25px 15px;
+    background-color: #f1f3f5;
+}
+
+.slogan-section h2 {
+    font-size: clamp(16px, 3.5vw, 22px);
+    color: #212529;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.slogan-section h2 span {
+    color: var(--red);
+}
+
+/* ==========================================
+   MISIÓN Y VISIÓN
+   ========================================== */
+.mission-vision-container {
+    display: flex;
+    gap: 30px;
+    margin: 40px auto;
+    align-items: center; /* Alinea verticalmente al centro */
+}
+
+.left-image-placeholder {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.left-image-placeholder img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.cards-column {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 1px solid #ebebeb;
+}
+
+.card h3 {
+    color: var(--red);
+    font-size: clamp(20px, 4vw, 26px);
+    font-weight: 900;
+    text-transform: uppercase;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #495057;
+    line-height: 1.6;
+}
+
+.card-list {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.card-list li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    color: #495057;
+}
+
+.card-list li::before {
+    content: "■";
+    color: var(--red);
+    font-size: 10px;
+    position: absolute;
+    left: 0;
+    top: 2px;
+}
+
+/* ==========================================
+   RESPONSIVO (MÓVILES ≤ 768px)
+   ========================================== */
+@media screen and (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .menu-links {
+        display: none;
+    }
+
+    .hero-banner {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 15px;
+        min-height: auto;
+    }
+
+    .hero-person-img {
+        height: 220px;
+        margin-bottom: 15px;
+    }
+
+    .hero-text {
+        align-items: center;
+        text-align: center;
+        padding-bottom: 0;
+    }
+
+    .mission-vision-container {
+        flex-direction: column;
+    }
+
+    .left-image-placeholder img {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+}
+
+/* --- PRINCIPIOS FUNDAMENTALES --- */
+.principles-wrapper {
+    background-color: #fff;
+    padding-top: 20px;
+}
+
+.sub-header-text {
+    text-align: center;
+    font-size: 13px;
+    color: #6c757d;
+    padding: 10px 15px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.principles-header-banner {
+    background-color: var(--red);
+    color: white;
+    text-align: center;
+    padding: 12px 15px;
+    font-size: clamp(18px, 4vw, 22px);
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.intro-box {
+    background-color: var(--dark-blue);
+    color: white;
+    max-width: 650px;
+    margin: 0 auto 40px auto;
+    padding: 20px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* CONTENEDOR DE LA IMAGEN DE PRINCIPIOS */
+.principles-image-container {
+    max-width: 850px;
+    margin: 0 auto 60px auto;
+    text-align: center;
+    padding: 0 15px;
+}
+
+.principles-image-container img {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* --- FOOTER RESPONSIVE --- */
+footer {
+    background-color: #ffffff;
+    padding: 40px 0 0 0;
+    color: #333333;
+    border-top: 1px solid #eee;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+.footer-brand img {
+    max-width: 140px;
+    height: auto;
+}
+
+.footer-col-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0b1a30;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    cursor: default;
+}
+
+.footer-col-title::before {
+    content: "|";
+    color: #e50000;
+    font-weight: 900;
+    font-size: 18px;
+    margin-right: 6px;
+}
+
+.footer-accordion summary {
+    list-style: none;
+    outline: none;
+}
+
+.footer-accordion summary::-webkit-details-marker {
+    display: none;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 6px;
+}
+
+.footer-col ul li a {
+    color: #555555;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+}
+
+.footer-col ul li a:hover {
+    color: #e50000;
+}
+
+.footer-contact-info {
+    font-size: 12px;
+    color: #555555;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+.footer-contact-info a {
+    color: #555555;
+    text-decoration: none;
+}
+
+.social-icons {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.social-icons a {
+    color: #e50000;
+    font-size: 20px;
+    transition: transform 0.2s;
+}
+
+.social-icons a:hover {
+    transform: translateY(-3px);
+}
+
+.footer-copyright-bar {
+    background-color: var(--red);
+    color: white;
+    text-align: center;
+    padding: 12px 15px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+        /* ==========================================
+           MEDIA QUERIES (RESPONSIVE DESIGN)
+           ========================================== */
+
+        /* Laptops pequeñas y Tablets (<= 992px) */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Dispositivos Móviles (<= 768px) */
+        @media (max-width: 768px) {
+            .top-header-content {
+                justify-content: center;
+            }
+            .search-container {
+                width: 100%;
+                order: 3;
+            }
+            .hamburger {
+                display: block;
+            }
+            .menu-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+                text-align: center;
+            }
+            .menu-links.active {
+                display: flex;
+            }
+
+            .hero-banner {
+                flex-direction: column;
+            }
+            .hero-image-placeholder {
+                width: 100%;
+                min-height: 180px;
+                border-right: none;
+                border-bottom: 3px solid rgba(255,255,255,0.2);
+            }
+            .hero-text {
+                width: 100%;
+                text-align: center;
+                padding: 25px 15px;
+            }
+
+            .mission-vision-container {
+                flex-direction: column;
+            }
+            .left-image-placeholder {
+                min-height: 200px;
+            }
+
+            /* Footer Móvil */
+            .footer-brand {
+                display: none !important;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            .footer-col, .footer-contact-info, .footer-col ul, .footer-col ul li {
+                text-align: left !important;
+            }
+            .footer-col-title {
+                justify-content: flex-start !important;
+            }
+            .social-icons {
+                justify-content: flex-start !important;
+            }
+            .footer-accordion summary {
+                cursor: pointer;
+            }
+        }
+
+        /* Móviles Pequeños (<= 480px) */
+        @media (max-width: 480px) {
+            .right-header-group {
+                flex-direction: column;
+                gap: 8px;
+                width: 100%;
+            }
+            .btn-donate-top {
+                width: 100%;
+                text-align: center;
+            }
+            .emergency-text {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR Y NAVEGACIÓN FIJA -->
+    <header>
+        <div class="top-header">
+            <div class="container top-header-content">
+                <div class="search-container">
+                    <input type="text" placeholder="Buscar">
+                    <button type="button" aria-label="Buscar"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="right-header-group">
+                    <p class="emergency-text">
+                        Emergencias: <a href="tel:2222340000" class="emergency-link">222 234 0000</a>
+                    </p>
+                    <a href="https://donativos.cruzrojapuebla.mx/" target="_blank" rel="noopener noreferrer" class="btn-donate-top">QUIERO DONAR</a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <div class="container nav-wrapper">
+                <a href="#" class="logo-brand">
+                    <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/Emblema-CRM-Puebla-02-scaled.png" alt="Cruz Roja Logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/1/1a/Cruz_Roja_Mexicana.svg'">
+                </a>
+
+                <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false"><i class="fas fa-bars"></i></button>
+
+                <ul class="menu-links" id="menuLinks">
+                    <li><a href="https://cruzrojapuebla.org/">Inicio</a></li>
+                    <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Conócenos</a></li>
+                    <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Áreas</a></li>
+                    <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Socorros</a></li>
+                    <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Educación</a></li>
+                    <li><a href="https://cruzrojapuebla.org/noticias/">Noticias</a></li>
+                    <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Contáctanos</a></li>
+                    <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Hazte Voluntario</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="hero-banner">
+        <img class="hero-person-img" src="https://cruzrojapuebla.org/wp-content/uploads/2026/07/Enmascarar-grupo-2.png" alt="Socorrista Cruz Roja">
+        <div class="hero-text">
+            <span class="hero-title-top">¿QUIÉNES</span>
+            <div class="hero-title-badge">SOMOS?</div>
+        </div>
+    </section>
+     
+    <!-- SLOGAN -->
+    <section class="slogan-section">
+        <h2>AL SERVICIO DE LA HUMANIDAD, CON<br><span>COMPROMISO, PREPARACIÓN Y VOCACIÓN.</span></h2>
+    </section>
+
+    <!-- MISIÓN Y VISIÓN -->
+        <section class="container mission-vision-container">
+    <div class="left-image-placeholder">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/08/quienesosmos.png" alt="Cruz Roja Puebla - Quiénes Somos" style="width: 100%; height: auto; display: block; object-fit: cover;">
+    </div>
+
+        <div class="cards-column">
+            <div class="card">
+                <h3>MISIÓN</h3>
+                <p>Cruz Roja Mexicana es una Institución Humanitaria de Asistencia Privada, que forma parte del Movimiento Internacional de la Cruz Roja y la Media Luna Roja, dedicada a preservar la salud, la vida y aliviar el sufrimiento humano, fomentando la cultura del autocuidado en las personas y sus comunidades, a través de la acción voluntaria.</p>
+            </div>
+            
+            <div class="card">
+                <h3>VISIÓN</h3>
+                <p>Somos líderes nacionales en movilización y vinculación social, a través de redes solidarias que dan respuesta a las vulnerabilidades de las personas y comunidades, con los que logramos:</p>
+                <ul class="card-list">
+                    <li>Fortalecer la cultura de prevención y cuidado de la salud de las personas.</li>
+                    <li>Generar capacidades comunitarias para anticiparse, hacer frente y recuperarse ante emergencias y desastres.</li>
+                    <li>Mantener nuestra posición como referentes en la atención a emergencias y desastres.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRINCIPIOS FUNDAMENTALES CON IMAGEN -->
+    <section class="principles-wrapper">
+        <p class="sub-header-text">Actuando con apego a la legalidad, los Principios Fundamentales y Valores del Movimiento Internacional de la Cruz Roja y la Media Luna Roja</p>
+        
+        <div class="principles-header-banner">
+            NUESTROS PRINCIPIOS FUNDAMENTALES
+        </div>
+
+        <div class="intro-box container">
+            Proclamados en <strong>Viena en 1965</strong>, los <strong><em>Principios Fundamentales</em></strong> garantizan la continuidad del Movimiento de la <strong>Cruz Roja</strong> y de la <strong>Media Luna Roja</strong> y su labor humanitaria.
+        </div>
+
+        <!-- IMAGEN DE PRINCIPIOS INTEGRADA -->
+        <div class="principles-image-container">
+            <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/07/Grupo-1146.png" alt="Principios Fundamentales de la Cruz Roja">
+        </div>
+    </section>
+
+    <!-- FOOTER COMPLETO -->
+    <footer>
+        <div class="container footer-grid">
+            <!-- COLUMNA 1: LOGO (OCULTO EN MÓVIL) -->
+            <div class="footer-col footer-brand">
+                <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/06/EMBLEMA-LOCAL-CD.-DE-PUEBLA-scaled.png" alt="Cruz Roja Mexicana Ciudad de Puebla" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/1/1a/Cruz_Roja_Mexicana.svg'">
+            </div>
+
+            <!-- COLUMNA 2: NOSOTROS Y CONTACTO -->
+            <div class="footer-col">
+                <details class="footer-accordion" open>
+                    <summary class="footer-col-title">Nosotros</summary>
+                    <ul>
+                        <li><a href="#">Conócenos</a></li>
+                        <li><a href="#">Transparencia</a></li>
+                        <li><a href="#">Donativos</a></li>
+                    </ul>
+                </details>
+
+                <details class="footer-accordion" open>
+                    <summary class="footer-col-title" style="margin-top: 20px;">Contacta con nosotros</summary>
+                    <p class="footer-contact-info">
+                        Av. 20 Oriente 1002, San Francisco. Puebla, Puebla. CP. 72000 2222137700<br>
+                        <a href="mailto:contacto@cruzrojapuebla.org">contacto@cruzrojapuebla.org</a>
+                    </p>
+                </details>
+            </div>
+
+            <!-- COLUMNA 3: NUESTRAS COORDINACIONES -->
+            <div class="footer-col">
+                <details class="footer-accordion" open>
+                    <summary class="footer-col-title">Nuestras coordinaciones</summary>
+                    <ul>
+                        <li><a href="https://cruzrojapuebla.org/socorros/">Socorros</a></li>
+                        <li><a href="#">Voluntariado</a></li>
+                        <li><a href="#">Capacitación</a></li>
+                        <li><a href="https://cruzrojapuebla.org/educacion/">Escuela de Enfermería</a></li>
+                        <li><a href="#">Juventud</a></li>
+                        <li><a href="#">Damas Voluntarias</a></li>
+                        <li><a href="#">Veteranos</a></li>
+                        <li><a href="https://hospitalcruzrojapuebla.mx/">Servicios Médicos</a></li>
+                    </ul>
+                </details>
+            </div>
+
+            <!-- COLUMNA 4: SOPORTE Y REDES SOCIALES -->
+            <div class="footer-col">
+                <details class="footer-accordion" open>
+                    <summary class="footer-col-title">Soporte</summary>
+                    <ul>
+                        <li><a href="https://cruzrojapuebla.org/wp-content/uploads/2026/07/Aviso-de-Privacidad-Ciudad-de-Puebla.pdf">Aviso de privacidad</a></li>
+                        <li><a href="#">Política de cookies</a></li>
+                        <li><a href="#">Bolsa de Trabajo</a></li>
+                        <li><a href="#">Noticias</a></li>
+                    </ul>
+                </details>
+
+                <div class="social-block">
+                    <div class="footer-col-title" style="margin-top: 20px;">Síguenos en redes sociales</div>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/CruzRojaPue" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/cruzrojapuebla/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/cruzrojapuebla" rel="noopener" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://www.tiktok.com/@cruzroja.puebla" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.youtube.com/@CruzRojaPuebla" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/522222340000" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.linkedin.com/company/cruz-roja-mexicana-puebla" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CINTA ROJA DE DERECHOS RESERVADOS -->
+        <div class="footer-copyright-bar">
+            © CRUZ ROJA CIUDAD DE PUEBLA 2026. TODOS LOS DERECHOS RESERVADOS.
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const menuLinks = document.getElementById('menuLinks');
+
+            hamburgerBtn.addEventListener('click', () => {
+                const expanded = hamburgerBtn.getAttribute('aria-expanded') === 'true';
+                hamburgerBtn.setAttribute('aria-expanded', !expanded);
+                menuLinks.classList.toggle('active');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!hamburgerBtn.contains(e.target) && !menuLinks.contains(e.target)) {
+                    menuLinks.classList.remove('active');
+                    hamburgerBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

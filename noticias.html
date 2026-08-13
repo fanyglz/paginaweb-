@@ -9,27 +9,31 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap');
 
-/* ==========================================
+/* ============/* ==========================================
    VARIABLES Y RESET GENERAL
    ========================================== */
 :root {
-  --primary-red: #d32f2f;
-  --dark-red: #b71c1c;
-  --text-dark: #111111;
+  --topbar-bg: #6e777d;
+  --primary-red: #ff0000;
+  --dark-red: #cc0000;
+  --text-dark: #000000;
   --text-muted: #555555;
   --font-main: 'Poppins', sans-serif;
 }
 
+/* ==========================================
+   RESET GENERAL Y BODY
+   ========================================== */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: var(--font-main);
+  font-family: var(--font-main, sans-serif);
 }
 
 body {
   background-color: #ffffff;
-  color: var(--text-dark);
+  color: var(--text-dark, #111111);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -44,103 +48,141 @@ img {
 }
 
 /* ==========================================
-   TOPBAR Y HEADER RESPONSIVO
+   HEADER FIX / STICKY WRAPPER
+   ========================================== */
+.header-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+/* ==========================================
+   BARRA SUPERIOR GRIS (TOP-BAR)
    ========================================== */
 .top-bar {
-  background-color: #6e777d;
+  background-color: #687076;
   color: #ffffff;
-  padding: 12px 5%;
+  min-height: 56px;
+  padding: 0 5%;
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 15px;
-  font-size: 15px;
-  flex-wrap: wrap;
+  gap: 24px;
+  margin: 0 !important;
+  position: relative;
+  z-index: 1001;
 }
 
+/* Buscador Estilo Píldora */
 .search-box {
-  background: #ffffff;
-  border-radius: 25px;
-  padding: 5px 6px 5px 20px;
+  background: #f4f5f7;
+  border-radius: 50px;
+  padding: 4px 6px 4px 22px;
   display: flex;
   align-items: center;
   width: 100%;
-  max-width: 280px;
+  max-width: 320px;
+  height: 38px;
+  margin: 0;
+  border: none;
 }
 
 .search-box input {
   border: none;
   background: transparent;
   outline: none;
-  font-size: 14px;
-  color: #666;
   width: 100%;
-  font-family: var(--font-main);
+  font-size: 14px;
+  color: #333333;
+}
+
+.search-box input::placeholder {
+  color: #999999;
+  font-weight: 400;
 }
 
 .search-btn {
-  background-color: #e0e0e0;
+  background-color: #677486;
   border: none;
   border-radius: 50%;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #555;
+  color: #ffffff;
+  transition: background-color 0.2s;
   flex-shrink: 0;
+  font-size: 13px;
 }
 
-.phone-link {
+.search-btn:hover {
+  background-color: #556170;
+}
+
+/* Texto de Emergencias y Botón Donar */
+.top-bar span {
+  color: #ffffff;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.top-bar .phone-link,
+.top-bar .phone-link strong {
   color: #ffffff;
   text-decoration: none;
-  font-size: 15px;
-  white-space: nowrap;
-}
-
-.phone-link strong {
   font-weight: 800;
   margin-left: 4px;
 }
 
-.phone-link:hover {
+.top-bar .phone-link:hover {
   text-decoration: underline;
 }
 
-.btn-donar {
-  background-color: var(--primary-red);
+.top-bar .btn-donar {
+  background-color: #ff0000;
   color: #ffffff;
+  text-decoration: none;
   font-weight: 800;
   padding: 10px 24px;
-  border-radius: 20px;
-  text-decoration: none;
-  text-transform: uppercase;
+  border-radius: 50px;
   font-size: 13px;
   letter-spacing: 0.5px;
-  display: inline-block;
-  transition: background-color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   white-space: nowrap;
-  text-align: center;
+  text-transform: uppercase;
+  height: 38px;
+  transition: background-color 0.2s, transform 0.2s;
 }
 
-.btn-donar:hover {
-  background-color: var(--dark-red);
+.top-bar .btn-donar:hover {
+  background-color: #e00000;
+  transform: translateY(-1px);
 }
 
+/* ==========================================
+   HEADER PRINCIPAL Y NAVEGACIÓN (AJUSTADO A LA SEGUNDA FOTO)
+   ========================================== */
 header {
   position: relative;
+  margin: 0 !important;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 5%;
+  padding: 18px 5%;
   background-color: #ffffff;
   border-bottom: 1px solid #e0e0e0;
-  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+  z-index: 200;
 }
 
 .logo-img {
-  height: 55px;
+  height: 48px;
   width: auto;
   display: block;
 }
@@ -148,22 +190,29 @@ header {
 nav ul {
   display: flex;
   list-style: none;
-  gap: 30px;
-  font-size: 15px;
-  font-weight: 600;
+  gap: 26px;
   margin: 0;
   padding: 0;
+  align-items: center;
 }
 
+/* Enlaces del menú: Delgados, sin negrita pesada y sin color rojo */
 nav ul li a {
   text-decoration: none;
-  color: #111111;
-  transition: color 0.2s;
+  color: #2b2b2b !important;
+  font-size: 15px;
+  font-weight: 500 !important;
+  letter-spacing: 0.2px;
+  transition: opacity 0.2s;
+  white-space: nowrap;
 }
 
+/* Mantiene el diseño uniforme al pasar el cursor o estar en la página activa */
 nav ul li a:hover, 
 nav ul li a.active {
-  color: var(--primary-red);
+  color: #2b2b2b !important;
+  opacity: 0.7;
+  font-weight: 500 !important;
 }
 
 .menu-toggle {
@@ -172,122 +221,204 @@ nav ul li a.active {
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--text-dark);
+  color: var(--text-dark, #000000);
 }
 
 /* ==========================================
-   HERO BANNER NOTICIAS (SOBRESALIENTE FIX)
+   HERO BANNER NOTICIAS (ESCRITORIO + MÓVIL)
    ========================================== */
-header {
-  position: relative;
-  z-index: 1; /* Mantiene el header en una capa inferior a la chica */
-}
-
 .news-hero {
-  width: 100%;
+  width: 100% !important;
+  max-width: 100vw !important;
   background-color: #8a8d7a;
-  background-image: url('https://cruzrojapuebla.org/wp-content/uploads/2026/08/Grupo-1159.png');
+  background-image: url('https://cruzrojapuebla.org/wp-content/uploads/2026/07/Grupo-1147.png');
   background-repeat: repeat;
   background-position: center;
   background-size: auto;
   position: relative;
-  overflow: visible !important; /* Asegura que ningún recorte tape la cabeza */
+  overflow: hidden !important;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   min-height: 380px;
+  max-height: 420px;
   margin-top: 0;
-  z-index: 10; /* Eleva todo el banner por encima del flujo normal */
+  z-index: 10;
+  box-sizing: border-box !important;
 }
 
 .news-hero-container {
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
-  padding: 0 5%;
+  padding: 0 30px 0 60px !important;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-end;
+  justify-content: flex-start !important;
+  gap: 25px !important;
   position: relative;
   height: 100%;
-  overflow: visible !important;
+  min-height: 380px;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
 }
 
 .news-hero-image {
-  flex: 1;
-  max-width: 380px;
+  flex: 0 0 auto !important;
+  max-width: 320px;
   display: flex;
   align-items: flex-end;
-  align-self: flex-end;
   position: relative;
-  z-index: 100; /* Asegura que la capa de la imagen sea la dominante */
+  z-index: 10;
+  height: 100%;
+  margin-left: 0 !important;
 }
 
 .news-hero-image img {
-  width: 100%;
-  height: auto;
+  width: auto;
+  max-width: 100%;
+  max-height: 400px;
+  height: 100%;
   display: block;
   object-fit: contain;
-  position: relative;
-  
-  /* CÓDIGO CLAVE DE POSICIONAMIENTO SIN RECORTE */
-  top: -40px; /* Eleva la imagen sobre la franja blanca sin romper el contenedor */
-  margin-bottom: -75px; /* Compensa la altura inferior para evitar huecos en la base */
-  transform: scale(1.12);
-  transform-origin: bottom center;
+  object-position: bottom left;
+  margin-bottom: 0px !important;
+  transform: none;
 }
 
 .news-hero-content {
-  flex: 1.2;
+  flex: 1;
   color: #ffffff;
   text-align: left;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-self: center;
   padding-bottom: 20px;
-  padding-left: 60px; /* Separación con respecto a la chica */
+  padding-left: 10px !important;
 }
 
 .news-hero-title {
-  font-size: clamp(55px, 7.5vw, 105px);
+  font-size: clamp(48px, 6.5vw, 90px);
   font-weight: 900;
   line-height: 0.95;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   text-transform: uppercase;
   margin-bottom: 16px;
   color: #ffffff;
 }
 
 .news-hero-subtitle {
-  font-size: clamp(18px, 2.3vw, 28px);
+  font-size: clamp(16px, 2vw, 24px);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
   color: #ffffff;
   max-width: 520px;
 }
 
 /* ==========================================
-   SECCIÓN PRINCIPAL Y GRILLA DE NOTICIAS
+   HERO BANNER RESPONSIVO (MÓVIL ≤ 768px)
+   ========================================== */
+@media screen and (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .news-hero {
+    width: 100% !important;
+    height: auto !important;
+    min-height: unset !important;
+    max-height: none !important;
+    padding: 24px 0 20px 0 !important;
+    display: block !important;
+  }
+
+  .news-hero-container {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: unset !important;
+    padding: 0 16px !important;
+    gap: 15px !important;
+  }
+
+  .news-hero-image {
+    order: 1 !important;
+    width: 100% !important;
+    max-width: 200px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex: none !important;
+  }
+
+  .news-hero-image img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 220px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    margin: 0 !important;
+  }
+
+  .news-hero-content {
+    order: 2 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: center !important;
+    align-items: center !important;
+    flex: none !important;
+  }
+
+  .news-hero-title {
+    font-size: 34px !important;
+    line-height: 1 !important;
+    margin-bottom: 8px !important;
+    text-align: center !important;
+    letter-spacing: 1px !important;
+  }
+
+  .news-hero-subtitle {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ==========================================
+   SECCIÓN PRINCIPAL Y GRILLA DE NOTICIAS (EXPANDIDA)
    ========================================== */
 main {
-  padding: 40px 5%;
-  max-width: 1250px;
-  margin: 0 auto;
+  padding: 40px 0 40px 0 !important;
+  max-width: 100% !important;
   width: 100%;
+  margin: 0;
   flex: 1;
 }
 
 .news-container {
   display: grid;
-  grid-template-columns: 160px 1fr;
+  grid-template-columns: 140px 1fr;
   gap: 30px;
+  width: 100%;
+  padding-right: 4%;
 }
 
 /* Sidebar de Meses */
 .months-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  align-items: flex-start;
+  gap: 10px;
+  align-items: stretch;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
 }
 
 .btn-month {
@@ -315,32 +446,32 @@ main {
 /* Grilla de Noticias */
 .news-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  width: 100%;
 }
 
+/* Tarjeta de Noticia */
 .news-card {
+  background-color: #ffffff !important;
   border-radius: 22px;
-  padding: 18px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.04);
-  transition: transform 0.2s;
+  border: 1px solid #e2e2e2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .news-card:hover { 
   transform: translateY(-3px); 
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
-
-.bg-beige { background-color: #e6e6dc; }
-.bg-pink  { background-color: #f8bebe; }
-.bg-warm  { background-color: #ebdcba; }
-.bg-gray  { background-color: #e2e3db; }
 
 .card-img {
   width: 100%;
-  height: 165px;
+  height: 180px;
   object-fit: cover;
   border-radius: 16px;
   margin-bottom: 14px;
@@ -371,10 +502,10 @@ main {
 
 .btn-read-more {
   align-self: flex-end;
-  background-color: var(--primary-red);
+  background-color: var(--primary-red, #ff0000);
   color: white;
   border: none;
-  padding: 7px 18px;
+  padding: 8px 20px;
   border-radius: 15px;
   font-size: 11px;
   font-weight: 700;
@@ -384,7 +515,7 @@ main {
 }
 
 .btn-read-more:hover {
-  background-color: var(--dark-red);
+  background-color: var(--dark-red, #cc0000);
 }
 
 /* ==========================================
@@ -400,19 +531,20 @@ main {
 .btn-back {
   background: none;
   border: none;
-  color: var(--primary-red);
+  color: var(--primary-red, #ff0000);
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  margin-bottom: 15px;
   transition: color 0.2s;
 }
 
 .btn-back:hover {
   text-decoration: underline;
-  color: var(--dark-red);
+  color: var(--dark-red, #cc0000);
 }
 
 .back-bottom-container {
@@ -421,97 +553,180 @@ main {
   border-top: 1px solid #eee;
 }
 
+/* CONTENEDOR DE LA FOTO DEL BANNER */
 .article-banner-box {
-  position: relative;
-  width: 100%;
-  min-height: 250px;
-  max-height: 420px;
-  margin-bottom: 30px;
-  overflow: hidden;
-  border-radius: 12px;
+  position: relative !important;
+  width: 100% !important;
+  height: 450px !important;            /* Define la altura fija para que llene la tarjeta */
+  margin-bottom: 30px !important;
+  overflow: hidden !important;         /* Corta la imagen al ras de las esquinas redondeadas */
+  border-radius: 16px !important;
+  padding: 0 !important;              /* Elimina rellenos internos */
 }
 
 .article-banner {
-  width: 100%;
-  height: 100%;
-  max-height: 420px;
-  object-fit: cover;
-  display: block;
+  width: 100% !important;
+  height: 100% !important;             /* Extiende la foto de borde a borde vertical y horizontalmente */
+  object-fit: cover !important;        /* Escala la imagen para cubrir todo el espacio sin deformarla */
+  display: block !important;           /* Elimina el espacio blanco inferior que agregan las imágenes */
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 16px !important;
 }
 
-/* Recuadro blanco del título terminado en PICO RECTO */
+/* Ajuste responsive para la altura del contenedor en pantallas pequeñas */
+@media (max-width: 768px) {
+  .article-banner-box {
+    height: auto !important;
+    min-height: 180px !important;
+  }
+}
+/* ==========================================
+   1. BANNER DE LA NOTICIA - ESCRITORIO
+   ========================================== */
+.article-banner-box {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 900px !important;
+  margin: 0 auto 20px auto !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}
+
+.article-banner {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  border-radius: 16px !important;
+}
+
+/* Caja contenedora: Bautizada al fondo de la zona blanca y separando título de fecha */
+div.title-overlap-card,
 .title-overlap-card {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 65%;
-  background-color: #ffffff;
-  padding: 20px 20px 0 0;
-  z-index: 2;
-  box-sizing: border-box;
-  border-top-right-radius: 0px; /* Esquina en pico recto */
+  position: absolute !important;
+  top: 65% !important;                       /* Baja la caja para alinearse con la zona blanca */
+  bottom: 12px !important;
+  left: 0 !important;
+  width: 57% !important;
+  background: transparent !important;
+  padding: 0 20px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important; /* Separa el título arriba y los datos abajo */
+  z-index: 10 !important;
 }
 
+/* Título con tamaño adecuado para PC */
 .article-title {
-  font-size: clamp(16px, 2.5vw, 28px);
-  font-weight: 900;
-  color: #000000;
-  line-height: 1.2;
-  text-transform: uppercase;
-  margin: 0 0 15px 0;
+  font-size: 25px !important;
+  font-weight: 900 !important;
+  line-height: 1.15 !important;
+  color: #000000 !important;
+  text-transform: uppercase !important;
+  text-align: left !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 4 !important;
+  line-clamp: 4 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
 }
 
+/* Fila de Fecha y Botón posicionada naturalmente en el flujo */
 .article-meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  gap: 20px;
-  flex-wrap: wrap;
+  position: relative !important;            /* Sin absolute para no encimarse con el título */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  width: 100% !important;
+  margin-top: auto !important;               /* Se posiciona automáticamente al fondo */
+  z-index: 11 !important;
 }
 
 .article-date {
-  font-size: 14px;
-  font-style: italic;
-  color: #555555;
+  font-size: 13px !important;
+  color: #777777 !important;
+  font-style: italic !important;
+  text-align: left !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
 }
 
 .btn-share {
-  background: transparent;
-  border: 2px solid var(--primary-red);
-  color: var(--primary-red);
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.2s ease;
-  margin-left: auto;
-}
-
-.btn-share:hover {
-  background-color: var(--primary-red);
-  color: #ffffff;
-}
-
-.article-body {
-  width: 100%;
-  margin-top: 20px;
-}
-
-.article-p {
-  font-size: 15px;
-  line-height: 1.7;
-  color: #333333;
-  margin-bottom: 20px;
-  text-align: justify;
+  padding: 4px 12px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  border: 1.5px solid var(--primary-red, #d9232a) !important;
+  color: var(--primary-red, #d9232a) !important;
+  border-radius: 14px !important;
+  background: #ffffff !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
 }
 
 /* ==========================================
-   MODAL DE COMPARTIR
+   2. BANNER DE LA NOTICIA - MÓVIL (≤ 768px)
+   ========================================== */
+@media (max-width: 768px) {
+  /* Ampliamos el margen inferior para que la noticia no tape la fecha al bajarla más */
+  .article-banner-box {
+    overflow: visible !important;
+    margin-bottom: 45px !important;
+  }
+
+  /* Caja del título libre para mostrarse completa */
+  div.title-overlap-card,
+  .title-overlap-card {
+    top: 55% !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 58% !important;
+    padding: 2px 6px 0 6px !important;
+    position: absolute !important;
+    box-sizing: border-box !important;
+  }
+
+  .article-title {
+    font-size: 7.5px !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.1px !important;
+    -webkit-line-clamp: 6 !important;
+    line-clamp: 6 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Bajamos la fecha y el botón un poco más para que queden totalmente fuera del título */
+  .article-meta-row {
+    position: absolute !important;
+    bottom: -30px !important;                 
+    left: 4px !important;
+    width: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    z-index: 12 !important;
+  }
+
+  .article-date {
+    font-size: 6.5px !important;
+    line-height: 1 !important;
+    color: #666666 !important;
+  }
+
+  .btn-share {
+    padding: 2px 6px !important;
+    font-size: 5.5px !important;
+  }
+}
+
+/* ==========================================
+   3. MODAL DE COMPARTIR
    ========================================== */
 .share-modal {
   display: none;
@@ -1005,6 +1220,105 @@ footer {
   }
 }
 
+/* ==========================================
+   AJUSTES RESPONSIVOS UNIFICADOS (TABLET Y MÓVIL)
+   ========================================== */
+
+/* 1. Tablets y laptops pequeñas */
+@media (max-width: 850px) {
+  .news-hero {
+    height: auto;
+    max-height: none;
+    padding: 30px 0 0 0;
+  }
+  
+  .news-hero-container {
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+  
+  .news-hero-content {
+    padding-left: 0;
+    text-align: center;
+  }
+  
+  .news-hero-title {
+    font-size: clamp(36px, 8vw, 60px);
+  }
+}
+
+/* 2. Dispositivos Móviles */
+@media (max-width: 768px) {
+  /* Banner y Vista Detalle */
+  .article-banner-box {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+  }
+
+  .article-banner {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .title-overlap-card {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 15px 0 0 0 !important;
+    background: transparent;
+  }
+
+  .article-title {
+    font-size: 20px !important;
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+
+  .article-meta-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Mejora de Lectura en Párrafos */
+  .article-body {
+    padding: 0 15px !important;
+  }
+
+  .article-p {
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+    letter-spacing: 0.2px !important;
+    text-align: left !important;
+    margin-bottom: 20px !important;
+    color: #2b2b2b !important;
+  }
+
+  /* Slider Fluido */
+  .gallery-slide {
+    flex: 0 0 85% !important;
+  }
+
+  .gallery-slide img {
+    height: 250px !important;
+  }
+}
+
+/* ==========================================
+   CONTENIDO Y TEXTO DE LA NOTICIA
+   ========================================== */
+/* Alineación justificada para todos los párrafos de la noticia */
+.article-content,
+.article-content p,
+.single-news-view p {
+  text-align: justify !important;
+  text-justify: inter-word !important; /* Mantiene una separación limpia y uniforme entre palabras */
+}
+
 </style>
 </head>
 <body>
@@ -1045,7 +1359,7 @@ footer {
       <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Áreas</a></li>
       <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Socorros</a></li>
       <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Educación</a></li>
-      <li><a href="noticias.html">Noticias</a></li>
+      <li><a href="https://cruzrojapuebla.org/noticias/">Noticias</a></li>
       <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Contáctanos</a></li>
       <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Hazte Voluntario</a></li>
     </ul>
@@ -1270,12 +1584,12 @@ footer {
       title: "RESCATISTAS DE CRUZ ROJA PUEBLA COMPARTEN SU EXPERIENCIA EN ZONAS DE COLAPSO TRAS MISIÓN HUMANITARIA EN VENEZUELA",
       excerpt: "Tras participar en una de las misiones internacionales de búsqueda y rescate, los especialistas poblanos Miguel Ángel Martínez y Alberto Peña Martínez relatan los desafíos operativos...",
       bgColor: "bg-pink",
-      cardImg: "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA4_8.jpg", 
+      cardImg: "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA5_6.jpeg", 
       bannerImg: "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA4.png", 
       galleryImgs: [
-        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA4_1.jpg",
-        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA4_2.jpg",
-        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA4_3.jpg"
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA5_1-scaled.jpg",
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA5_2-scaled.jpg",
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA5_4-scaled.jpg"
       ],
       topParagraphs: [
         "Durante el encuentro con los medios, Alberto Ramírez Mauleon, Coordinador Estatal de Socorros, precisó que la fuerza de tarea nacional, después de 10 días de trabajo en la zona, logró rescatar a tres personas con vida, intervenir en ocho sitios de trabajo de alta complejidad, realizar 40 operaciones de búsqueda mediante binomios caninos y recuperar a 37 víctimas, brindando así una respuesta y cierre a decenas de familias afectadas por la tragedia.",
@@ -1293,12 +1607,12 @@ footer {
       title: "MISIÓN CUMPLIDA EN VENEZUELA: CRUZ ROJA MEXICANA OTORGA LA MEDALLA AL MÉRITO HUMANITARIO A SU EQUIPO USAR",
       excerpt: "Con la firme convicción de que el servicio humanitario no conoce fronteras, la Cruz Roja Mexicana reconoció a los 15 especialistas y 4 binomios caninos que integran el Equipo USAR...",
       bgColor: "bg-warm",
-      cardImg: "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA5_6.jpeg", 
-      bannerImg: "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA5.png", 
+      cardImg: "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA4_8.jpg", 
+      bannerImg: "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA4.png", 
       galleryImgs: [
-        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA5_5.jpeg",
-        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA5_5.jpeg",
-        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA5_5.jpeg"
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA4_1.jpg",
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA4_2.jpg",
+        "https://cruzrojapuebla.org/wp-content/uploads/2026/07/NOTA4_3.jpg"
       ],
       topParagraphs: [
         "Con la firme convicción de que el servicio humanitario no conoce fronteras, la Cruz Roja Mexicana reconoció a los 15 especialistas y 4 binomios caninos que integran el Equipo de Búsqueda y Rescate en Estructuras Colapsadas (USAR) Nivel Pesado, tras concluir su misión de respuesta ante los sismos registrados en Venezuela."
