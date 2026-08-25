@@ -162,327 +162,520 @@
       cursor: pointer;
       color: var(--text-dark);
     }
+/* --- HERO BANNER --- */
+.hero-banner {
+  background-color: #007a00;
+  background-image: linear-gradient(rgba(0, 122, 0, 0.75), rgba(0, 122, 0, 0.75)), url('https://cruzrojapuebla.org/wp-content/uploads/2026/05/fondocapa-1.png');
+  background-position: center;
+  background-repeat: repeat;
+  background-size: cover;
+  color: var(--white);
+  padding: 10px 4% 0;
+  min-height: 90px;
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  overflow: hidden;
+}
 
-    /* --- HERO BANNER --- */
-    .hero-banner {
-      background-color: #007a00;
-      background-image: linear-gradient(rgba(0, 122, 0, 0.75), rgba(0, 122, 0, 0.75)), url('https://cruzrojapuebla.org/wp-content/uploads/2026/05/fondocapa-1.png');
-      background-position: center;
-      background-repeat: repeat;
-      background-size: cover;
-      color: var(--white);
-      padding: 0 4%;
-      min-height: 350px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
+.hero-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
 
-    .hero-container {
-      max-width: 1200px;
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+.hero-image-wrapper {
+  flex: 1.0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
 
-    .hero-image-wrapper {
-      flex: 0.9;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      height: 100%;
-      margin-top: 20px;
-    }
+.hero-image-wrapper img {
+  max-height: 300px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transform: scale(1.15);
+  transform-origin: bottom center;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), filter 0.35s ease;
+  will-change: transform;
+}
 
-    .hero-image-wrapper img {
-      max-height: 330px;
-      width: auto;
-      object-fit: contain;
-    }
+.hero-image-wrapper img:hover {
+  transform: scale(1.18) translateY(-4px);
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.25));
+}
 
-    .hero-content {
-      flex: 1.1;
-      max-width: 600px;
-      padding: 30px 0;
-    }
+.hero-content {
+  flex: 1.2;
+  padding-bottom: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: heroTextFade 0.8s ease-out forwards;
+}
 
-    .hero-content h1 {
-      font-size: clamp(2.5rem, 5.5vw, 4rem);
-      font-weight: 900;
-      line-height: 0.95;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
+.hero-title-main {
+  color: var(--white);
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  width: 100%;
+}
 
-    .hero-content h1 span {
-      background-color: var(--white);
-      color: var(--primary-green);
-      padding: 2px 18px;
-      border-radius: 30px;
-      display: inline-block;
-      margin-top: 8px;
-    }
+.hero-title-badge {
+  background-color: var(--white);
+  border-radius: 45px;
+  padding: 12px 35px;
+  display: inline-block;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
 
-    /* --- SUB-BANNER INFORMATIVO --- */
-    .sub-banner {
-      text-align: center;
-      padding: 30px 20px;
-      background-color: #fcfcfc;
-    }
+.hero-title-badge:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
 
-    .sub-banner h2 {
-      font-size: clamp(1.2rem, 3vw, 1.8rem);
-      font-weight: 900;
-      color: var(--primary-green);
-      text-transform: uppercase;
-    }
+.hero-title-badge span {
+  color: var(--primary-green);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  display: block;
+}
 
-    .sub-banner h2 span {
-      color: var(--red);
-    }
+/* --- SUB-BANNER INFORMATIVO --- */
+.sub-banner {
+  background-color: #e8e8e8;
+  text-align: center;
+  padding: 25px 20px;
+}
 
-    .info-card-banner {
-      background: url('https://via.placeholder.com/1200x200') no-repeat center center/cover;
-      position: relative;
-      border-radius: 15px;
-      overflow: hidden;
-      margin: 25px auto 0;
-      max-width: 1000px;
-      padding: 40px 20px;
-      color: white;
-      box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.45);
-    }
+.sub-banner h2 {
+  font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+  font-weight: 900;
+  color: #000000;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
 
-    .info-card-banner p {
-      font-size: clamp(1rem, 2.5vw, 1.4rem);
-      font-weight: 500;
-      max-width: 750px;
-      margin: 0 auto;
-      line-height: 1.4;
-    }
+.sub-banner .text-green {
+  color: var(--primary-green);
+}
 
-    .info-card-banner p strong {
-      color: #55ff55;
-    }
+.sub-banner .text-red {
+  color: var(--red);
+}
 
-    /* --- CATÁLOGO DE CURSOS --- */
-    .catalog-section {
-      padding: 40px 4% 60px;
-      text-align: center;
-    }
+/* --- TARJETA DE INFORMACIÓN CON FONDO PUEBLA --- */
+.info-card-banner {
+  background: url('https://cruzrojapuebla.org/wp-content/uploads/2026/05/fondo22.png') no-repeat center center;
+  background-size: cover;
+  width: 100%;
+  margin: 0;
+  padding: 90px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
 
-    .catalog-title {
-      margin-bottom: 40px;
-    }
+.info-card-banner p {
+  font-size: clamp(1.3rem, 2.8vw, 2.1rem);
+  font-weight: 400;
+  color: #007a00;
+  line-height: 1.3;
+  margin: 0 auto;
+  max-width: 750px;
+  transition: transform 0.3s ease;
+}
 
-    .catalog-title h3 {
-      color: var(--red);
-      font-size: 1.2rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
+.info-card-banner p strong {
+  font-weight: 900;
+  font-style: italic;
+  color: #004d00;
+}
 
-    .catalog-title h2 {
-      background-color: var(--red);
-      color: var(--white);
-      display: inline-block;
-      padding: 6px 30px;
-      border-radius: 30px;
-      font-size: clamp(1.5rem, 4vw, 2.3rem);
-      font-weight: 900;
-      text-transform: uppercase;
-      margin-top: 5px;
-    }
+/* --- SECCIÓN CATÁLOGO DE CURSOS --- */
+.catalog-section {
+  padding: 40px 4% 60px;
+  text-align: center;
+  background-color: #ffffff;
+}
 
-    .courses-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 30px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
+.catalog-subtitle {
+  color: #e50000;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
 
-    .course-card {
-      background-color: var(--bg-card);
-      border-radius: 25px;
-      padding: 25px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-    }
+.catalog-badge {
+  background-color: #e50000;
+  border-radius: 50px;
+  padding: 12px 40px;
+  display: inline-block;
+  box-shadow: 0 4px 15px rgba(229, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
 
-    .course-card h3 {
-      color: var(--primary-green);
-      font-size: 1.4rem;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 15px;
-      min-height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+.catalog-badge:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(229, 0, 0, 0.4);
+}
 
-    .course-content {
-      display: flex;
-      gap: 15px;
-      align-items: center;
-      margin-bottom: 20px;
-      width: 100%;
-      text-align: left;
-    }
+.catalog-badge span {
+  color: #ffffff;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  line-height: 1.1;
+}
 
-    .course-img {
-      width: 130px;
-      height: 130px;
-      border-radius: 15px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
+.catalog-title {
+  margin-bottom: 40px;
+}
 
-    .course-desc {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.35;
-    }
+.catalog-title h3 {
+  color: var(--red);
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
 
-    .course-price {
-      font-size: 1.8rem;
-      font-weight: 900;
-      color: var(--primary-green);
-      margin-top: 8px;
-    }
+.catalog-title h2 {
+  background-color: var(--red);
+  color: var(--white);
+  display: inline-block;
+  padding: 6px 30px;
+  border-radius: 30px;
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
 
-    .course-duration {
-      font-size: 0.75rem;
-      color: #666;
-      margin-bottom: 15px;
-    }
+/* --- GRID Y TARJETAS ANIMADAS --- */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
 
-    .course-actions {
-      display: flex;
-      gap: 10px;
-      width: 100%;
-      justify-content: center;
-    }
+.course-card {
+  background-color: #c7e3cb;
+  border-radius: 35px;
+  padding: 25px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.35s ease;
+  will-change: transform;
+}
 
-    .btn-know-more {
-      background-color: var(--red);
-      color: white;
-      border: none;
-      padding: 8px 18px;
-      border-radius: 20px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-      text-transform: uppercase;
-      flex: 1;
-      max-width: 140px;
-    }
+.course-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
 
-    .btn-enroll {
-      background-color: var(--red);
-      color: white;
-      border: none;
-      padding: 8px 18px;
-      border-radius: 20px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-      text-transform: uppercase;
-      flex: 1;
-      max-width: 140px;
-    }
+.course-card h3 {
+  color: #008a00;
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-    /* --- CINTA PREGUNTA --- */
-    .banner-question {
-      background-color: #f8f8f8;
-      text-align: center;
-      padding: 25px 20px;
-    }
+.course-body {
+  background-color: #ffffff;
+  border-radius: 28px;
+  padding: 25px 20px 20px;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
 
-    .banner-question h2 {
-      font-size: clamp(1.3rem, 3.5vw, 2.1rem);
-      font-weight: 900;
-      color: #222;
-      text-transform: uppercase;
-    }
+.course-content {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 15px;
+  width: 100%;
+}
 
-    .banner-question h2 span {
-      color: var(--red);
-    }
+.course-img {
+  width: 48%;
+  height: auto;
+  max-height: 190px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
 
-    /* --- SECCIÓN EMPRESAS --- */
-    .corporate-section {
-      padding: 50px 4%;
-      background-color: #ffffff;
-    }
+.course-card:hover .course-img {
+  transform: scale(1.04);
+}
 
-    .corporate-container {
-      max-width: 1000px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 40px;
-    }
+.course-info {
+  width: 52%;
+  text-align: right;
+}
 
-    .corporate-info {
-      flex: 1;
-    }
+.course-desc {
+  font-size: 0.85rem;
+  color: #111111;
+  line-height: 1.35;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
 
-    .corporate-info h2 {
-      color: var(--primary-green);
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-      font-weight: 900;
-      line-height: 1.1;
-      margin-bottom: 10px;
-    }
+.course-price {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #005a00;
+  line-height: 1;
+  margin-bottom: 4px;
+}
 
-    .corporate-info h3 {
-      font-size: 1.1rem;
-      color: var(--text-dark);
-      font-weight: 700;
-      margin-bottom: 20px;
-    }
+.course-duration {
+  font-size: 0.85rem;
+  color: #005a00;
+  font-style: italic;
+}
 
-    .btn-quote {
-      background-color: var(--red);
-      color: white;
-      border: none;
-      padding: 10px 24px;
-      border-radius: 25px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
+.course-duration strong {
+  font-style: normal;
+  font-weight: 900;
+}
 
-    .corporate-disclaimer {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-      border-top: 1px solid #eee;
-      padding-top: 12px;
-    }
+/* --- BOTONES ACCIÓN --- */
+.course-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  justify-content: center;
+  margin-top: 20px;
+}
 
-    .corporate-image {
-      flex: 1;
-      text-align: right;
-    }
+.btn-know-more,
+.btn-enroll {
+  background-color: #cc0000;
+  color: #ffffff;
+  border: none;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-weight: 900;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  box-shadow: 0 3px 8px rgba(204, 0, 0, 0.3);
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
 
-    .corporate-image img {
-      width: 100%;
-      max-width: 450px;
-      height: auto;
-    }
+.btn-know-more:hover,
+.btn-enroll:hover {
+  background-color: #a30000;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(204, 0, 0, 0.45);
+}
 
+.btn-know-more:active,
+.btn-enroll:active {
+  transform: translateY(-1px);
+}
+
+/* --- CINTA PREGUNTA --- */
+.banner-question {
+  background-color: #ffffff;
+  text-align: center;
+  padding: 50px 20px;
+  width: 100%;
+}
+
+.banner-question h2 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 900;
+  color: #000000;
+  text-transform: uppercase;
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.banner-question h2 span {
+  color: var(--red);
+}
+
+/* --- ANIMACIONES KEYFRAMES --- */
+@keyframes heroTextFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- ADAPTABILIDAD A CELULARES --- */
+@media (max-width: 768px) {
+  .courses-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- SECCIÓN EMPRESAS --- */
+.corporate-section {
+  /* Fondo bicolor: 85% Gris Claro arriba y 15% Gris Oscuro abajo */
+  background: linear-gradient(to bottom, #ededed 0%, #ededed 85%, #b5b5b5 85%, #b5b5b5 100%);
+  width: 100%;
+  padding: 40px 4% 0; /* Sin padding inferior para que la imagen toque el borde */
+  box-sizing: border-box;
+}
+
+.corporate-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end; /* Alinea los elementos al piso gris */
+  justify-content: space-between;
+  gap: 100px;
+}
+
+.corporate-info {
+  flex: 1;
+  max-width: 520px;
+  padding-bottom: 90px; /* Eleva el bloque de texto por encima del franja gris */
+  text-align: left;
+}
+
+/* Título principal en verde oscuro */
+.corporate-info h2 {
+  color: #0d5c18;
+  font-size: clamp(2.2rem, 3.5vw, 2.7rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  margin-bottom: 18px;
+}
+
+/* Subtítulo en negro */
+.corporate-info h3 {
+  font-size: 1.25rem;
+  color: #000000;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 22px;
+  text-transform: none;
+}
+
+/* Botón rojo ajustado al 100% de la columna */
+.btn-quote {
+  display: block;
+  width: 100%;
+  background-color: #cc0000;
+  color: #ffffff;
+  border: none;
+  text-decoration: none;
+  text-align: center;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-sizing: border-box;
+  margin-bottom: 22px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-quote:hover {
+  background-color: #a30000;
+  transform: translateY(-2px);
+}
+
+/* Texto legal final */
+.corporate-disclaimer {
+  font-size: 0.95rem;
+  color: #000000;
+  line-height: 1.35;
+  margin: 0;
+  border-top: none;
+  padding-top: 0;
+}
+
+.corporate-disclaimer strong {
+  font-weight: 800;
+}
+
+.corporate-image {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.corporate-image img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  display: block;
+}
+
+/* --- ADAPTABILIDAD A CELULARES --- */
+@media (max-width: 768px) {
+  .corporate-section {
+    background: linear-gradient(to bottom, #ededed 0%, #ededed 90%, #b5b5b5 90%, #b5b5b5 100%);
+    padding-top: 30px;
+  }
+
+  .corporate-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .corporate-info {
+    width: 100%;
+    text-align: center;
+    padding-bottom: 20px;
+  }
+
+  .corporate-image {
+    width: 100%;
+    justify-content: center;
+  }
+}
     /* --- SECCIÓN CONTACTO Y MAPA --- */
     .contact-section {
       padding: 40px 4% 60px;
@@ -735,182 +928,212 @@
       </div>
     </div>
 
-    <nav class="main-nav">
+   <nav class="main-nav">
       <div class="container nav-wrapper">
         <a href="#" class="logo-brand">
           <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/Emblema-CRM-Puebla-02-scaled.png" alt="Cruz Roja Logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/1/1a/Cruz_Roja_Mexicana.svg'">
         </a>
         <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú"><i class="fas fa-bars"></i></button>
-        <ul class="menu-links" id="menuLinks">
-          <li><a href="#">Inicio</a></li>
-          <li><a href="#">Conócenos</a></li>
-          <li><a href="#">Áreas</a></li>
-          <li><a href="#">Socorros</a></li>
-          <li><a href="#">Educación</a></li>
-          <li><a href="#">Noticias</a></li>
-          <li><a href="#">Contáctanos</a></li>
-          <li><a href="#">Hazte Voluntario</a></li>
-        </ul>
-      </div>
-    </nav>
-  </header>
+      <ul class="menu-links" id="menuLinks">
+                    <li><a href="https://cruzrojapuebla.org/">Inicio</a></li>
+                    <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Conócenos</a></li>
+                    <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Áreas</a></li>
+                    <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Socorros</a></li>
+                    <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Educación</a></li>
+                    <li><a href="https://cruzrojapuebla.org/noticias/">Noticias</a></li>
+                    <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Contáctanos</a></li>
+                    <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Hazte Voluntario</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
 
   <!-- CONTENIDO PRINCIPAL -->
   <main>
-    <!-- HERO BANNER -->
-    <section class="hero-banner">
-      <div class="hero-container">
-        <div class="hero-image-wrapper">
-          <img src="https://via.placeholder.com/350x400" alt="Instrucción de Cursos Cruz Roja">
-        </div>
-        <div class="hero-content">
-          <h1>CURSOS<br><span>DE CAPACITACIÓN</span></h1>
+  <!-- HERO BANNER -->
+<section class="hero-banner">
+  <div class="hero-container">
+    <div class="hero-image-wrapper">
+      <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/05/Firefly_Gemini-Flash_hombre.-rasgos-mexicanos-83505-2.png" alt="Instrucción de Cursos Cruz Roja">
+    </div>
+    <div class="hero-content">
+      <div class="hero-title-main">CURSOS</div>
+      <div class="hero-title-badge">
+        <span>DE CAPACITACIÓN</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUB-BANNER INFORMATIVO (SOLO FONDO GRIS) -->
+<section class="sub-banner">
+  <h2>
+    TU <span class="text-green">CONOCIMIENTO</span> PUEDE MARCAR<br>
+    LA DIFERENCIA, <span class="text-red">INSCRÍBETE HOY</span>
+  </h2>
+</section>
+
+<div class="info-card-banner">
+  <p>
+    Aprende a responder a <strong>accidentes,</strong><br>
+    <strong>lesiones y urgencias</strong> como primer<br>
+    respondiente con <strong>formación</strong><br>
+    <strong>práctica</strong> para salvar vidas.
+  </p>
+</div>
+
+<!-- SECCIÓN CATÁLOGO DE CURSOS -->
+<section class="catalog-section">
+  <div class="catalog-subtitle">CONOCE NUESTRO</div>
+  <div class="catalog-badge">
+    <span>CATÁLOGO DE CURSOS</span>
+  </div>
+</section>
+
+<div class="courses-grid">
+  <!-- CURSO 1 -->
+  <div class="course-card">
+    <h3>Primeros auxilios en<br>adultos</h3>
+    <div class="course-body">
+      <div class="course-content">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/05/1.png" alt="Primeros auxilios adultos" class="course-img">
+        <div class="course-info">
+          <p class="course-desc">Aprende a identificar un paro cardiorrespiratorio, aplicar RCP de calidad y usar un desfibrilador de forma oportuna.</p>
+          <div class="course-price">$650</div>
+          <div class="course-duration">Duración: <strong>8 horas</strong></div>
         </div>
       </div>
-    </section>
+      <div class="course-actions">
+        <button class="btn-know-more" onclick="alert('Disponible próximamente'); return false;">CONOCE MÁS</button>
+        <a href="https://wa.me/5212220000000?text=Hola,%20me%20interesa%20inscribirme%20al%20curso%20de%20Primeros%20auxilios%20en%20adultos" target="_blank" class="btn-enroll">INSCRÍBETE</a>
+      </div>
+    </div>
+  </div>
 
-    <!-- SUB-BANNER INFORMATIVO -->
-    <section class="sub-banner">
-      <h2>TU CONOCIMIENTO PUEDE MARCAR LA DIFERENCIA, <span>¡INSCRÍBETE HOY!</span></h2>
+  <!-- CURSO 2 -->
+  <div class="course-card">
+    <h3>Reanimación<br>cardiopulmonar (RCP)</h3>
+    <div class="course-body">
+      <div class="course-content">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/05/4.png" alt="RCP" class="course-img">
+        <div class="course-info">
+          <p class="course-desc">Aprende a identificar un paro cardiorrespiratorio, activar emergencias y aplicar RCP de forma oportuna.</p>
+          <div class="course-price">$500</div>
+          <div class="course-duration">Duración: <strong>3 horas</strong></div>
+        </div>
+      </div>
+      <div class="course-actions">
+        <button class="btn-know-more" onclick="alert('Disponible próximamente'); return false;">CONOCE MÁS</button>
+        <a href="https://wa.me/5212220000000?text=Hola,%20me%20interesa%20inscribirme%20al%20curso%20de%20Reanimaci%C3%B3n%20cardiopulmonar%20(RCP)" target="_blank" class="btn-enroll">INSCRÍBETE</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURSO 3 -->
+  <div class="course-card">
+    <h3>Primeros auxilios en<br>bebés y niños</h3>
+    <div class="course-body">
+      <div class="course-content">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/05/3.png" alt="Primeros auxilios niños" class="course-img">
+        <div class="course-info">
+          <p class="course-desc">Aprende a actuar ante emergencias en bebés y niños con primeros auxilios y RCP, respondiendo rápido y de forma eficaz y segura.</p>
+          <div class="course-price">$650</div>
+          <div class="course-duration">Duración: <strong>5 horas</strong></div>
+        </div>
+      </div>
+      <div class="course-actions">
+        <button class="btn-know-more" onclick="alert('Disponible próximamente'); return false;">CONOCE MÁS</button>
+        <a href="https://wa.me/5212220000000?text=Hola,%20me%20interesa%20inscribirme%20al%20curso%20de%20Primeros%20auxilios%20en%20beb%C3%A9s%20y%20ni%C3%B1os" target="_blank" class="btn-enroll">INSCRÍBETE</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURSO 4 -->
+  <div class="course-card">
+    <h3>Toma de<br>signos vitales</h3>
+    <div class="course-body">
+      <div class="course-content">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/05/2.png" alt="Signos vitales" class="course-img">
+        <div class="course-info">
+          <p class="course-desc">Aprende a evaluar signos vitales para detectar cambios en el estado de salud y actuar a tiempo ante una emergencia.</p>
+          <div class="course-price">$600</div>
+          <div class="course-duration">Duración: <strong>4 horas</strong></div>
+        </div>
+      </div>
+      <div class="course-actions">
+        <button class="btn-know-more" onclick="alert('Disponible próximamente'); return false;">CONOCE MÁS</button>
+        <a href="https://wa.me/5212220000000?text=Hola,%20me%20interesa%20inscribirme%20al%20curso%20de%20Toma%20de%20signos%20vitales" target="_blank" class="btn-enroll">INSCRÍBETE</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURSO 5 -->
+  <div class="course-card">
+    <h3>RCP y uso de<br>Desfibrilador Automático</h3>
+    <div class="course-body">
+      <div class="course-content">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/05/6.png" alt="RCP y DEA" class="course-img">
+        <div class="course-info">
+          <p class="course-desc">Identifica un paro cardiorrespiratorio, aplica RCP de calidad y usa un desfibrilador (DEA) de forma oportuna.</p>
+          <div class="course-price">$650</div>
+          <div class="course-duration">Duración: <strong>8 horas</strong></div>
+        </div>
+      </div>
+      <div class="course-actions">
+        <button class="btn-know-more" onclick="alert('Disponible próximamente'); return false;">CONOCE MÁS</button>
+        <a href="https://wa.me/5212220000000?text=Hola,%20me%20interesa%20inscribirme%20al%20curso%20de%20RCP%20y%20uso%20de%20Desfibrilador%20Externo%20Autom%C3%A1tico" target="_blank" class="btn-enroll">INSCRÍBETE</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURSO 6 -->
+  <div class="course-card">
+    <h3>Brigadas<br>multifuncionales</h3>
+    <div class="course-body">
+      <div class="course-content">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/05/5.png" alt="Brigadas multifuncionales" class="course-img">
+        <div class="course-info">
+          <p class="course-desc">Reconocer y atender emergencias médicas y traumáticas, activando el apoyo necesario de forma oportuna.</p>
+          <div class="course-price">$600</div>
+          <div class="course-duration">Duración: <strong>por definir</strong></div>
+        </div>
+      </div>
+      <div class="course-actions">
+        <button class="btn-know-more" onclick="alert('Disponible próximamente'); return false;">CONOCE MÁS</button>
+        <a href="https://wa.me/5212220000000?text=Hola,%20me%20interesa%20inscribirme%20al%20curso%20de%20Brigadas%20multifuncionales" target="_blank" class="btn-enroll">INSCRÍBETE</a>
+      </div>
+    </div>
+  </div>
+</div>
+   <!-- BANNER PREGUNTA -->
+<div class="banner-question">
+  <h2>
+    ¿ESTÁS LISTO PARA <span>RESPONDER A</span><br>
+    <span>UNA EMERGENCIA</span>?
+  </h2>
+</div>
+
+   <!-- SECCIÓN CAPACITACIÓN EMPRESAS -->
+<section class="corporate-section">
+  <div class="corporate-container">
+    <div class="corporate-info">
+      <h2>Equipo capacitado,<br>empresa segura.</h2>
+      <h3>Capacitación certificada y formación de brigadas de emergencia.</h3>
       
-      <div class="info-card-banner">
-        <p>Aprende a responder a <strong>accidentes, lesiones y urgencias</strong> como primer respondiente con <strong>formación práctica</strong> para salvar vidas.</p>
-      </div>
-    </section>
+      <a href="https://wa.me/5212220000000?text=Hola,%20me%20interesa%20cotizar%20una%20capacitaci%C3%B3n%20para%20mi%20empresa" target="_blank" class="btn-quote">
+        COTIZA TU CAPACITACIÓN
+      </a>
 
-    <!-- CATÁLOGO DE CURSOS -->
-    <section class="catalog-section">
-      <div class="catalog-title">
-        <h3>CONOCE NUESTRO</h3>
-        <h2>CATÁLOGO DE CURSOS</h2>
-      </div>
-
-      <div class="courses-grid">
-        <!-- CURSO 1 -->
-        <div class="course-card">
-          <h3>Primeros auxilios en adultos</h3>
-          <div class="course-content">
-            <img src="https://via.placeholder.com/150" alt="Primeros auxilios adultos" class="course-img">
-            <div class="course-desc">
-              <p>Aprende a identificar un paro cardiorrespiratorio, aplicar RCP de calidad y usar un desfibrilador de forma oportuna.</p>
-              <div class="course-price">$650</div>
-              <div class="course-duration">Duración: <strong>8 horas</strong></div>
-            </div>
-          </div>
-          <div class="course-actions">
-            <button class="btn-know-more">Conoce más</button>
-            <button class="btn-enroll">Inscríbete</button>
-          </div>
-        </div>
-
-        <!-- CURSO 2 -->
-        <div class="course-card">
-          <h3>Reanimación cardiopulmonar (RCP)</h3>
-          <div class="course-content">
-            <img src="https://via.placeholder.com/150" alt="RCP" class="course-img">
-            <div class="course-desc">
-              <p>Aprende a identificar un paro cardiorrespiratorio, activar emergencias y aplicar RCP de forma oportuna.</p>
-              <div class="course-price">$500</div>
-              <div class="course-duration">Duración: <strong>3 horas</strong></div>
-            </div>
-          </div>
-          <div class="course-actions">
-            <button class="btn-know-more">Conoce más</button>
-            <button class="btn-enroll">Inscríbete</button>
-          </div>
-        </div>
-
-        <!-- CURSO 3 -->
-        <div class="course-card">
-          <h3>Primeros auxilios en bebés y niños</h3>
-          <div class="course-content">
-            <img src="https://via.placeholder.com/150" alt="Primeros auxilios niños" class="course-img">
-            <div class="course-desc">
-              <p>Aprende a actuar ante emergencias en bebés y niños con primeros auxilios y RCP, respondiendo rápido y de forma eficaz y segura.</p>
-              <div class="course-price">$650</div>
-              <div class="course-duration">Duración: <strong>5 horas</strong></div>
-            </div>
-          </div>
-          <div class="course-actions">
-            <button class="btn-know-more">Conoce más</button>
-            <button class="btn-enroll">Inscríbete</button>
-          </div>
-        </div>
-
-        <!-- CURSO 4 -->
-        <div class="course-card">
-          <h3>Toma de signos vitales</h3>
-          <div class="course-content">
-            <img src="https://via.placeholder.com/150" alt="Signos vitales" class="course-img">
-            <div class="course-desc">
-              <p>Aprende a evaluar signos vitales para detectar cambios en el estado de salud y actuar a tiempo ante una emergencia.</p>
-              <div class="course-price">$600</div>
-              <div class="course-duration">Duración: <strong>4 horas</strong></div>
-            </div>
-          </div>
-          <div class="course-actions">
-            <button class="btn-know-more">Conoce más</button>
-            <button class="btn-enroll">Inscríbete</button>
-          </div>
-        </div>
-
-        <!-- CURSO 5 -->
-        <div class="course-card">
-          <h3>RCP y uso de Desfibrilador Externo Automático</h3>
-          <div class="course-content">
-            <img src="https://via.placeholder.com/150" alt="RCP y DEA" class="course-img">
-            <div class="course-desc">
-              <p>Identifica un paro cardiorrespiratorio, aplica RCP de calidad y usa un desfibrilador (DEA) de forma oportuna.</p>
-              <div class="course-price">$650</div>
-              <div class="course-duration">Duración: <strong>8 horas</strong></div>
-            </div>
-          </div>
-          <div class="course-actions">
-            <button class="btn-know-more">Conoce más</button>
-            <button class="btn-enroll">Inscríbete</button>
-          </div>
-        </div>
-
-        <!-- CURSO 6 -->
-        <div class="course-card">
-          <h3>Brigadas multifuncionales</h3>
-          <div class="course-content">
-            <img src="https://via.placeholder.com/150" alt="Brigadas multifuncionales" class="course-img">
-            <div class="course-desc">
-              <p>Reconocer y atender emergencias médicas y traumáticas, activando el apoyo necesario de forma oportuna.</p>
-              <div class="course-price">$600</div>
-              <div class="course-duration">Duración: <strong>por definir</strong></div>
-            </div>
-          </div>
-          <div class="course-actions">
-            <button class="btn-know-more">Conoce más</button>
-            <button class="btn-enroll">Inscríbete</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BANNER PREGUNTA -->
-    <div class="banner-question">
-      <h2>¿ESTÁS LISTO PARA <span>RESPONDER A UNA EMERGENCIA?</span></h2>
+      <p class="corporate-disclaimer">
+        Conoce nuestros cursos emitidos con <strong>Constancia de Competencias o Habilidades Laborales (DC3)</strong> avalado por la Secretaría del Trabajo y Previsión Social (STPS)
+      </p>
     </div>
 
-    <!-- SECCIÓN CAPACITACIÓN EMPRESAS -->
-    <section class="corporate-section">
-      <div class="corporate-container">
-        <div class="corporate-info">
-          <h2>Equipo capacitado, empresa segura.</h2>
-          <h3>Capacitación certificada y formación de brigadas de emergencia.</h3>
-          <button class="btn-quote">COTIZA TU CAPACITACIÓN</button>
-          <p class="corporate-disclaimer">
-            Conoce nuestros cursos emitidos con <strong>Constancia de Competencias o Habilidades Laborales (DC3)</strong> avalado por la Secretaría del Trabajo y Previsión Social (STPS).
-          </p>
-        </div>
-        <div class="corporate-image">
-          <img src="https://via.placeholder.com/450x300" alt="Equipo capacitado empresa segura">
-        </div>
-      </div>
-    </section>
+    <div class="corporate-image">
+      <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/05/Firefly-31.png" alt="Equipo capacitado empresa segura">
+    </div>
+  </div>
+</section>
 
     <!-- SECCIÓN CONTACTO Y UBICACIÓN -->
     <section class="contact-section">

@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cruz Roja Mexicana - Ciudad de Puebla</title>
+  <!-- Font Awesome para iconos de interfaz y búsqueda -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+/* ==========================================
+   ESTILOS GENERALES Y VARIABLES
+   ========================================== */
+:root {
+  --brand-red: #e50000;
+  --brand-orange: #f26522;
+  --brand-peach: #fff4ed;
+  --gray-bg: #808080;
+  --gray-light: #f9fafb;
+  --text-dark: #1f2937;
+  --text-muted: #4b5563; /* Cambiado de blanco a gris oscuro para legibilidad */
+}
+
+body.site-body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-dark);
+  background-color: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   HEADER Y NAVEGACIÓN
+   ========================================== */
+.top-header {
+  background-color: #929292;
+  padding: 8px 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.top-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* Buscador dividido: Campo redondeado + Botón independiente */
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.search-container input {
+  border: none;
+  outline: none;
+  font-size: 0.85rem;
+  padding: 6px 16px;
+  background-color: #e5e7eb;
+  border-radius: 20px;
+  width: 220px;
+}
+
+.search-container button {
+  background: #e5e7eb;
+  border: none;
+  cursor: pointer;
+  color: #4b5563;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.right-header-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.emergency-text {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.emergency-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn-donate-top {
+  background-color: var(--brand-red);
+  color: #ffffff;
+  padding: 6px 18px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.btn-donate-top:hover {
+  background-color: #b30000;
+}
+
+.main-nav {
+  position: relative;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.nav-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.logo-brand img {
+  height: 50px;
+  width: auto;
+}
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.menu-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 20px;
+}
+
+.menu-links a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+/* "Inicio" activo en negrita */
+.menu-links li:first-child a,
+.menu-links a.active {
+  font-weight: 900;
+  color: #000000;
+}
+
+.menu-links a:hover {
+  color: var(--brand-red);
+}
+
+/* ==========================================
+   HERO SECTION (BANNER NARANJA)
+   ========================================== */
+.hero-banner-custom {
+  background-image: url("https://cruzrojapuebla.org/wp-content/uploads/2026/05/FNDOSOC.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 0;
+  overflow: hidden;
+}
+
+.hero-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: flex-end;
+  gap: 40px;
+}
+
+.hero-image-placeholder {
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-image-placeholder img {
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  display: block;
+}
+
+.hero-text {
+  padding-bottom: 50px;
+  color: #ffffff;
+}
+
+.hero-text h1 {
+  font-size: 3.8rem;
+  font-weight: 900;
+  margin: 0 0 10px 0;
+  letter-spacing: -1px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.hero-text p {
+  font-size: 1.25rem;
+  color: #ffffff;
+  font-weight: 600;
+  margin: 0 0 24px 0;
+  line-height: 1.3;
+}
+
+.btn-hero-donate {
+  background-color: var(--brand-red);
+  color: #ffffff;
+  padding: 10px 28px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: inline-block;
+  box-shadow: none;
+  transition: background-color 0.2s;
+}
+
+.btn-hero-donate:hover {
+  background-color: #b30000;
+}
+
+/* ==========================================
+   BANNER ATENCIÓN Y EMERGENCIA (50/50 EXTRA GRANDE)
+   ========================================== */
+.emergency-section {
+  display: flex;
+  width: 100%;
+}
+
+.emergency-box-left {
+  flex: 1;
+  background-color: var(--gray-bg);
+  padding: 40px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.emergency-box-left h2 {
+  color: var(--brand-red);
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.emergency-box-left p {
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+.emergency-box-right {
+  flex: 1;
+  background-color: var(--brand-red);
+  padding: 40px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.emergency-box-right h3 {
+  color: #ffffff;
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.emergency-btn-call {
+  background-color: #ffffff;
+  color: var(--brand-red);
+  font-size: 1.4rem;
+  font-weight: 900;
+  text-decoration: none;
+  padding: 12px 42px;
+  border-radius: 50px;
+  margin-top: 16px;
+  display: inline-block;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+  text-transform: uppercase;
+}
+
+.emergency-btn-call:hover {
+  transform: scale(1.05);
+}
+
+/* ==========================================
+   COMPROMETIDOS CONTIGO
+   ========================================== */
+.committed-section {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.title-orange {
+  color: var(--brand-orange);
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0 0 10px 0;
+}
+
+.subtitle-bold {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 0 0 16px 0;
+}
+
+.description-text {
+  color: var(--text-muted);
+  margin: 0 0 24px 0;
+  line-height: 1.5;
+}
+
+.title-red {
+  color: var(--brand-red);
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 0 0 12px 0;
+}
+
+.contact-buttons-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.btn-contact-phone {
+  background-color: var(--brand-red);
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+}
+
+.btn-contact-phone:hover {
+  background-color: #b30000;
+}
+
+.committed-image img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* ==========================================
+   SERVICIOS DISPONIBLES
+   ========================================== */
+.services-section {
+  background-color: #ffffff;
+  padding: 40px 0 60px 0;
+}
+
+.services-banner-title {
+  background-color: var(--brand-orange);
+  color: #ffffff;
+  text-align: center;
+  padding: 16px 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 40px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.services-grid {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background-color: var(--brand-peach);
+  border-radius: 16px;
+  padding: 28px 24px;
+  border: 1px solid #fed7aa;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.service-card h3 {
+  color: var(--brand-orange);
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-align: center;
+  margin: 0 0 24px 0;
+}
+
+.service-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* ==========================================
+   FUERZA DE TAREA
+   ========================================== */
+.taskforce-section {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.taskforce-title {
+  font-size: 1.8rem;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+  margin: 0;
+  color: #000000;
+}
+
+.subtitle-spacing {
+  margin-bottom: 40px;
+}
+
+.taskforce-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.taskforce-card {
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-peach {
+  background-color: var(--brand-peach);
+  border: 1px solid #ffedd5;
+}
+
+.card-gray {
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+}
+
+.taskforce-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+}
+
+.btn-card {
+  align-self: flex-start;
+  background-color: var(--brand-red);
+  color: #ffffff;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.btn-card:hover {
+  background-color: #b30000;
+}
+
+/* ==========================================
+   ¿EMERGENCIA O SERVICIO PROGRAMADO?
+   ========================================== */
+.comparison-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.comparison-title {
+  font-size: 1.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.comparison-subtitle {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--brand-red);
+  margin: 6px 0 16px 0;
+}
+
+.comparison-description {
+  color: var(--text-muted);
+  max-width: 750px;
+  margin: 0 auto 40px auto;
+  line-height: 1.5;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  text-align: left;
+}
+
+.comparison-card {
+  background-color: var(--gray-light);
+  border-radius: 16px;
+  padding: 32px 24px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.border-red {
+  border: 1px solid #fca5a5;
+}
+
+.border-orange {
+  border: 1px solid #fed7aa;
+}
+
+.comparison-card h3 {
+  text-align: center;
+  margin: 0 0 24px 0;
+}
+
+.comparison-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.comparison-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.bullet-red {
+  color: var(--brand-red);
+  font-weight: bold;
+}
+
+.bullet-orange {
+  color: var(--brand-orange);
+  font-weight: bold;
+}
+
+.footer-note {
+  font-size: 0.75rem;
+  font-style: italic;
+  text-align: center;
+  font-weight: bold;
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+.note-red { color: var(--brand-red); }
+.note-orange { color: var(--brand-orange); }
+
+/* ==========================================
+   FORMULARIO DE COTIZACIÓN
+   ========================================== */
+.quote-section {
+  background-color: #f3f4f6;
+  padding: 60px 0;
+}
+
+.quote-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.quote-info h2 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--brand-red);
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+}
+
+.quote-info p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.quote-form-card {
+  background-color: #ffffff;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f3f4f6;
+}
+
+.quote-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quote-form input,
+.quote-form textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  outline: none;
+  font-family: inherit;
+}
+
+.quote-form input:focus,
+.quote-form textarea:focus {
+  border-color: var(--brand-red);
+  box-shadow: 0 0 0 2px rgba(229, 0, 0, 0.2);
+}
+
+.btn-submit {
+  width: 100%;
+  background-color: var(--brand-orange);
+  color: #ffffff;
+  font-weight: bold;
+  padding: 12px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+  background-color: #d9530f;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+footer {
+  background-color: #111827;
+  color: #ffffff;
+  padding: 50px 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.footer-brand img {
+  max-width: 180px;
+  height: auto;
+}
+
+.footer-col-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+  color: #ffffff;
+}
+
+.margin-top-20 {
+  margin-top: 20px;
+}
+
+.footer-accordion summary {
+  list-style: none;
+  cursor: default;
+}
+
+.footer-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col a {
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover {
+  color: #ffffff;
+}
+
+.footer-contact-info {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.footer-contact-info a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.social-icons a {
+  color: #ffffff;
+  transition: opacity 0.2s;
+}
+
+.social-icons a:hover {
+  opacity: 0.7;
+}
+
+/* ==========================================
+   DISEÑO RESPONSIVO (MEDIA QUERIES)
+   ========================================== */
+@media (max-width: 992px) {
+  .services-grid,
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .menu-links {
+    display: none;
+  }
+
+  .menu-links.is-active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+  }
+
+  .hero-container,
+  .committed-section,
+  .taskforce-grid,
+  .comparison-grid,
+  .quote-container,
+  .emergency-section {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  .emergency-box-left h2,
+  .emergency-box-right h3 {
+    font-size: 2rem;
+  }
+
+  .emergency-btn-call {
+    font-size: 1.1rem;
+    padding: 10px 32px;
+  }
+
+  .footer-brand {
+    display: none;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+<body class="site-body">
+
+  <<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cruz Roja Mexicana - Socorros</title>
+  
+  <!-- Font Awesome para los Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==========================================
+       ESTILOS GENERALES Y VARIABLES
+       ========================================== */
+    :root {
+      --brand-red: #e50000;
+      --brand-orange: #f26522;
+      --brand-peach: #fff4ed;
+      --gray-bg: #808080;
+      --gray-light: #f9fafb;
+      --text-dark: #1f2937;
+      --text-muted: #4b5563;
+    }
+
+    body.site-body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-dark);
+      background-color: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    /* ==========================================
+       HEADER Y NAVEGACIÓN
+       ========================================== */
+    .top-header {
+      background-color: #929292;
+      padding: 8px 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .top-header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .search-container input {
+      border: none;
+      outline: none;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      background-color: #e5e7eb;
+      border-radius: 20px;
+      width: 220px;
+    }
+
+    .search-container button {
+      background: #e5e7eb;
+      border: none;
+      cursor: pointer;
+      color: #4b5563;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .right-header-group {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .emergency-text {
+      margin: 0;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #ffffff;
+    }
+
+    .emergency-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .btn-donate-top {
+      background-color: var(--brand-red);
+      color: #ffffff;
+      padding: 6px 18px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+    }
+
+    .btn-donate-top:hover {
+      background-color: #b30000;
+    }
+
+    .main-nav {
+      position: relative;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+    }
+
+    .logo-brand img {
+      height: 50px;
+      width: auto;
+      display: block;
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .menu-links {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 20px;
+    }
+
+    .menu-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .menu-links li:first-child a,
+    .menu-links a.active {
+      font-weight: 900;
+      color: #000000;
+    }
+
+    .menu-links a:hover {
+      color: var(--brand-red);
+    }
+
+    /* ==========================================
+       HERO SECTION
+       ========================================== */
+    .hero-banner-custom {
+      background-image: url("https://cruzrojapuebla.org/wp-content/uploads/2026/05/FNDOSOC.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .hero-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: flex-end;
+      gap: 40px;
+    }
+
+    .hero-image-placeholder {
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hero-image-placeholder img {
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-text {
+      padding-bottom: 50px;
+      color: #ffffff;
+    }
+
+    .hero-text h1 {
+      font-size: 3.8rem;
+      font-weight: 900;
+      margin: 0 0 10px 0;
+      letter-spacing: -1px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .hero-text p {
+      font-size: 1.25rem;
+      color: #ffffff;
+      font-weight: 600;
+      margin: 0 0 24px 0;
+      line-height: 1.3;
+    }
+
+    .btn-hero-donate {
+      background-color: var(--brand-red);
+      color: #ffffff;
+      padding: 10px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-block;
+      transition: background-color 0.2s;
+    }
+
+    .btn-hero-donate:hover {
+      background-color: #b30000;
+    }
+
+    /* ==========================================
+       BANNER ATENCIÓN Y EMERGENCIA
+       ========================================== */
+    .emergency-section {
+      display: flex;
+      width: 100%;
+    }
+
+    .emergency-box-left {
+      flex: 1;
+      background-color: var(--gray-bg);
+      padding: 40px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .emergency-box-left h2 {
+      color: var(--brand-red);
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin: 0;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .emergency-box-left p {
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+
+    .emergency-box-right {
+      flex: 1;
+      background-color: var(--brand-red);
+      padding: 40px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .emergency-box-right h3 {
+      color: #ffffff;
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin: 0;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .emergency-btn-call {
+      background-color: #ffffff;
+      color: var(--brand-red);
+      font-size: 1.4rem;
+      font-weight: 900;
+      text-decoration: none;
+      padding: 12px 42px;
+      border-radius: 50px;
+      margin-top: 16px;
+      display: inline-block;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s;
+      text-transform: uppercase;
+    }
+
+    .emergency-btn-call:hover {
+      transform: scale(1.05);
+    }
+
+    /* ==========================================
+       COMPROMETIDOS CONTIGO
+       ========================================== */
+    .committed-section {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .title-orange {
+      color: var(--brand-orange);
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 0 0 10px 0;
+    }
+
+    .subtitle-bold {
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin: 0 0 16px 0;
+    }
+
+    .description-text {
+      color: var(--text-muted);
+      margin: 0 0 24px 0;
+      line-height: 1.5;
+    }
+
+    .title-red {
+      color: var(--brand-red);
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin: 0 0 12px 0;
+    }
+
+    .contact-buttons-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn-contact-phone {
+      background-color: var(--brand-red);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-contact-phone:hover {
+      background-color: #b30000;
+    }
+
+    .committed-image img {
+      width: 100%;
+      max-height: 350px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    /* ==========================================
+       SERVICIOS DISPONIBLES
+       ========================================== */
+    .services-section {
+      background-color: #ffffff;
+      padding: 40px 0 60px 0;
+    }
+
+    .services-banner-title {
+      background-color: var(--brand-orange);
+      color: #ffffff;
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 40px;
+    }
+
+    .services-grid {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background-color: var(--brand-peach);
+      border-radius: 16px;
+      padding: 28px 24px;
+      border: 1px solid #fed7aa;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .service-card h3 {
+      color: var(--brand-orange);
+      font-size: 1.25rem;
+      font-weight: bold;
+      text-align: center;
+      margin: 0 0 24px 0;
+    }
+
+    .service-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    /* ==========================================
+       FUERZA DE TAREA
+       ========================================== */
+    .taskforce-section {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .taskforce-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      text-align: center;
+      text-transform: uppercase;
+      margin: 0;
+      color: #000000;
+    }
+
+    .subtitle-spacing {
+      margin-bottom: 40px;
+    }
+
+    .taskforce-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .taskforce-card {
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-peach {
+      background-color: var(--brand-peach);
+      border: 1px solid #ffedd5;
+    }
+
+    .card-gray {
+      background-color: #f3f4f6;
+      border: 1px solid #e5e7eb;
+    }
+
+    .taskforce-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin: 0 0 20px 0;
+    }
+
+    .btn-card {
+      align-self: flex-start;
+      background-color: var(--brand-red);
+      color: #ffffff;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .btn-card:hover {
+      background-color: #b30000;
+    }
+
+    /* ==========================================
+       ¿EMERGENCIA O SERVICIO PROGRAMADO?
+       ========================================== */
+    .comparison-section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .comparison-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .comparison-subtitle {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--brand-red);
+      margin: 6px 0 16px 0;
+    }
+
+    .comparison-description {
+      color: var(--text-muted);
+      max-width: 750px;
+      margin: 0 auto 40px auto;
+      line-height: 1.5;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      text-align: left;
+    }
+
+    .comparison-card {
+      background-color: var(--gray-light);
+      border-radius: 16px;
+      padding: 32px 24px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .border-red {
+      border: 1px solid #fca5a5;
+    }
+
+    .border-orange {
+      border: 1px solid #fed7aa;
+    }
+
+    .comparison-card h3 {
+      text-align: center;
+      margin: 0 0 24px 0;
+    }
+
+    .comparison-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .comparison-card li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .bullet-red {
+      color: var(--brand-red);
+      font-weight: bold;
+    }
+
+    .bullet-orange {
+      color: var(--brand-orange);
+      font-weight: bold;
+    }
+
+    .footer-note {
+      font-size: 0.75rem;
+      font-style: italic;
+      text-align: center;
+      font-weight: bold;
+      margin-top: 24px;
+      margin-bottom: 0;
+    }
+
+    .note-red { color: var(--brand-red); }
+    .note-orange { color: var(--brand-orange); }
+
+    /* ==========================================
+       FORMULARIO DE COTIZACIÓN
+       ========================================== */
+    .quote-section {
+      background-color: #f3f4f6;
+      padding: 60px 0;
+    }
+
+    .quote-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .quote-info h2 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--brand-red);
+      margin: 0 0 16px 0;
+      line-height: 1.2;
+    }
+
+    .quote-info p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .quote-form-card {
+      background-color: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid #f3f4f6;
+    }
+
+    .quote-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quote-form input,
+    .quote-form textarea {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .quote-form input:focus,
+    .quote-form textarea:focus {
+      border-color: var(--brand-red);
+      box-shadow: 0 0 0 2px rgba(229, 0, 0, 0.2);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: var(--brand-orange);
+      color: #ffffff;
+      font-weight: bold;
+      padding: 12px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: #d9530f;
+    }
+
+    /* ==========================================
+       FOOTER Y ESTILOS ADICIONALES
+       ========================================== */
+    footer {
+      background-color: #ffffff;
+      color: #000000;
+      padding: 50px 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+
+    .footer-brand img {
+      max-width: 180px;
+      height: auto;
+    }
+
+    .footer-col-title {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      color: #000000;
+    }
+
+    .margin-top-20 {
+      margin-top: 20px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col a {
+      color: #000000;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: #000000;
+    }
+
+    .footer-accordion summary {
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .footer-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .footer-contact-info {
+      color: #000000;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .social-icons a {
+      color: #ff0000;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .social-icons a:hover {
+      color: var(--brand-orange);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================
+       RESPONSIVO
+       ========================================== */
+    @media (max-width: 992px) {
+      .services-grid,
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+
+      .menu-links {
+        display: none;
+      }
+
+      .menu-links.is-active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+      }
+
+      .hero-container,
+      .committed-section,
+      .taskforce-grid,
+      .comparison-grid,
+      .quote-container,
+      .emergency-section {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+      }
+
+      .hero-text {
+        text-align: center;
+      }
+
+      .emergency-box-left h2,
+      .emergency-box-right h3 {
+        font-size: 2rem;
+      }
+
+      .emergency-btn-call {
+        font-size: 1.1rem;
+        padding: 10px 32px;
+      }
+
+      .footer-brand {
+        display: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body class="site-body">
+
+  <!-- BARRA SUPERIOR Y NAVEGACIÓN FIJA -->
+  <header>
+    <div class="top-header">
+      <div class="container top-header-content">
+        <div class="search-container">
+          <input type="text" placeholder="Buscar">
+          <button type="button" aria-label="Buscar"><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="right-header-group">
+          <p class="emergency-text">
+            Emergencias: <a href="tel:2222340000" class="emergency-link">222 234 0000</a>
+          </p>
+          <a href="https://donativos.cruzrojapuebla.mx/" target="_blank" rel="noopener noreferrer" class="btn-donate-top">QUIERO DONAR</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <div class="container nav-wrapper">
+        <a href="#" class="logo-brand">
+          <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/04/Emblema-CRM-Puebla-02-scaled.png" alt="Cruz Roja Logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/1/1a/Cruz_Roja_Mexicana.svg'">
+        </a>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false"><i class="fas fa-bars"></i></button>
+
+        <ul class="menu-links" id="menuLinks">
+          <li><a href="https://cruzrojapuebla.org/">Inicio</a></li>
+          <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Conócenos</a></li>
+          <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Áreas</a></li>
+          <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Socorros</a></li>
+          <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Educación</a></li>
+          <li><a href="https://cruzrojapuebla.org/noticias/">Noticias</a></li>
+          <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Contáctanos</a></li>
+          <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Hazte Voluntario</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION SOCORROS -->
+  <section class="hero-banner-custom">
+    <div class="hero-container">
+      <div class="hero-image-placeholder">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/05/SOCO1.png" alt="Socorristas Cruz Roja Puebla">
+      </div>
+      <div class="hero-text">
+        <h1>SOCORROS</h1>
+        <p>Respuesta Inmediata a Emergencias y<br>Desastres en Puebla.</p>
+        <a href="https://donativos.cruzrojapuebla.mx/" target="_blank" rel="noopener noreferrer" class="btn-hero-donate">
+          Apoya nuestra causa
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATENCIÓN PREHOSPITALARIA & BANNER EMERGENCIA -->
+  <section class="emergency-section">
+    <div class="emergency-box-left">
+      <h2>ATENCIÓN PREHOSPITALARIA</h2>
+      <p>Respuesta técnica y humana las 24 horas, los 365 días del año.</p>
+    </div>
+    <div class="emergency-box-right">
+      <h3>EMERGENCIA</h3>
+      <a href="tel:911" aria-label="Llamar al número de emergencias" class="emergency-btn-call">LLAMAR AHORA</a>
+    </div>
+  </section>
+
+  <!-- COMPROMETIDOS CONTIGO -->
+  <section class="committed-section">
+    <div class="committed-content">
+      <h2 class="title-orange">Comprometidos contigo</h2>
+      <h3 class="subtitle-bold">Cruz Roja Ciudad de Puebla te acompaña más allá de la emergencia.</h3>
+      <p class="description-text">Ofrecemos traslados programados y cobertura médica en eventos, con personal capacitado que brinda atención segura y oportuna.</p>
+
+      <h4 class="title-red">Contáctanos</h4>
+      <div class="contact-buttons-group">
+        <a href="tel:2222340000" class="btn-contact-phone">📞 222 234 0000</a>
+        <a href="tel:2222349939" class="btn-contact-phone">📞 222 234 9939</a>
+      </div>
+    </div>
+    <div class="committed-image">
+      <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/05/ambuuuuau.png" alt="Ambulancia de Cruz Roja Puebla">
+    </div>
+  </section>
+
+  <!-- SERVICIOS DISPONIBLES -->
+  <section class="services-section">
+    <div class="services-banner-title">
+      Servicios disponibles
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Atención de urgencias</h3>
+        <ul>
+          <li>💥 Accidentes en vía pública</li>
+          <li>🚗 Accidentes en carretera</li>
+          <li>🏠 Accidentes en casa</li>
+          <li>🩺 Enfermedad repentina</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <h3>Traslados programados</h3>
+        <ul>
+          <li>🏥 Traslado domicilio a hospital</li>
+          <li>🏡 Traslado hospital a domicilio</li>
+          <li>🩺 Traslado a consulta</li>
+          <li>🔬 Traslado a estudios</li>
+          <li>🏠 Traslado domicilio a domicilio</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <h3>Cobertura de eventos</h3>
+        <ul>
+          <li>⚽ Eventos deportivos</li>
+          <li>🏢 Eventos empresariales</li>
+          <li>🎓 Eventos escolares</li>
+          <li>🎭 Eventos artísticos</li>
+          <li>🥂 Eventos sociales</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUERZA DE TAREA -->
+  <section class="taskforce-section">
+    <h2 class="taskforce-title">DETRÁS DE CADA RESPUESTA</h2>
+    <h2 class="taskforce-title subtitle-spacing">ESTÁ NUESTRA FUERZA DE TAREA</h2>
+
+    <div class="taskforce-grid">
+      <div class="taskforce-card card-peach">
+        <div>
+          <h3 class="title-red">Paramédicos</h3>
+          <p>Profesionales en atención prehospitalaria capacitados para intervenir en situaciones críticas, estabilizar pacientes y salvar vidas en los primeros minutos de una emergencia.</p>
+        </div>
+        <a href="#" class="btn-card">Conocer más</a>
+      </div>
+
+      <div class="taskforce-card card-gray">
+        <div>
+          <h3 class="title-orange">Rescate en Áreas Montañosas</h3>
+          <p>Expertos en maniobras verticales y terrenos de difícil acceso, con capacidad de búsqueda y evacuación segura de personas en zonas volcánicas y de alta montaña.</p>
+        </div>
+        <a href="#" class="btn-card">Conocer más</a>
+      </div>
+
+      <div class="taskforce-card card-gray">
+        <div>
+          <h3 class="title-orange">Binomios de Búsqueda y Rescate SAR-K9</h3>
+          <p>El lazo inquebrantable entre guía y perro. Binomios caninos especializados en localizar personas atrapadas bajo escombros o extraviadas en grandes áreas.</p>
+        </div>
+        <a href="#" class="btn-card">Conocer más</a>
+      </div>
+
+      <div class="taskforce-card card-peach">
+        <div>
+          <h3 class="title-red">Rescate Urbano</h3>
+          <p>Especialistas en el uso de herramientas hidráulicas para la extracción de víctimas atrapadas en vehículos o espacios confinados tras accidentes de alto impacto.</p>
+        </div>
+        <a href="#" class="btn-card">Conocer más</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ¿EMERGENCIA O SERVICIO PROGRAMADO? -->
+  <section class="comparison-section">
+    <h2 class="comparison-title">¿EMERGENCIA O SERVICIO PROGRAMADO?</h2>
+    <p class="comparison-subtitle">Saber identificarlo, puede hacer la diferencia.</p>
+    <p class="comparison-description">No todas las situaciones requieren una ambulancia de emergencia. Identificar correctamente cuándo se trata de una urgencia real permite que los recursos lleguen a quienes más lo necesitan.</p>
+
+    <div class="comparison-grid">
+      <div class="comparison-card border-red">
+        <h3 class="title-red">Es una emergencia cuando...</h3>
+        <ul>
+          <li><span class="bullet-red">▶</span> La vida de una persona está en riesgo inmediato</li>
+          <li><span class="bullet-red">▶</span> Hay accidentes graves o lesiones severas</li>
+          <li><span class="bullet-red">▶</span> La persona está inconsciente, no respira o convulsiona</li>
+          <li><span class="bullet-red">▶</span> Ocurre un desastre o situación crítica</li>
+        </ul>
+        <p class="footer-note note-red">En estos casos, llama al 911 de inmediato</p>
+      </div>
+
+      <div class="comparison-card border-orange">
+        <h3 class="title-orange">Es un servicio programado cuando...</h3>
+        <ul>
+          <li><span class="bullet-orange">▶</span> El traslado es para una consulta médica</li>
+          <li><span class="bullet-orange">▶</span> Se requiere mover a un paciente estable</li>
+          <li><span class="bullet-orange">▶</span> Hay estudios, tratamientos o citas previamente agendadas</li>
+          <li><span class="bullet-orange">▶</span> No existe riesgo inmediato para la vida</li>
+        </ul>
+        <p class="footer-note note-orange">Estos servicios pueden agendarse con anticipación</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COTIZACIÓN -->
+  <section class="quote-section">
+    <div class="quote-container">
+      <div class="quote-info">
+        <h2>Cotiza tu servicio<br>de ambulancia</h2>
+        <p>Cada vez que adquieres nuestros servicios de forma privada, contribuyes a financiar la misión humanitaria de nuestra institución.</p>
+      </div>
+      <div class="quote-form-card">
+        <form class="quote-form" id="quoteForm">
+          <input type="text" placeholder="Nombre completo" aria-label="Nombre completo" required>
+          <input type="email" placeholder="Correo electrónico" aria-label="Correo electrónico" required>
+          <input type="text" placeholder="Asunto (Ej. Traslado / Cobertura)" aria-label="Asunto / Tipo de servicio" required>
+          <textarea placeholder="Describe los detalles de tu solicitud..." rows="3" aria-label="Mensaje o detalles del servicio" required></textarea>
+          <button type="submit" class="btn-submit">Enviar Solicitud</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER COMPLETO -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand">
+        <img src="https://cruzrojapuebla.org/wp-content/uploads/2026/06/EMBLEMA-LOCAL-CD.-DE-PUEBLA-scaled.png" alt="Cruz Roja Mexicana Ciudad de Puebla" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/1/1a/Cruz_Roja_Mexicana.svg'">
+      </div>
+
+      <div class="footer-col">
+        <details class="footer-accordion" open>
+          <summary class="footer-col-title">Nosotros</summary>
+          <ul>
+            <li><a href="#">Conócenos</a></li>
+            <li><a href="#">Transparencia</a></li>
+            <li><a href="#">Donativos</a></li>
+          </ul>
+        </details>
+
+        <details class="footer-accordion" open>
+          <summary class="footer-col-title margin-top-20">Contacta con nosotros</summary>
+          <p class="footer-contact-info">
+            Av. 20 Oriente 1002, San Francisco. Puebla, Puebla. CP. 72000 2222137700<br>
+            <a href="mailto:contacto@cruzrojapuebla.org">contacto@cruzrojapuebla.org</a>
+          </p>
+        </details>
+      </div>
+
+      <div class="footer-col">
+        <details class="footer-accordion" open>
+          <summary class="footer-col-title">Nuestras coordinaciones</summary>
+          <ul>
+            <li><a href="https://cruzrojapuebla.org/socorros/">Socorros</a></li>
+            <li><a href="#">Voluntariado</a></li>
+            <li><a href="#">Capacitación</a></li>
+            <li><a href="https://cruzrojapuebla.org/educacion/">Escuela de Enfermería</a></li>
+            <li><a href="#">Juventud</a></li>
+            <li><a href="#">Damas Voluntarias</a></li>
+            <li><a href="#">Veteranos</a></li>
+            <li><a href="https://hospitalcruzrojapuebla.mx/">Servicios Médicos</a></li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="footer-col">
+        <details class="footer-accordion" open>
+          <summary class="footer-col-title">Soporte</summary>
+          <ul>
+            <li><a href="https://cruzrojapuebla.org/wp-content/uploads/2026/07/Aviso-de-Privacidad-Ciudad-de-Puebla.pdf">Aviso de privacidad</a></li>
+            <li><a href="#">Política de cookies</a></li>
+            <li><a href="#">Bolsa de Trabajo</a></li>
+            <li><a href="#">Noticias</a></li>
+          </ul>
+        </details>
+
+        <div class="social-block">
+          <div class="footer-col-title margin-top-20">Síguenos en redes sociales</div>
+          <div class="social-icons">
+            <a href="https://www.facebook.com/CruzRojaPue" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/cruzrojapuebla/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/></svg>
+            </a>
+            <a href="https://x.com/cruzrojapuebla" target="_blank" rel="noopener" aria-label="X (Twitter)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M12.6 0h2.454l-5.36 6.126L16 16h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.554L0 0h5.063l3.495 4.633L12.601 0zm-.86 14.538h1.36L4.323 1.394H2.863l8.877 13.144z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@cruzroja.puebla" target="_blank" rel="noopener" aria-label="TikTok">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5c.28 0 .546.023.806.067V8.16A3 3 0 1 0 9 11V0z"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@CruzRojaPuebla" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022 1.082.006.512v.622l-.006.512-.022 1.082-.01.104c-.048.519-.119 1.023-.22 1.402a2.007 2.007 0 0 1-1.415 1.42c-1.123.302-5.288.332-6.11.335h-.088c-.822-.003-4.987-.033-6.11-.335a2.007 2.007 0 0 1-1.415-1.42c-.101-.38-.172-.883-.22-1.402l-.01-.104-.022-1.082-.006-.512V8.58l.006-.512.022-1.082.01-.104c.048-.519.119-1.023.22-1.402a2.007 2.007 0 0 1 1.415-1.42c1.123-.302 4.288-.332 6.11-.335zm3.256 6.001L6.685 5.56v4.88l4.622-2.44z"/></svg>
+            </a>
+            <a href="https://wa.me/522222340000" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.57 6.57 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.17-.477 1.338-.94.166-.462.166-.856.118-.94-.048-.083-.18-.133-.377-.232z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/cruz-roja-mexicana-puebla" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       JAVASCRIPT INTERACTIVO
+       ========================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Control del Menú Hamburguesa Móvil
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const menuLinks = document.getElementById('menuLinks');
+
+      if (hamburgerBtn && menuLinks) {
+        hamburgerBtn.addEventListener('click', () => {
+          const isExpanded = hamburgerBtn.getAttribute('aria-expanded') === 'true';
+          hamburgerBtn.setAttribute('aria-expanded', !isExpanded);
+          menuLinks.classList.toggle('is-active');
+        });
+      }
+
+      // 2. Manejador del Formulario de Cotización
+      const quoteForm = document.getElementById('quoteForm');
+      if (quoteForm) {
+        quoteForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('¡Gracias por enviar tu solicitud! Nos pondremos en contacto contigo a la brevedad.');
+          quoteForm.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
