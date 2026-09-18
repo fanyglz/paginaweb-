@@ -199,18 +199,20 @@ body {
   height: 100%;
   margin: 0 auto;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: flex-start; /* Alinea los elementos uno al lado del otro */
+  gap: 15px;
   position: relative;
 }
 
+/* FOTO DE LA ENFERMERA */
 .hero-image-wrapper {
-  flex: 1;
   display: flex;
   align-items: flex-end;
-  justify-content: flex-end;
+  justify-content: flex-start;
   height: 100%;
   margin: 0;
+  flex-shrink: 0;
 }
 
 .hero-image-wrapper img {
@@ -218,17 +220,18 @@ body {
   max-height: 480px;
   width: auto;
   object-fit: contain;
-  object-position: bottom right;
+  object-position: bottom left;
   display: block;
 }
 
+/* TÍTULO JUSTO A LA IZQUIERDA AL LADO DE LA FOTO */
 .hero-content {
   flex: 1;
   max-width: 580px;
-  padding-bottom: 50px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  transform: translateX(-35px); /* Lo desplaza ligeramente a la izquierda sin alejarlo */
 }
 
 .hero-content h1 {
@@ -269,19 +272,20 @@ html {
   scroll-behavior: smooth;
 }
 
-/* --- INTRO Y TARJETAS CON ANIMACIÓN --- */
+
+/* --- INTRO Y SECCIÓN DE TARJETAS --- */
 .intro-section {
   text-align: center;
-  padding: 25px 15px 20px;
+  padding: 35px 20px 30px;
   background-color: #e2e2e2;
   width: 100%;
 }
 
 .intro-section h2 {
   color: #006827;
-  font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem); /* Letra del título considerablemente más grande */
   font-weight: 900;
-  margin-bottom: 6px;
+  margin-bottom: 12px;
   letter-spacing: -0.5px;
   transition: color 0.3s ease;
 }
@@ -289,56 +293,166 @@ html {
 .intro-section p {
   color: #333333;
   font-weight: 600;
-  font-size: 0.9rem;
-  line-height: 1.3;
-  max-width: 600px;
+  font-size: 1.25rem; /* Texto secundario más amplio y legible */
+  line-height: 1.4;
+  max-width: 800px; /* Contenedor ampliado para dar espacio al texto más grande */
   margin: 0 auto;
 }
 
-/* Efecto hover y elevación para los recuadros */
+/* --- GRID DE TARJETAS --- */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* --- TARJETAS CONTENEDORAS (ALTURA UNIFORME Y ALINEACIÓN) --- */
 .curso-card, .card-box {
+  position: relative;
   background: #ffffff;
-  border-radius: 16px;
-  padding: 30px;
+  border-radius: 24px;
+  padding: 35px 30px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
   transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
   will-change: transform;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 420px; /* Altura fija obligatoria para igualar todas las tarjetas */
+  overflow: hidden;
 }
 
-.curso-card:hover, .card-box:hover {
+.card-box:hover, .curso-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
 }
 
-/* --- BOTONES DE LAS TARJETAS PRINCIPALES (.cards-grid) --- */
+/* FONDOS INDIVIDUALES DE LAS TARJETAS */
+.card-box.bg-light-green {
+  background-color: #d6e8d9;
+}
+
+.card-box.bg-light-gray {
+  background-color: #f2f3f5;
+}
+
+/* --- TEXTO DE LAS TARJETAS (AJUSTADO A LA FOTO) --- */
+.card-content {
+  position: relative;
+  z-index: 2;
+  max-width: 55%; /* Mantiene el texto separado de la imagen */
+}
+
+.card-content h3 {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.card-content h3.text-red {
+  color: #e50000;
+}
+
+.card-content h3.text-green {
+  color: #006827;
+}
+
+.card-content h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+
+.card-content p {
+  font-size: 0.92rem;
+  color: #333333;
+  line-height: 1.4;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+/* --- POSICIONAMIENTO DE LAS FOTOS --- */
+.card-image-wrapper {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: 50%;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.card-image-wrapper img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom right;
+}
+
+/* --- BOTONES ROJOS (COMO EN LA FOTO) --- */
 .cards-grid .btn-card {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  background-color: var(--primary-green, #007a00);
-  color: var(--white, #ffffff);
-  padding: 10px 24px;
-  border-radius: 25px;
+  background-color: #e50000; /* Botón en rojo brillante */
+  color: #ffffff;
+  padding: 10px 28px;
+  border-radius: 50px;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 10px rgba(229, 0, 0, 0.25);
   transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-  will-change: transform;
+  position: relative;
+  z-index: 3;
+  align-self: flex-start;
 }
 
 .cards-grid .btn-card:hover {
-  background-color: #005a00;
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  background-color: #b30000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(229, 0, 0, 0.35);
 }
 
 .cards-grid .btn-card:active {
-  transform: translateY(-1px);
+  transform: translateY(0);
 }
 
+/* --- ADAPTACIÓN RESPONSIVA (MÓVIL) --- */
+@media (max-width: 768px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-box, .curso-card {
+    height: auto;
+    min-height: 400px;
+  }
+
+  .card-content {
+    max-width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .card-image-wrapper {
+    position: relative;
+    right: 0;
+    height: 220px;
+    width: 100%;
+    justify-content: center;
+  }
+}
 /* --- FORMULARIO DE SOLICITUD --- */
 .form-section {
   background-color: #f5f5f5;
@@ -789,68 +903,73 @@ html {
   }
 }
     
-    /* --- CINTA Y PREGUNTAS (FAQ) --- */
-    .banner-green-bar {
-      background-color: var(--primary-green);
-      color: white;
-      text-align: center;
-      padding: 16px 20px;
-      font-size: clamp(1.3rem, 3.5vw, 2.1rem);
-      font-weight: 800;
-      margin-top: 30px;
-    }
+   /* --- CINTA Y PREGUNTAS (FAQ) --- */
+.banner-green-bar {
+  background-color: var(--primary-green);
+  color: white;
+  text-align: center;
+  padding: 24px 20px; /* Mayor espacio vertical */
+  font-size: clamp(2rem, 4vw, 3rem); /* Tipografía significativamente más grande */
+  font-weight: 900;
+  margin-top: 40px;
+  letter-spacing: -0.5px;
+}
 
-    .faq-section {
-      padding: 50px 4%;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+.faq-section {
+  padding: 60px 4%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
 
-    .faq-container {
-      display: flex;
-      gap: 40px;
-      align-items: center;
-    }
+.faq-container {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+}
 
-    .faq-image {
-      flex: 1;
-      max-width: 450px;
-      width: 100%;
-    }
+.faq-image {
+  flex: 1;
+  max-width: 480px;
+  width: 100%;
+}
 
-    .faq-image img {
-      width: 100%;
-      height: auto;
-      border-radius: 10px;
-    }
+.faq-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
 
-    .faq-list {
-      flex: 1.4;
-      display: flex;
-      flex-direction: column;
-      gap: 25px;
-    }
+.faq-list {
+  flex: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
 
-    .faq-item h3 {
-      color: var(--primary-green);
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+/* Preguntas */
+.faq-item h3 {
+  color: var(--primary-green);
+  font-size: 1.6rem; /* Aumentado de 1.25rem */
+  font-weight: 900;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.2;
+}
 
-    .faq-item h3::before {
-      content: "◌";
-      font-size: 1rem;
-    }
+.faq-item h3::before {
+  content: "◌";
+  font-size: 1.3rem;
+}
 
-    .faq-item p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
+/* Respuestas */
+.faq-item p {
+  font-size: 1.1rem; /* Aumentado de 0.9rem */
+  color: #333333;
+  line-height: 1.55;
+  font-weight: 500;
+}
 
     /* --- FORMULARIO DE SOLICITUD --- */
 .form-section {
@@ -1187,7 +1306,7 @@ html {
                     <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Conócenos</a></li>
                     <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Áreas</a></li>
                     <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Socorros</a></li>
-                    <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Educación</a></li>
+                    <li><a href="https://cruzrojapuebla.org/educacion/">Educación</a></li>
                     <li><a href="https://cruzrojapuebla.org/noticias/">Noticias</a></li>
                     <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Contáctanos</a></li>
                     <li><a href="#" onclick="alert('Disponible próximamente'); return false;">Hazte Voluntario</a></li>
